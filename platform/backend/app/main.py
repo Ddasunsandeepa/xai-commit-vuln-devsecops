@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from starlette.exceptions import HTTPException
 from app.core.config import get_settings
-from app.api import system, tenants
+from app.api import system, tenants, model_registry
 
 def create_app():
     settings = get_settings()
@@ -31,6 +31,7 @@ def create_app():
         return JSONResponse({"error": {"code": "database_unavailable", "message": "Database operation unavailable"}}, status_code=503)
     application.include_router(system.router, prefix=settings.api_prefix, tags=["system"])
     application.include_router(tenants.router, prefix=settings.api_prefix, tags=["organizations"])
+    application.include_router(model_registry.router, prefix=settings.api_prefix)
     return application
 
 app = create_app()

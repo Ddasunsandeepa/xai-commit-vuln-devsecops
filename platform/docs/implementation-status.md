@@ -1,6 +1,6 @@
 # Platform implementation status
 
-Verified 2026-12-09 (Asia/Colombo). Phase 2 foundation and Phase 3 self-hosted Keycloak integration are implemented and locally verified. Production identity deployment and interactive browser verification remain separate work.
+Verified 2026-12-09 (Asia/Colombo). Phase 2 foundation, Phase 3 self-hosted Keycloak integration, and Phase 4A registry/contracts are implemented and locally verified. Production identity deployment and interactive browser verification remain separate work.
 
 | Capability | State |
 |---|---|
@@ -139,3 +139,83 @@ No inference, frontend, worker, agent integration, production IdP deployment, MF
 ### Next phase
 
 Design and implement a versioned inference-provider boundary and asynchronous scan execution contract, with coverage/explanation metadata and separately labeled function-level/commit-level evidence. Review checkpoint provenance and model readiness before enabling execution; application integration must not use the sealed research allocation.
+
+
+## Phase 4A final implementation report
+
+### Implementation
+
+An immutable operator-managed registry, separate commit/function inference contracts, deterministic language compatibility resolver, authenticated read-only catalog API, unavailable provider and future worker interface are implemented. No model loading/execution, queue consumer, upload endpoint, database migration or dependency addition was introduced. Existing scan jobs do not execute.
+
+The source research snapshot is the exact commit in `platform/backend/app/intelligence/registry.v1.json` (`29d1307` short reference). The audit read only explicitly approved model metadata, six CodeJIT v3 development reports, two E10 development summaries and relevant source scripts; it did not recursively inspect research data or access held-out allocations, labels, patches, predictions or derived metrics.
+
+### Actual inventory
+
+- Six CodeJIT v3 configurations: CodeBERT/GraphCodeBERT times message/code/combined. Each has model/tokenizer metadata and no weights. Architecture is RobertaForSequenceClassification; GraphCodeBERT has no explicit graph inputs.
+- Two Big-Vul CodeBERT directories: metadata/tokenizers present, weights absent.
+- Fifteen unique serialized baseline files grouped into eight registry records; no pickle/joblib deserialization. Estimator contents, dependencies, features and deployment readiness remain unverified.
+- Total: **16 registry records; zero inference-ready providers**.
+- CodeJIT input length 256; tokenizer advertised limit 512; raw patch cap 32,768 bytes; nominal message budget 64 with dynamic reallocation. Recorded tuned thresholds: CodeBERT message 0.37, code 0.17, combined 0.14; GraphCodeBERT message 0.26, code 0.24, combined 0.20. These are retained metadata, not platform model/threshold selection.
+- Big-Vul v3 script input length 256; exact checkpoint linkage/threshold unknown. Legacy recorded threshold 0.42000481486320496 has unverified checkpoint linkage; input/preprocessing unknown.
+- No language-specific deployment validation is claimed. Function and commit targets stay separate; no probability averaging or calibrated-vulnerability claim exists.
+
+Full exact paths, training provenance and unknowns are documented in `model-artifact-inventory.md` and internal registry configuration. Public responses omit internal paths and provenance artifacts.
+
+### API
+
+- `GET /api/v1/models?limit=50&offset=0`
+- `GET /api/v1/models/{model_id}/versions/{model_version}`
+
+Verified bearer authentication is required. The global catalog contains no tenant-owned records; no organization privileges are granted. Capabilities reports model registry and contracts implemented, language routing as compatibility-resolver-only, and inference unavailable. There are no public inference/model-upload endpoints.
+
+### Files modified
+
+- `platform/backend/app/main.py`
+- `platform/backend/app/api/system.py`
+- `platform/docs/implementation-status.md`
+
+### Files created
+
+- `platform/backend/app/api/model_registry.py`
+- `platform/backend/app/intelligence/contracts.py`
+- `platform/backend/app/intelligence/registry.py`
+- `platform/backend/app/intelligence/registry.v1.json`
+- `platform/backend/app/intelligence/approved-artifacts.v1.json`
+- `platform/backend/app/intelligence/providers/base.py`
+- `platform/backend/app/intelligence/routing/compatibility.py`
+- `platform/backend/app/workers/contracts.py`
+- `platform/backend/tests/test_model_registry.py`
+- `platform/docs/phase-4a-model-registry.md`
+- `platform/docs/model-artifact-inventory.md`
+- `platform/docs/inference-contract.md`
+
+All implementation changes are inside `platform/`. Nothing was committed or pushed. Scientific files and frozen manifests are unchanged.
+
+### Verification
+
+- Full suite: **66 passed, 1 warning in 11.23 seconds**. All original 37 cases pass; 29 synthetic registry/contracts cases added. No skipped tests in the final run.
+- New coverage includes schema/immutability, duplicate identifier/version handling, malformed/unapproved/redirected artifact paths, missing and mismatched artifacts, language support/unknowns/preference conflicts, commit/function separation, unavailable outputs, UTF-8/file limits, coverage arithmetic and authenticated API redaction.
+- Optional artifact tests use only temporary synthetic files and simulated path resolution; no model or research artifacts are opened by tests.
+- Separate live Uvicorn instance: real Keycloak access token accepted at `/api/v1/models` (HTTP 200), 16 disabled records returned, internal artifact paths/checksums/provenance excluded. Missing token returned HTTP 401.
+- Verification API stopped after testing. Existing localhost:8001 server and PostgreSQL/Redis/Keycloak services were preserved.
+- Compile checks succeeded; `git diff --check` clean; no diff in scientific `src/`, `data/`, `reports/`, `models/` or root research requirements.
+- Existing Starlette/httpx TestClient deprecation warning remains; no new dependencies were installed.
+
+### Security controls and blockers
+
+Exact artifact allowlists and normalized relative paths prevent arbitrary data inspection; operator checks reject symlink redirection even within the root. Registry loading/API never probe research paths. Metadata fingerprints are partial integrity evidence, not model provenance certification. All registry/model objects are immutable. No external download, remote code execution, unsafe deserialization, source transmission or raw-code logging exists in this phase. Input contracts reject excessive bytes/files and enforce distinct targets; unexecuted results cannot contain fabricated scores, measured coverage or predictions.
+
+Remaining blockers: recover authentic weights; verify trusted hashes, label mapping, complete tokenizer dependencies and preprocessing replay; pin inference dependencies; establish language evidence; validate resource/cancellation behavior; design least-privilege worker policies, leases, retries, idempotency and persistence. The worker Protocol is not an execution implementation, and no worker privileges were granted.
+
+### Local verification and Phase 4B
+
+From the repository root:
+
+```powershell
+platform/backend/.venv/Scripts/python.exe -m pytest platform/backend/tests/test_model_registry.py -q --tb=short
+platform/backend/.venv/Scripts/python.exe -m pytest platform/backend/tests -q --tb=short
+```
+
+For Swagger start a new API process from `platform/backend` using `.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8002`, then authenticate with the existing PKCE client. Full tests require the existing PostgreSQL/Redis/Keycloak services and synthetic identities. No new infrastructure setup or migration is required.
+
+Recommended Phase 4B: verify and replay one pinned local CodeJIT candidate against approved development fixtures before enabling a local safetensors inference adapter. Measure coverage and execution costs without changing thresholds. Keep Big-Vul function evidence separate. Enable worker dispatch/persistence only after provider and tenant-worker isolation are verified. The sealed research allocation must not be used for platform integration.

@@ -10,7 +10,7 @@ def health():
     return {"status": "healthy", "service": "platform-api"}
 @router.get("/capabilities")
 def capabilities(settings=Depends(get_settings)):
-    return {"model_inference": "unavailable", "multi_tenant": "implemented", "authentication": "configured" if settings.oidc_issuer else "unavailable", "authentication_integration": "not_probed", "scan_execution": "planned", "agentic_analysis": "planned", "explainability": "planned", "ci_cd_integration": "planned", "language_routing": "planned"}
+    return {"model_registry": "implemented", "inference_contracts": "implemented", "model_inference": "unavailable", "multi_tenant": "implemented", "authentication": "configured" if settings.oidc_issuer else "unavailable", "authentication_integration": "not_probed", "scan_execution": "planned", "agentic_analysis": "planned", "explainability": "planned", "ci_cd_integration": "planned", "language_routing": "compatibility_resolver_only"}
 @router.get("/ready")
 def ready():
     checks = {}
