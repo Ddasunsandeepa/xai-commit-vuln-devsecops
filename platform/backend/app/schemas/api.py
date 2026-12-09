@@ -1,0 +1,68 @@
+from datetime import datetime
+from uuid import UUID
+from typing import Literal
+from urllib.parse import urlsplit
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+Role = Literal["owner", "admin", "analyst", "developer", "viewer"]
+class Input(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+class OrganizationCreate(Input):
+    name: str = Field(min_length=1, max_length=200)
+    slug: str = Field(min_length=2, max_length=80, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+class MembershipCreate(Input):
+    user_id: UUID
+    role: Literal["admin", "analyst", "developer", "viewer"]
+class RepositoryCreate(Input):
+    name: str = Field(min_length=1, max_length=200)
+    provider: Literal["github", "gitlab", "bitbucket", "other"]
+    external_id: str = Field(min_length=1, max_length=255)
+    url: str = Field(max_length=1000)
+    default_branch: str = Field(default="main", min_length=1, max_length=255)
+    preferred_language: str | None = Field(default=None, max_length=40)
+    @field_validator("url")
+    @classmethod
+    def safe_url(cls, value):
+        url = urlsplit(value)
+        if url.scheme != "https" or not url.hostname or url.username or url.password or url.query or url.fragment:
+            raise ValueError("Use a credential-free HTTPS repository URL without query or fragment")
+        return value
+class ScanCreate(Input):
+    repository_id: UUID
+    commit_sha: str = Field(pattern=r"^(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})$")
+    trigger_type: Literal["manual", "ci", "webhook"] = "manual"
+class Output(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    id: UUID
+    created_at: datetime
+class OrganizationOut(Output):
+    name: str
+    slug: str
+    status: str
+    updated_at: datetime
+class MembershipOut(Output):
+    organization_id: UUID
+    user_id: UUID
+    role: Role
+class RepositoryOut(Output):
+    organization_id: UUID
+    name: str
+    provider: str
+    external_id: str
+    url: str
+    default_branch: str
+    preferred_language: str | None
+    status: str
+    updated_at: datetime
+class ScanOut(Output):
+    organization_id: UUID
+    repository_id: UUID
+    commit_sha: str
+    trigger_type: str
+    status: str
+    started_at: datetime | None
+    completed_at: datetime | None
+class UserOut(Output):
+    email: str
+    display_name: str
+    active: bool

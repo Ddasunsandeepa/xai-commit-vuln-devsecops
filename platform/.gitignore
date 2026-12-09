@@ -1,0 +1,6 @@
+postgres_data/
+redis_data/
+*.safetensors
+*.bin
+*.pt
+*.pth
