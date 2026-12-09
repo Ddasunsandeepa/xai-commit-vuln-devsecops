@@ -1,0 +1,973 @@
+{
+  "schema_version": "1",
+  "registry_version": "research-inventory-1",
+  "audited_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+  "models": [
+    {
+      "model_id": "codejit-codebert-message",
+      "model_version": "research-v3-29d1307",
+      "architecture": "RobertaForSequenceClassification",
+      "training_dataset": "CodeJIT",
+      "prediction_target": "historically_inferred_vulnerability_contributing_commit",
+      "evidence_type": "commit_model",
+      "training_languages": [],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Project-level dataset descriptions do not establish per-input language compatibility or language-stratified validation.",
+      "input_mode": "message",
+      "preprocessing_version": "codejit-v3-prefix-roberta-pair@29d1307",
+      "tokenizer": {
+        "tokenizer_class": "RobertaTokenizer",
+        "advertised_max_length": 512,
+        "special_token_policy": "single: BOS text EOS; combined: BOS message EOS EOS patch EOS; dynamic budget reallocation",
+        "artifact_location": "reports/codejit_codebert_v3/message/message/best_model"
+      },
+      "max_token_length": 256,
+      "raw_patch_byte_limit": 32768,
+      "message_token_budget": 64,
+      "decision_threshold": 0.37,
+      "threshold_provenance": "recorded development validation tuning; reports/codejit_codebert_v3/message/message/results.json",
+      "artifacts": [
+        {
+          "purpose": "weights",
+          "path": "reports/codejit_codebert_v3/message/message/best_model/model.safetensors",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "config",
+          "path": "reports/codejit_codebert_v3/message/message/best_model/config.json",
+          "expected_sha256": "e6555210f24361e23e0f1c353122afe93e717f20ee4bed5f513ac699104f4c76",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer",
+          "path": "reports/codejit_codebert_v3/message/message/best_model/tokenizer.json",
+          "expected_sha256": "d45cac9f3ca2d15214be1cdc17aa8a53b18d15a77d120e0a51f8c748743f4b98",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer_config",
+          "path": "reports/codejit_codebert_v3/message/message/best_model/tokenizer_config.json",
+          "expected_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        }
+      ],
+      "availability": "missing_weights",
+      "artifact_integrity": "partial",
+      "configuration_compatibility": "partial",
+      "inference_readiness": "disabled",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Curated CodeJIT negatives do not represent ordinary CI commits.",
+        "No chronological split; repositories can share code/forks.",
+        "Patch prefix and tokenizer truncation may omit evidence.",
+        "Validation-based checkpoint/threshold selection is exploratory.",
+        "Held-out test cohort never accessed.",
+        "Checkpoint-specific replay and label mapping are not verified."
+      ],
+      "calibration_status": "uncalibrated",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "reports/codejit_codebert_v3/message/message/results.json",
+        "src/train_codejit_codebert.py",
+        "src/train_codejit_graphcodebert.py"
+      ]
+    },
+    {
+      "model_id": "codejit-codebert-code",
+      "model_version": "research-v3-29d1307",
+      "architecture": "RobertaForSequenceClassification",
+      "training_dataset": "CodeJIT",
+      "prediction_target": "historically_inferred_vulnerability_contributing_commit",
+      "evidence_type": "commit_model",
+      "training_languages": [],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Project-level dataset descriptions do not establish per-input language compatibility or language-stratified validation.",
+      "input_mode": "code",
+      "preprocessing_version": "codejit-v3-prefix-roberta-pair@29d1307",
+      "tokenizer": {
+        "tokenizer_class": "RobertaTokenizer",
+        "advertised_max_length": 512,
+        "special_token_policy": "single: BOS text EOS; combined: BOS message EOS EOS patch EOS; dynamic budget reallocation",
+        "artifact_location": "reports/codejit_codebert_v3/code/code/best_model"
+      },
+      "max_token_length": 256,
+      "raw_patch_byte_limit": 32768,
+      "message_token_budget": 64,
+      "decision_threshold": 0.17,
+      "threshold_provenance": "recorded development validation tuning; reports/codejit_codebert_v3/code/code/results.json",
+      "artifacts": [
+        {
+          "purpose": "weights",
+          "path": "reports/codejit_codebert_v3/code/code/best_model/model.safetensors",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "config",
+          "path": "reports/codejit_codebert_v3/code/code/best_model/config.json",
+          "expected_sha256": "e6555210f24361e23e0f1c353122afe93e717f20ee4bed5f513ac699104f4c76",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer",
+          "path": "reports/codejit_codebert_v3/code/code/best_model/tokenizer.json",
+          "expected_sha256": "d45cac9f3ca2d15214be1cdc17aa8a53b18d15a77d120e0a51f8c748743f4b98",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer_config",
+          "path": "reports/codejit_codebert_v3/code/code/best_model/tokenizer_config.json",
+          "expected_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        }
+      ],
+      "availability": "missing_weights",
+      "artifact_integrity": "partial",
+      "configuration_compatibility": "partial",
+      "inference_readiness": "disabled",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Curated CodeJIT negatives do not represent ordinary CI commits.",
+        "No chronological split; repositories can share code/forks.",
+        "Patch prefix and tokenizer truncation may omit evidence.",
+        "Validation-based checkpoint/threshold selection is exploratory.",
+        "Held-out test cohort never accessed.",
+        "Checkpoint-specific replay and label mapping are not verified."
+      ],
+      "calibration_status": "uncalibrated",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "reports/codejit_codebert_v3/code/code/results.json",
+        "src/train_codejit_codebert.py",
+        "src/train_codejit_graphcodebert.py"
+      ]
+    },
+    {
+      "model_id": "codejit-codebert-combined",
+      "model_version": "research-v3-29d1307",
+      "architecture": "RobertaForSequenceClassification",
+      "training_dataset": "CodeJIT",
+      "prediction_target": "historically_inferred_vulnerability_contributing_commit",
+      "evidence_type": "commit_model",
+      "training_languages": [],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Project-level dataset descriptions do not establish per-input language compatibility or language-stratified validation.",
+      "input_mode": "combined",
+      "preprocessing_version": "codejit-v3-prefix-roberta-pair@29d1307",
+      "tokenizer": {
+        "tokenizer_class": "RobertaTokenizer",
+        "advertised_max_length": 512,
+        "special_token_policy": "single: BOS text EOS; combined: BOS message EOS EOS patch EOS; dynamic budget reallocation",
+        "artifact_location": "reports/codejit_codebert_v3/combined/combined/best_model"
+      },
+      "max_token_length": 256,
+      "raw_patch_byte_limit": 32768,
+      "message_token_budget": 64,
+      "decision_threshold": 0.14,
+      "threshold_provenance": "recorded development validation tuning; reports/codejit_codebert_v3/combined/combined/results.json",
+      "artifacts": [
+        {
+          "purpose": "weights",
+          "path": "reports/codejit_codebert_v3/combined/combined/best_model/model.safetensors",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "config",
+          "path": "reports/codejit_codebert_v3/combined/combined/best_model/config.json",
+          "expected_sha256": "e6555210f24361e23e0f1c353122afe93e717f20ee4bed5f513ac699104f4c76",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer",
+          "path": "reports/codejit_codebert_v3/combined/combined/best_model/tokenizer.json",
+          "expected_sha256": "d45cac9f3ca2d15214be1cdc17aa8a53b18d15a77d120e0a51f8c748743f4b98",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer_config",
+          "path": "reports/codejit_codebert_v3/combined/combined/best_model/tokenizer_config.json",
+          "expected_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        }
+      ],
+      "availability": "missing_weights",
+      "artifact_integrity": "partial",
+      "configuration_compatibility": "partial",
+      "inference_readiness": "disabled",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Curated CodeJIT negatives do not represent ordinary CI commits.",
+        "No chronological split; repositories can share code/forks.",
+        "Patch prefix and tokenizer truncation may omit evidence.",
+        "Validation-based checkpoint/threshold selection is exploratory.",
+        "Held-out test cohort never accessed.",
+        "Checkpoint-specific replay and label mapping are not verified."
+      ],
+      "calibration_status": "uncalibrated",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "reports/codejit_codebert_v3/combined/combined/results.json",
+        "src/train_codejit_codebert.py",
+        "src/train_codejit_graphcodebert.py"
+      ]
+    },
+    {
+      "model_id": "codejit-graphcodebert-message",
+      "model_version": "research-v3-29d1307",
+      "architecture": "RobertaForSequenceClassification (no explicit data-flow graph)",
+      "training_dataset": "CodeJIT",
+      "prediction_target": "historically_inferred_vulnerability_contributing_commit",
+      "evidence_type": "commit_model",
+      "training_languages": [],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Project-level dataset descriptions do not establish per-input language compatibility or language-stratified validation.",
+      "input_mode": "message",
+      "preprocessing_version": "codejit-v3-prefix-roberta-pair@29d1307",
+      "tokenizer": {
+        "tokenizer_class": "RobertaTokenizer",
+        "advertised_max_length": 512,
+        "special_token_policy": "single: BOS text EOS; combined: BOS message EOS EOS patch EOS; dynamic budget reallocation",
+        "artifact_location": "reports/codejit_graphcodebert_v3/message/message/best_model"
+      },
+      "max_token_length": 256,
+      "raw_patch_byte_limit": 32768,
+      "message_token_budget": 64,
+      "decision_threshold": 0.26,
+      "threshold_provenance": "recorded development validation tuning; reports/codejit_graphcodebert_v3/message/message/results.json",
+      "artifacts": [
+        {
+          "purpose": "weights",
+          "path": "reports/codejit_graphcodebert_v3/message/message/best_model/model.safetensors",
+          "expected_sha256": "f11d3796530f94931d1b099ca7499009e78ffe87abcce4802fe949d1afbebcfe",
+          "hash_provenance": "recorded E10 development checkpoint hash"
+        },
+        {
+          "purpose": "config",
+          "path": "reports/codejit_graphcodebert_v3/message/message/best_model/config.json",
+          "expected_sha256": "9442f3c24a2f129887fb309f4d26c0da88a12bd890bd4b304b73fd9995732390",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer",
+          "path": "reports/codejit_graphcodebert_v3/message/message/best_model/tokenizer.json",
+          "expected_sha256": "bf8ba7725fa7475c46c74f23f4c4affee13314f4e8826127f5d2ecaf23c16859",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer_config",
+          "path": "reports/codejit_graphcodebert_v3/message/message/best_model/tokenizer_config.json",
+          "expected_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        }
+      ],
+      "availability": "missing_weights",
+      "artifact_integrity": "partial",
+      "configuration_compatibility": "partial",
+      "inference_readiness": "disabled",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Curated CodeJIT negatives do not represent ordinary CI commits.",
+        "No chronological split; repositories can share code/forks.",
+        "Patch prefix and tokenizer truncation may omit evidence.",
+        "Validation-based checkpoint/threshold selection is exploratory.",
+        "Held-out test cohort never accessed.",
+        "Checkpoint-specific replay and label mapping are not verified."
+      ],
+      "calibration_status": "uncalibrated",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "reports/codejit_graphcodebert_v3/message/message/results.json",
+        "src/train_codejit_codebert.py",
+        "src/train_codejit_graphcodebert.py"
+      ]
+    },
+    {
+      "model_id": "codejit-graphcodebert-code",
+      "model_version": "research-v3-29d1307",
+      "architecture": "RobertaForSequenceClassification (no explicit data-flow graph)",
+      "training_dataset": "CodeJIT",
+      "prediction_target": "historically_inferred_vulnerability_contributing_commit",
+      "evidence_type": "commit_model",
+      "training_languages": [],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Project-level dataset descriptions do not establish per-input language compatibility or language-stratified validation.",
+      "input_mode": "code",
+      "preprocessing_version": "codejit-v3-prefix-roberta-pair@29d1307",
+      "tokenizer": {
+        "tokenizer_class": "RobertaTokenizer",
+        "advertised_max_length": 512,
+        "special_token_policy": "single: BOS text EOS; combined: BOS message EOS EOS patch EOS; dynamic budget reallocation",
+        "artifact_location": "reports/codejit_graphcodebert_v3/code/code/best_model"
+      },
+      "max_token_length": 256,
+      "raw_patch_byte_limit": 32768,
+      "message_token_budget": 64,
+      "decision_threshold": 0.24,
+      "threshold_provenance": "recorded development validation tuning; reports/codejit_graphcodebert_v3/code/code/results.json",
+      "artifacts": [
+        {
+          "purpose": "weights",
+          "path": "reports/codejit_graphcodebert_v3/code/code/best_model/model.safetensors",
+          "expected_sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+          "hash_provenance": "recorded E10 development checkpoint hash"
+        },
+        {
+          "purpose": "config",
+          "path": "reports/codejit_graphcodebert_v3/code/code/best_model/config.json",
+          "expected_sha256": "9442f3c24a2f129887fb309f4d26c0da88a12bd890bd4b304b73fd9995732390",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer",
+          "path": "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer.json",
+          "expected_sha256": "bf8ba7725fa7475c46c74f23f4c4affee13314f4e8826127f5d2ecaf23c16859",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer_config",
+          "path": "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer_config.json",
+          "expected_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        }
+      ],
+      "availability": "missing_weights",
+      "artifact_integrity": "partial",
+      "configuration_compatibility": "partial",
+      "inference_readiness": "disabled",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Curated CodeJIT negatives do not represent ordinary CI commits.",
+        "No chronological split; repositories can share code/forks.",
+        "Patch prefix and tokenizer truncation may omit evidence.",
+        "Validation-based checkpoint/threshold selection is exploratory.",
+        "Held-out test cohort never accessed.",
+        "Checkpoint-specific replay and label mapping are not verified."
+      ],
+      "calibration_status": "uncalibrated",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "reports/codejit_graphcodebert_v3/code/code/results.json",
+        "src/train_codejit_codebert.py",
+        "src/train_codejit_graphcodebert.py"
+      ]
+    },
+    {
+      "model_id": "codejit-graphcodebert-combined",
+      "model_version": "research-v3-29d1307",
+      "architecture": "RobertaForSequenceClassification (no explicit data-flow graph)",
+      "training_dataset": "CodeJIT",
+      "prediction_target": "historically_inferred_vulnerability_contributing_commit",
+      "evidence_type": "commit_model",
+      "training_languages": [],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Project-level dataset descriptions do not establish per-input language compatibility or language-stratified validation.",
+      "input_mode": "combined",
+      "preprocessing_version": "codejit-v3-prefix-roberta-pair@29d1307",
+      "tokenizer": {
+        "tokenizer_class": "RobertaTokenizer",
+        "advertised_max_length": 512,
+        "special_token_policy": "single: BOS text EOS; combined: BOS message EOS EOS patch EOS; dynamic budget reallocation",
+        "artifact_location": "reports/codejit_graphcodebert_v3/combined/combined/best_model"
+      },
+      "max_token_length": 256,
+      "raw_patch_byte_limit": 32768,
+      "message_token_budget": 64,
+      "decision_threshold": 0.2,
+      "threshold_provenance": "recorded development validation tuning; reports/codejit_graphcodebert_v3/combined/combined/results.json",
+      "artifacts": [
+        {
+          "purpose": "weights",
+          "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/model.safetensors",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "config",
+          "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/config.json",
+          "expected_sha256": "9442f3c24a2f129887fb309f4d26c0da88a12bd890bd4b304b73fd9995732390",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer",
+          "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/tokenizer.json",
+          "expected_sha256": "bf8ba7725fa7475c46c74f23f4c4affee13314f4e8826127f5d2ecaf23c16859",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer_config",
+          "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/tokenizer_config.json",
+          "expected_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        }
+      ],
+      "availability": "missing_weights",
+      "artifact_integrity": "partial",
+      "configuration_compatibility": "partial",
+      "inference_readiness": "disabled",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Curated CodeJIT negatives do not represent ordinary CI commits.",
+        "No chronological split; repositories can share code/forks.",
+        "Patch prefix and tokenizer truncation may omit evidence.",
+        "Validation-based checkpoint/threshold selection is exploratory.",
+        "Held-out test cohort never accessed.",
+        "Checkpoint-specific replay and label mapping are not verified."
+      ],
+      "calibration_status": "uncalibrated",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "reports/codejit_graphcodebert_v3/combined/combined/results.json",
+        "src/train_codejit_codebert.py",
+        "src/train_codejit_graphcodebert.py"
+      ]
+    },
+    {
+      "model_id": "big-vul-codebert-v3",
+      "model_version": "artifact-snapshot-29d1307",
+      "architecture": "RobertaForSequenceClassification",
+      "training_dataset": "Big-Vul",
+      "prediction_target": "function_vulnerability_label",
+      "evidence_type": "function_model",
+      "training_languages": [
+        "C",
+        "C++"
+      ],
+      "compatible_languages": [
+        "C",
+        "C++"
+      ],
+      "validated_languages": [],
+      "language_evidence": "Big-Vul preprocessing script filters C/C++; per-language deployment validation is not established.",
+      "input_mode": "function",
+      "preprocessing_version": null,
+      "tokenizer": {
+        "tokenizer_class": "RobertaTokenizer",
+        "advertised_max_length": 512,
+        "special_token_policy": null,
+        "artifact_location": "models/codebert_v3/best_model"
+      },
+      "max_token_length": 256,
+      "raw_patch_byte_limit": null,
+      "message_token_budget": null,
+      "decision_threshold": null,
+      "threshold_provenance": null,
+      "artifacts": [
+        {
+          "purpose": "weights",
+          "path": "models/codebert_v3/best_model/model.safetensors",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "config",
+          "path": "models/codebert_v3/best_model/config.json",
+          "expected_sha256": "6e46eded17856dc6a6415607025ae649dfe72c5fc9f4d595047c21b70ddcacec",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer",
+          "path": "models/codebert_v3/best_model/tokenizer.json",
+          "expected_sha256": "1106cf73cd84d8929be9a603ca5460a7c4b64e002a017f2b5ee50d3f5829e2db",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer_config",
+          "path": "models/codebert_v3/best_model/tokenizer_config.json",
+          "expected_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        }
+      ],
+      "availability": "missing_weights",
+      "artifact_integrity": "partial",
+      "configuration_compatibility": "unverified",
+      "inference_readiness": "disabled",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Exact checkpoint/training-run linkage and label mapping remain unverified.",
+        "Big-Vul function evidence is not CodeJIT commit evidence."
+      ],
+      "calibration_status": "unknown",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "src/step5_codebert_v3.py"
+      ]
+    },
+    {
+      "model_id": "big-vul-codebert-previose",
+      "model_version": "artifact-snapshot-29d1307",
+      "architecture": "RobertaForSequenceClassification",
+      "training_dataset": "Big-Vul",
+      "prediction_target": "function_vulnerability_label",
+      "evidence_type": "function_model",
+      "training_languages": [
+        "C",
+        "C++"
+      ],
+      "compatible_languages": [
+        "C",
+        "C++"
+      ],
+      "validated_languages": [],
+      "language_evidence": "Big-Vul preprocessing script filters C/C++; per-language deployment validation is not established.",
+      "input_mode": "function",
+      "preprocessing_version": null,
+      "tokenizer": {
+        "tokenizer_class": "RobertaTokenizer",
+        "advertised_max_length": 512,
+        "special_token_policy": null,
+        "artifact_location": "models/codebert_previose/best_model"
+      },
+      "max_token_length": null,
+      "raw_patch_byte_limit": null,
+      "message_token_budget": null,
+      "decision_threshold": 0.42000481486320496,
+      "threshold_provenance": "recorded legacy validation threshold; checkpoint linkage unverified; models/codebert_previose/best_threshold.json",
+      "artifacts": [
+        {
+          "purpose": "weights",
+          "path": "models/codebert_previose/best_model/model.safetensors",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "config",
+          "path": "models/codebert_previose/best_model/config.json",
+          "expected_sha256": "5906f83b04ea02001d2842b14b4ba1ce889faf960d381cb6ae0fb568cef68c6b",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer",
+          "path": "models/codebert_previose/best_model/tokenizer.json",
+          "expected_sha256": "4042d2bb56826e55910e84ff28bbececd3506542cd7e98d3fe8db3ae755e5327",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        },
+        {
+          "purpose": "tokenizer_config",
+          "path": "models/codebert_previose/best_model/tokenizer_config.json",
+          "expected_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+          "hash_provenance": "local-byte-audit at 29d130716563220d7155a1421c8e62735b6ccbf1"
+        }
+      ],
+      "availability": "missing_weights",
+      "artifact_integrity": "partial",
+      "configuration_compatibility": "unverified",
+      "inference_readiness": "disabled",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Exact checkpoint/training-run linkage and label mapping remain unverified.",
+        "Big-Vul function evidence is not CodeJIT commit evidence."
+      ],
+      "calibration_status": "unknown",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": []
+    },
+    {
+      "model_id": "big-vul-structural-a",
+      "model_version": "legacy-snapshot-29d1307",
+      "architecture": null,
+      "training_dataset": "Big-Vul",
+      "prediction_target": "function_vulnerability_label",
+      "evidence_type": "function_model",
+      "training_languages": [
+        "C",
+        "C++"
+      ],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Serialized estimator compatibility and per-language validation have not been verified.",
+      "input_mode": "structural_features",
+      "preprocessing_version": null,
+      "decision_threshold": null,
+      "threshold_provenance": null,
+      "artifacts": [
+        {
+          "purpose": "estimator",
+          "path": "models/ExpA_best_model.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "scaler",
+          "path": "models/ExpA_scaler.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        }
+      ],
+      "availability": "present_unverified",
+      "artifact_integrity": "unverified",
+      "configuration_compatibility": "unverified",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Pickle/joblib artifacts were not deserialized; estimator type, feature order, vocabulary, threshold and dependency compatibility are unverified.",
+        "Some historical TF-IDF code tunes thresholds against its test partition; no final threshold is selected here."
+      ],
+      "calibration_status": "unknown",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "src/Train_ML_baseline_model.py"
+      ]
+    },
+    {
+      "model_id": "big-vul-structural-b",
+      "model_version": "legacy-snapshot-29d1307",
+      "architecture": null,
+      "training_dataset": "Big-Vul",
+      "prediction_target": "function_vulnerability_label",
+      "evidence_type": "function_model",
+      "training_languages": [
+        "C",
+        "C++"
+      ],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Serialized estimator compatibility and per-language validation have not been verified.",
+      "input_mode": "structural_features",
+      "preprocessing_version": null,
+      "decision_threshold": null,
+      "threshold_provenance": null,
+      "artifacts": [
+        {
+          "purpose": "estimator",
+          "path": "models/ExpB_best_model.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "scaler",
+          "path": "models/ExpB_scaler.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        }
+      ],
+      "availability": "present_unverified",
+      "artifact_integrity": "unverified",
+      "configuration_compatibility": "unverified",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Pickle/joblib artifacts were not deserialized; estimator type, feature order, vocabulary, threshold and dependency compatibility are unverified.",
+        "Some historical TF-IDF code tunes thresholds against its test partition; no final threshold is selected here."
+      ],
+      "calibration_status": "unknown",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "src/Train_ML_baseline_model.py"
+      ]
+    },
+    {
+      "model_id": "big-vul-structural-c",
+      "model_version": "legacy-snapshot-29d1307",
+      "architecture": null,
+      "training_dataset": "Big-Vul",
+      "prediction_target": "function_vulnerability_label",
+      "evidence_type": "function_model",
+      "training_languages": [
+        "C",
+        "C++"
+      ],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Serialized estimator compatibility and per-language validation have not been verified.",
+      "input_mode": "structural_features",
+      "preprocessing_version": null,
+      "decision_threshold": null,
+      "threshold_provenance": null,
+      "artifacts": [
+        {
+          "purpose": "estimator",
+          "path": "models/ExpC_best_model.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "scaler",
+          "path": "models/ExpC_scaler.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        }
+      ],
+      "availability": "present_unverified",
+      "artifact_integrity": "unverified",
+      "configuration_compatibility": "unverified",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Pickle/joblib artifacts were not deserialized; estimator type, feature order, vocabulary, threshold and dependency compatibility are unverified.",
+        "Some historical TF-IDF code tunes thresholds against its test partition; no final threshold is selected here."
+      ],
+      "calibration_status": "unknown",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "src/Train_ML_baseline_model.py"
+      ]
+    },
+    {
+      "model_id": "big-vul-structural-d",
+      "model_version": "legacy-snapshot-29d1307",
+      "architecture": null,
+      "training_dataset": "Big-Vul",
+      "prediction_target": "function_vulnerability_label",
+      "evidence_type": "function_model",
+      "training_languages": [
+        "C",
+        "C++"
+      ],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Serialized estimator compatibility and per-language validation have not been verified.",
+      "input_mode": "structural_features",
+      "preprocessing_version": null,
+      "decision_threshold": null,
+      "threshold_provenance": null,
+      "artifacts": [
+        {
+          "purpose": "estimator",
+          "path": "models/ExpD_best_model.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "scaler",
+          "path": "models/ExpD_scaler.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        }
+      ],
+      "availability": "present_unverified",
+      "artifact_integrity": "unverified",
+      "configuration_compatibility": "unverified",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Pickle/joblib artifacts were not deserialized; estimator type, feature order, vocabulary, threshold and dependency compatibility are unverified.",
+        "Some historical TF-IDF code tunes thresholds against its test partition; no final threshold is selected here."
+      ],
+      "calibration_status": "unknown",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "src/Train_ML_baseline_model.py"
+      ]
+    },
+    {
+      "model_id": "big-vul-tfidf-word",
+      "model_version": "legacy-snapshot-29d1307",
+      "architecture": null,
+      "training_dataset": "Big-Vul",
+      "prediction_target": "function_vulnerability_label",
+      "evidence_type": "function_model",
+      "training_languages": [
+        "C",
+        "C++"
+      ],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Serialized estimator compatibility and per-language validation have not been verified.",
+      "input_mode": "function",
+      "preprocessing_version": null,
+      "decision_threshold": null,
+      "threshold_provenance": null,
+      "artifacts": [
+        {
+          "purpose": "estimator",
+          "path": "models/tfidf_word_lr.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "vectorizer",
+          "path": "models/tfidf_word_vectorizer.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        }
+      ],
+      "availability": "present_unverified",
+      "artifact_integrity": "unverified",
+      "configuration_compatibility": "unverified",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Pickle/joblib artifacts were not deserialized; estimator type, feature order, vocabulary, threshold and dependency compatibility are unverified.",
+        "Some historical TF-IDF code tunes thresholds against its test partition; no final threshold is selected here."
+      ],
+      "calibration_status": "unknown",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "src/train_tfidf_baseline.py"
+      ]
+    },
+    {
+      "model_id": "big-vul-tfidf-char",
+      "model_version": "legacy-snapshot-29d1307",
+      "architecture": null,
+      "training_dataset": "Big-Vul",
+      "prediction_target": "function_vulnerability_label",
+      "evidence_type": "function_model",
+      "training_languages": [
+        "C",
+        "C++"
+      ],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Serialized estimator compatibility and per-language validation have not been verified.",
+      "input_mode": "function",
+      "preprocessing_version": null,
+      "decision_threshold": null,
+      "threshold_provenance": null,
+      "artifacts": [
+        {
+          "purpose": "estimator",
+          "path": "models/tfidf_char_lr.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "vectorizer",
+          "path": "models/tfidf_char_vectorizer.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        }
+      ],
+      "availability": "present_unverified",
+      "artifact_integrity": "unverified",
+      "configuration_compatibility": "unverified",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Pickle/joblib artifacts were not deserialized; estimator type, feature order, vocabulary, threshold and dependency compatibility are unverified.",
+        "Some historical TF-IDF code tunes thresholds against its test partition; no final threshold is selected here."
+      ],
+      "calibration_status": "unknown",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "src/train_tfidf_baseline.py"
+      ]
+    },
+    {
+      "model_id": "big-vul-tfidf-legacy-lr",
+      "model_version": "legacy-snapshot-29d1307",
+      "architecture": null,
+      "training_dataset": "Big-Vul",
+      "prediction_target": "function_vulnerability_label",
+      "evidence_type": "function_model",
+      "training_languages": [
+        "C",
+        "C++"
+      ],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Serialized estimator compatibility and per-language validation have not been verified.",
+      "input_mode": "function",
+      "preprocessing_version": null,
+      "decision_threshold": null,
+      "threshold_provenance": null,
+      "artifacts": [
+        {
+          "purpose": "estimator",
+          "path": "models/tfidf_lr_model.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "vectorizer",
+          "path": "models/tfidf_vectorizer.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        }
+      ],
+      "availability": "present_unverified",
+      "artifact_integrity": "unverified",
+      "configuration_compatibility": "unverified",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Pickle/joblib artifacts were not deserialized; estimator type, feature order, vocabulary, threshold and dependency compatibility are unverified.",
+        "Some historical TF-IDF code tunes thresholds against its test partition; no final threshold is selected here."
+      ],
+      "calibration_status": "unknown",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "src/train_tfidf_baseline.py"
+      ]
+    },
+    {
+      "model_id": "big-vul-tfidf-legacy-svm",
+      "model_version": "legacy-snapshot-29d1307",
+      "architecture": null,
+      "training_dataset": "Big-Vul",
+      "prediction_target": "function_vulnerability_label",
+      "evidence_type": "function_model",
+      "training_languages": [
+        "C",
+        "C++"
+      ],
+      "compatible_languages": [],
+      "validated_languages": [],
+      "language_evidence": "Serialized estimator compatibility and per-language validation have not been verified.",
+      "input_mode": "function",
+      "preprocessing_version": null,
+      "decision_threshold": null,
+      "threshold_provenance": null,
+      "artifacts": [
+        {
+          "purpose": "estimator",
+          "path": "models/tfidf_svm_model.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        },
+        {
+          "purpose": "vectorizer",
+          "path": "models/tfidf_vectorizer.pkl",
+          "expected_sha256": null,
+          "hash_provenance": null
+        }
+      ],
+      "availability": "present_unverified",
+      "artifact_integrity": "unverified",
+      "configuration_compatibility": "unverified",
+      "known_limitations": [
+        "Inference is disabled in Phase 4A.",
+        "Scores are not calibrated vulnerability probabilities.",
+        "No language-stratified deployment validation has been established.",
+        "Pickle/joblib artifacts were not deserialized; estimator type, feature order, vocabulary, threshold and dependency compatibility are unverified.",
+        "Some historical TF-IDF code tunes thresholds against its test partition; no final threshold is selected here."
+      ],
+      "calibration_status": "unknown",
+      "provenance_commit": "29d130716563220d7155a1421c8e62735b6ccbf1",
+      "development_evidence": [
+        "src/train_tfidf_baseline.py"
+      ]
+    }
+  ]
+}
