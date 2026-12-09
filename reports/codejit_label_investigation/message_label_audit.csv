@@ -1,0 +1,1317 @@
+repo,commit_id,label,commit_message,mentions_fix,mentions_security,mentions_both,diff_truncated
+01org___tpm2.0-tools,a351091921c8b7d73a7193eaa56933f16c5dfb7f,1,"fix build warning
+
+Fixes #184
+
+Signed-off-by: William Roberts <william.c.roberts@intel.com>
+
+",True,False,False,False
+10gen-archive___mongo-c-driver-legacy,1a1f5e26a4309480d88598913f9eebf9e9cba8ca,0,"don't mix up int and size_t (first pass to fix that)
+
+",True,False,False,False
+aawc___unrar,0ff832d31470471803b175cfff4e40c1b08ee779,0,"5.6.1.4: Use in-memory archive instead of file IO
+
+",False,False,False,False
+abrt___libreport,257578a23d1537a2d235aaa2b1488ee4f818e360,0,"wizard: fix save users changes after reviewing dump dir files
+
+If the user reviewed the dump dir's files during reporting the crash, the
+changes was thrown away and original data was passed to the bugzilla bug
+report.
+
+report-gtk saves the first text view buffer and then reloads data from the
+reported problem directory, which causes that the changes made to those text
+views are thrown away.
+
+Function save_text_if_changed(), except of saving text, also reload the files
+from dump dir and update gui state from the dump dir. The commit moves the
+reloading and updating gui functions away from this function.
+
+Related to rhbz#1270235
+
+Signed-off-by: Matej Habrnal <mhabrnal@redhat.com>
+
+",True,False,False,False
+acassen___keepalived,04f2d32871bb3b11d7dc024039952f2fe2750306,0,"When opening files for write, ensure they aren't symbolic links
+
+Issue #1048 identified that if, for example, a non privileged user
+created a symbolic link from /etc/keepalvied.data to /etc/passwd,
+writing to /etc/keepalived.data (which could be invoked via DBus)
+would cause /etc/passwd to be overwritten.
+
+This commit stops keepalived writing to pathnames where the ultimate
+component is a symbolic link, by setting O_NOFOLLOW whenever opening
+a file for writing.
+
+This might break some setups, where, for example, /etc/keepalived.data
+was a symbolic link to /home/fred/keepalived.data. If this was the case,
+instead create a symbolic link from /home/fred/keepalived.data to
+/tmp/keepalived.data, so that the file is still accessible via
+/home/fred/keepalived.data.
+
+There doesn't appear to be a way around this backward incompatibility,
+since even checking if the pathname is a symbolic link prior to opening
+for writing would create a race condition.
+
+Signed-off-by: Quentin Armitage <quentin@armitage.org.uk>
+
+",False,False,False,False
+adaptivecomputing___torque,236795a5ecf7f43ee6dc972933b87ccc96c9343a,1,"Merged with 2.4-fixes revisions 3209-3257
+
+
+",True,False,False,True
+adrienverge___openfortivpn,6328a070ddaab16faaf008cb9a8a62439c30f2a8,0,"fix TLS Certificate CommonName NULL Byte Vulnerability
+
+CVE-2020-7043 TLS Certificate CommonName NULL Byte Vulnerability is fixed
+with this commit
+
+with #8 hostname validation for the certificate was introduced
+but unfortunately strncasecmp() was used to compare the byte array
+against the expected hostname. This does not correctly treat a CN
+which contains a NULL byte. In order to fix this vulnerability
+the reference implementation from iSECPartners has been included
+into the code.
+
+",True,True,True,False
+andrerenaud___pdfgen,0a4972714daa4c2d85c577f900e30ea57f3c9ee9,1,"Prevent heap overflow when checking .jpg files
+
+Fixes #6
+
+",True,True,True,False
+antonkueltz___fastecdsa,18fb5e416066ea46fe9ad81e475184fff88cdbcf,1,"clean up point multiplication to check bits rather than doing mpz to str conversion
+
+",False,False,False,False
+aomediacodec___libavif,060d534faddcdff0442fd5fd83fba41ee9b9655b,1,"Image grid support (Summer_in_Tomsk_720p_5x4_grid)
+
+",False,False,False,False
+appneta___tcpreplay,68f67b1a3a4d319543692afb5bd5b191ec984287,1,"Bug #484 CVE-2018-17582 Check for corrupt PCAP files
+
+* Check for packets that are larger than 262144 bytes
+* Check for capture lengths that are greater than packet length
+
+Example of a corrupt PCAP file ...
+
+sudo src/tcpreplay -i ens33 --unique-ip -t --loop 4 get_next_paket_01
+safe_pcap_next ERROR: Invalid packet length in send_packets.c:get_next_packet() line 1054: 8388670 is greater than maximum 262144
+
+",False,True,False,False
+ardour___ardour,96daa4036a425ff3f23a7dfcba57bfb0f942bec6,0,"fix apparent free-ordering issue reported in #7926
+
+",True,False,False,False
+att___ast,15b061e757e32c55b1f4bae90d841c0c64779b8d,1,"Remove legacy, pre 2012, APIs
+
+We cannot reasonably support binary plugins built for ksh93u+ or earlier
+releases. This is due to a variety of factors such as removing the AST
+vmalloc subsystem. Consequently there is no need to retain the pre 2012
+APIs. So eliminate them and rename the post 2012 APIs.
+
+Resolves #983
+
+",False,False,False,False
+attorneyonline___akashi,5566cdfedddef1f219aee33477d9c9690bf2f78b,0,"Fix out of bounds crash on evidence
+",True,True,True,False
+babelouest___ulfius,1dc9ca32822325a6a78d31b390bd45c518dbb41c,1,"Add ulfius_start_framework_with_mhd_options, fix #131
+
+",True,False,False,False
+bblanchon___arduinojson,1ce6d663af0ddd744effa7d98b528e182cfc1e52,1,"Replaced 0 literals by more explicit '\0' and NULL
+
+",False,False,False,False
+behdad___harfbuzz,63ef0b41dc48d6112d1918c1b1de9de8ea90adb5,0,"[ot-font] Fix hmtx wrong table length check
+
+Discovered by libFuzzer.  Ouch!
+
+https://github.com/behdad/harfbuzz/issues/139#issuecomment-148289957
+
+",True,False,False,False
+belledonnecommunications___bzrtp,acf9c0099ee0e39cacb4eb25e1101fc57043d8d2,1,"Switch to bctoolbox instead of direct usage of crypto library
+
+",False,False,False,True
+blosc___c-blosc2,2d328439f9ea58b7516bc2a8fa37892fd28fed14,1,"Update code variables and documentation to use compressed data streams terminology where appropriate.
+
+",False,False,False,False
+c-ares___c-ares,1cc7e83c3bdfaafbc5919c95025592d8de3a170e,0,"Prevent possible double-free in ares_getaddrinfo() if ares_destroy() is called
+
+In the event that ares_destroy() is called prior to ares_getaddrinfo() completing,
+it would result in an invalid read and double-free due to calling end_hquery() twice.
+
+Reported By: Jann Horn @ Google Project Zero
+
+",False,False,False,False
+cisco___thor,18de8f9f0762c3a542b1122589edb8af859d9813,0,"Fix possible stack overflows in decoder for illegal bit streams
+
+Fixes CVE-2018-0429
+A vulnerability in the Thor decoder (available at:
+https://github.com/cisco/thor) could allow an authenticated, local
+attacker to cause segmentation faults and stack overflows when using a
+non-conformant Thor bitstream as input.
+The vulnerability is due to lack of input validation when parsing the
+bitstream. A successful exploit could allow the attacker to cause a
+stack overflow and potentially inject and execute arbitrary code.
+
+",True,True,True,False
+civetweb___civetweb,8fd069f6dedb064339f1091069ac96f3f8bdb552,0,"Check length of memcmp
+
+",False,False,False,False
+ckolivas___lrzip,2f012cb3ea55fd11a7401d23af2f6f90cc978a4a,1,"Fix to allow override of compression set in lrzip.conf
+
+",True,False,False,False
+cloudendpoints___esp,53db633468a650aa99fe3ca0d43827e4922f67c1,1,"Copy the origin Authorization header to X-Forwarded-Authorization for backend_auth (#772)
+
+* Copy Authorization header to X-Forwarded-Authorization
+
+* add some comment to the t test
+
+* update per comment
+",False,False,False,False
+clusterlabs___booth,35bf0b7b048d715f671eb68974fb6b4af6528c67,0,"Revert ""Refactor: main: substitute is_auth_req macro""
+
+This reverts commit da79b8ba28ad4837a0fee13e5f8fb6f89fe0e24c.
+
+authfile != authkey
+
+Signed-off-by: Jan Friesse <jfriesse@redhat.com>
+
+",False,False,False,False
+coreboot___coreboot,82501922b67e41e596447aee5b42bc4655a927f4,1,"cpu/x86: combine multiprocessor and SMM initialization
+
+In order to reduce code duplication provide a common flow
+through callback functions that performs the multiprocessor
+and optionally SMM initialization. The existing MP flight
+records are utilized but a common flow is provided such
+that the chipset/cpu only needs to provide a mp_ops
+structure which has callbacks to gather info and provide
+hooks at certain points in the sequence.
+
+All current users of the MP code can be switched over to
+this flow since there haven't been any flight records that
+are overly complicated and long. After the conversion
+has taken place most of the surface area of the MP
+API can be hidden away within the compilation unit proper.
+
+Change-Id: I6f70969631012982126f0d0d76e5fac6880c24f0
+Signed-off-by: Aaron Durbin <adurbin@chromium.org>
+Reviewed-on: https://review.coreboot.org/14557
+Tested-by: build bot (Jenkins)
+Reviewed-by: Martin Roth <martinroth@google.com>
+
+",False,False,False,False
+corosync___corosync,4378915a33ab7fbbb5874f79dd7cd71b014ef44e,1,"totemcrypto: major code cleanup (no functional or onwire changes)
+
+- cleanup include list
+- reorder code and functions (crypto then hash)
+- split crypt/decrypt/hash functions
+- some micro optimizations by dropping a few memcpy
+- make the code more readable (better var names and buffers mapping)
+- improve exit paths on error (return codes and free)
+- store crypto header size instead of recalculating it per packet
+
+Signed-off-by: Fabio M. Di Nitto <fdinitto@redhat.com>
+Reviewed-by: Jan Friesse <jfriesse@redhat.com>
+
+",False,False,False,False
+darold___squidclamav,80f74451f628264d1d9a1f1c0bbcebc932ba5e00,0,"Add a workaround for a squidGuard bug that unescape the URL and send it back unescaped. This could conduct in wrong result and ssquidclamav crash especially with URL containing the %0D or %0A character. John Xue
+
+",False,False,False,False
+dmlc___ps-lite,4be817e8b03e7e92517e91f2dfcc50865e91c6ea,0,"Avoid listening on all interfaces by default
+
+",False,False,False,False
+dosfstools___dosfstools,64486adef77167b67894f3d1c04cf57c9f60bcea,1,"Remove loff_t and llseek()
+
+There appear to have been multiple conversions to 64 bit file offsets on
+32 bit architectures in dosfstools over the years, but today with the
+proper setup off_t is 64 bits and simple lseek() can be used. The
+AC_SYS_LARGEFILE macro in configure.ac does what is required to make
+that happen.
+
+Given this, convert all uses of loff_t to off_t, remove llseek()
+definitions and change llseek() calls to plain lseek().
+
+Signed-off-by: Andreas Bombe <aeb@debian.org>
+
+",False,False,False,False
+drogonframework___drogon,3c785326c63a34aa1799a639ae185bc9453cb447,0,"Prevent malformed upload path causing arbitrary write (#1174)
+
+
+",False,False,False,False
+eclipse___mosquitto,9097577b49b7fdcf45d30975976dd93808ccc0c4,0,"Fix acl_file being ignore for default listener if with per_listener_settings
+
+Close #1073. Thanks to Jef Driesen.
+
+Bug: https://github.com/eclipse/mosquitto/issues/1073
+
+",True,False,False,False
+ettercap___ettercap,4ef3ede30181eca9add74305ad26dbcb0c3686a0,0,"More changes to mitigate:
+CVE-2010-3843
+CVE-2010-3844
+
+",False,True,False,False
+evilnet___nefarious2,ac1e3510edca56fb46b0b90271ef8d9dc01b9a76,1,"Rewrote code for sending SASL message server to server to fix bug where host info wasn't being sent
+
+",True,False,False,False
+f-zhaoyang___jhead,10d20c89ef13444e875cad98a93e2dc65023f3f5,1,"Combine thumbnail insert and thumbnail delete code into one function.
+
+",False,False,False,False
+facebook___mcrouter,26ed033d2aa2196e8a59352c259aad4cf89f3c8e,1,"Support for maps
+
+Reviewed By: jmswen
+
+Differential Revision: D4895917
+
+fbshipit-source-id: dc90dcab6352c51d32b096050c4e1f2e0b6e6bcc
+
+",False,False,False,False
+facebook___zstd,3e5cdf1b6a85843e991d7d10f6a2567c15580da0,0,"fixed T36302429
+
+",True,False,False,False
+flori___json,7fbf4caae104b6010c849f8e1edcd060e95485f4,1,"some more optimisation
+
+",False,False,False,False
+foxcpp___maddy,3d60bfa2dbb82bd1b50f51d879694a93995f72d1,1,"cmd/maddy-pam-helper: Copy pam.c from auth/pam
+
+It needs to be slightly alerted (no build constraint).
+
+",False,False,False,False
+fragglet___lhasa,0451357e2d8cb386cbdc94913562b1a96076d69a,1,"Add level 3 header decoding.
+
+",False,False,False,False
+freeradius___freeradius-server,176f2796c5537bc922131488ada12637aa2b9360,1,"EAP-PWD Implementation
+
+http://ietf.org/rfc/rfc5931.txt
+
+",False,False,False,False
+freertos___freertos-kernel,c7a9a01c94987082b223d3e59969ede64363da63,0,"Improve heap2 bounds checking (#224)
+
+* Improve heap bounds checking in pvPortMalloc
+",False,False,False,False
+freifunk-gluon___ecdsautils,1d4b091abdf15ad7b2312535b5b95ad70f6dbd08,0,"verify: fix signature verification (CVE-2022-24884)
+
+Verify that r and s are non-zero. Without these checks, an all-zero
+signature is always considered valid.
+
+While it would be nicer to error out in ecdsa_verify_prepare_legacy()
+already, that would require users of libecdsautil to check a return value
+of the prepare step. To be safe, implement the fix in an API/ABI-compatible
+way that doesn't need changes to the users.
+
+",True,True,True,False
+gemini-testing___png-img,14ac462a32ca4b3b78f56502ac976d5b0222ce3d,0,"Handle image size overflow
+
+",False,True,False,False
+gns3___ubridge,2eb0d1dab6a6de76cf3556130a2d52af101077db,0,"Hide errored line content during parsing configuration INI file on default
+
+",False,False,False,False
+gnuaspell___aspell,0718b375425aad8e54e1150313b862e4c6fd324a,0,"objstack: assert that the alloc size will fit within a chunk
+to prevent a buffer overflow
+
+Bug found using OSS-Fuze.
+
+",False,True,False,False
+gopro___gpmf-parser,341f12cd5b97ab419e53853ca00176457c9f1681,0,"fixed many security issues with the too crude mp4 reader
+
+",True,True,True,False
+gsliepen___tinc,17a33dfd95b1a29e90db76414eb9622df9632320,0,"Drop packets forwarded via TCP if they are too big (CVE-2013-1428).
+
+Normally all requests sent via the meta connections are checked so that they
+cannot be larger than the input buffer. However, when packets are forwarded via
+meta connections, they are copied into a packet buffer without checking whether
+it fits into it. Since the packet buffer is allocated on the stack, this in
+effect allows an authenticated remote node to cause a stack overflow.
+
+This issue was found by Martin Schobert.
+
+",False,True,False,False
+gssapi___gssproxy,6ba484340198fe12f645cf768ed1bb39a195217a,1,"Organize workers in free and busy lists
+
+This avoids going through an array to chase free threads, so that assigning
+work is O(1) instead of O(n).
+Will also make easier to later change the number of available workers
+dynamically.
+
+",False,False,False,False
+h2o___h2o,1c0808d580da09fdec5a9a74ff09e103ea058dd4,0,"h2: use after free on premature connection close #920
+
+lib/http2/connection.c:on_read() calls parse_input(), which might free
+`conn`. It does so in particular if the connection preface isn't
+the expected one in expect_preface(). `conn` is then used after the free
+in `if (h2o_timeout_is_linked(&conn->_write.timeout_entry)`.
+We fix this by adding a return value to close_connection that returns a
+negative value if `conn` has been free'd and can't be used anymore.
+
+Credits for finding the bug to Tim Newsham.
+
+",True,True,True,False
+hfp___libxsmm,151481489192e6d1997f8bde52c5c425ea41741d,0,"Issue #287: made CSR/CSC readers more robust against invalid input (case #1).
+
+",False,False,False,False
+hpjansson___chafa,404470ca9d34aa7aa691a3bf22680d2ec8bf0e8d,1,"libnsgif: Bundle libnsgif version 0.2.1.
+
+",False,False,False,False
+ilanschnell___bsdiff4,49a4cee2feef7deaf9d89e5e793a8824930284d7,0,"apply patch from Robert Scott to fix - shifting some bounds checking
+
+",True,False,False,False
+inliniac___suricata,4a04f814b15762eb446a5ead4d69d021512df6f8,0,"defrag - take protocol into account during re-assembly
+
+The IP protocol was not being used to match fragments with
+their packets allowing a carefully constructed packet
+with a different protocol to be matched, allowing re-assembly
+to complete, creating a packet that would not be re-assembled
+by the destination host.
+
+",False,False,False,False
+iortcw___iortcw,11a83410153756ae350a82ed41b08d128ff7f998,0,"All: Merge some file writing extension checks
+
+",False,False,False,False
+istio___envoy,0237ac8f7538a937c51065a641d7cd70846f72e7,1,"wasm: add support for network filters (read-only). (#170)
+
+Signed-off-by: Piotr Sikora <piotrsikora@google.com>
+",False,False,False,False
+jacoders___openjk,55d9184d89f7a5d260af5a486f02fe1afd3f6c16,1,"MP: Add WIP support for CVar and Cmd Descriptions.
+
+Also adds the following commands: `help`, `cvarAdd`, `cvarSub`, `cvarMult`, `cvarDiv`, and `cvarMod`.
+
+Refs #747
+
+",False,False,False,True
+jeromerobert___k4dirstat,1ad2e96d73fa06cd9be0f3749b337c03575016aa,0,"Properly escape %p and %n in cleaning actions
+
+",False,False,False,False
+jktjkt___trojita,25fffa3e25cbad85bbca804193ad336b090a9ce1,0,"IMAP: refuse to work when STARTTLS is required but server sends PREAUTH
+
+Oops, we cannot send STARTTLS when the connection is already authenticated.
+This is serious enough to warrant an error; an attacker might be going after a
+plaintext of a message we're going to APPEND, etc.
+
+Thanks to Arnt Gulbrandsen on the imap-protocol ML for asking what happens when
+we're configured to request STARTTLS and a PREAUTH is received, and to Michael M
+Slusarz for starting that discussion.
+
+Hope the error message is readable enough.
+
+CVE: CVE-2014-2567
+
+",False,True,False,False
+jmacd___xdelta-devel,3dd6bad228fa7d6a118c3f2ed06ca0ce4816b846,1,"Fix LZMA encoding / decoding
+",True,False,False,False
+kde___ark,060d23f0992011fa388418ed8b5efff5ba412f3d,1,"Port plugins loading to KPluginLoader
+
+The ark plugins are now ported to the new KPluingLoader loading mechanism.
+The main advantage is that we now save a call to the Syscoca service trader,
+since the plugins are installed in a private 'kerfuffle' subdirectory of the
+system plugins folder.
+
+In order to be found by KPluginLoader, a plugin has to embed its metadata
+defined in a .json file. We convert the existing .desktop files to .json at build time, when possible.
+Otherwise we use directly .json metadata files (e.g. for clirar or cliunarchiver).
+
+The libarchive plugin had to be split in two different plugins, one for the
+read-only mimetypes and another one for the read-write ones. This is because
+the old plugin was using two .desktop files, but the new plugins can only embed
+a single .json file.
+
+For more details, see task T923 on phabricator.
+
+",False,False,False,True
+keithw___mosh,07d4aedcaa43e48e5d674fd0ac036726e87cc2c9,1,"Construct dispatch registry on first use to avoid static init order crash
+
+",False,False,False,False
+keszybz___systemd,c01ff965b48bb9693dcd77cbc748b5d8676766b0,1,"nss-mymachines: map userns users of containers to real user names
+
+Given a container ""foo"", that maps user id $UID to container user, using
+user namespaces, this NSS module extenstion will now map the $UID to a
+name ""vu-foo-$TUID"" for the translated UID $UID.
+
+Similar, userns groups are mapped to ""vg-foo-$TGID"" for translated GIDs
+of $GID.
+
+This simple change should make userns users more discoverable. Also,
+given that many tools like ""adduser"" check NSS before allocating a UID,
+should lower the chance of UID range conflicts between tools.
+
+",False,False,False,False
+kmackay___micro-ecc,1b5f5cea5145c96dd8791b9b2c41424fc74c2172,0,"Fix for #168
+
+",True,False,False,False
+kmatheussen___das_watchdog,bd20bb02e75e2c0483832b52f2577253febfb690,0,"Fix memory overflow if the name of an environment is larger than 500 characters. Bug found by Adam Sampson.
+
+",True,True,True,False
+kohler___t1utils,6b9d1aafcb61a3663c883663eb19ccdbfcde8d33,0,"Security fixes.
+
+- Don't overflow the small cs_start buffer (reported by Niels
+  Thykier via the debian tracker (Jakub Wilk), found with a
+  fuzzer (""American fuzzy lop"")).
+
+- Cast arguments to <ctype.h> functions to unsigned char.
+
+",True,True,True,False
+koral--___android-gif-drawable,8e0f7ef1085ec8bf1dde7b144ccc0b95cb7f49fd,1,"native code reformat
+
+",False,False,False,False
+latchset___mod_auth_mellon,42a11261b9dad2e48d70bdff7c53dd57a12db6f5,0,"Prevent redirect to URLs that begin with '///'
+
+Visiting a logout URL like this:
+    https://rp.example.co.jp/mellon/logout?ReturnTo=///fishing-site.example.com/logout.html
+would have redirected the user to fishing-site.example.com
+
+With the patch, this URL would be rejected.
+
+Fixes: CVE-2021-3639
+
+",True,True,True,False
+lavv17___lftp,64d7dcc5fb999cdd6b2bcff45acfcb38905a9fe9,1,"mirror: new option --Remove-source-dirs (and --Move as an alias) (closes #91)
+
+",False,False,False,False
+lawngnome___php-radius,13c149b051f82b709e8d7cc32111e84b49d57234,0,"Fix a security issue in radius_get_vendor_attr().
+
+The underlying rad_get_vendor_attr() function assumed that it would always be
+given valid VSA data. Indeed, the buffer length wasn't even passed in; the
+assumption was that the length field within the VSA structure would be valid.
+
+This could result in denial of service by providing a length that would be
+beyond the memory limit, or potential arbitrary memory access by providing a
+length greater than the actual data given.
+
+rad_get_vendor_attr() has been changed to require the raw data length be
+provided, and this is then used to check that the VSA is valid.
+
+Conflicts:
+	radlib_vs.h
+
+",True,True,True,False
+libav___libav,4620affa24eedb167482198aa04126bcedd05620,1,"m4vdec: K&R formatting cosmetics
+
+Signed-off-by: Diego Biurrun <diego@biurrun.de>
+
+",False,False,False,False
+libexpat___libexpat,2b1702456dab2e8de6f74e8e4e03aac87571aafd,1,"Namespace support
+",False,False,False,False
+libimobiledevice___libimobiledevice,d09e25b69d2744ba7a6a88cc58d9cc8fc4810d2a,1,"Add new idevicedebugserverproxy tool
+
+",False,False,False,False
+libimobiledevice___libusbmuxd,4397b3376dc4e4cb1c991d0aed61ce6482614196,0,"common: [security fix] Make sure sockets only listen locally
+
+",True,True,True,False
+libjxl___libjxl,131592184e806fcd517a1f1395028b787c740954,1,"Get rid of fmemopen in codec_apng.
+
+On windows it was emulated by creating temporary file (which was never deleted).
+Drive-by: remove local defines.
+",False,False,False,False
+libming___libming,9588b5371496ce26bc84d5595cd6fe26dcce5753,1,"do not duplicate error/warn methods
+
+",False,False,False,False
+libofx___libofx,a70934eea95c76a7737b83773bffe8738935082d,0,"Fix a buffer overflow.
+
+This is only the minimum workaround to prevent buffer overflow:
+Stop iterating once the (fixed!) size of the output buffers is
+reached. In response to
+https://www.talosintelligence.com/vulnerability_reports/TALOS-2017-0317
+
+However, this code is a huge mess anyway and is in no way
+anything like up-to-date C++ code. Please, anyone, replace it
+with something more modern. Thanks.
+
+",True,True,True,False
+libsdl-org___sdl_ttf,09a2294338d7907ae955b07affdac229546f9cc9,1,"Fixed bug #187 - Arbitrary memory overwrite occurs when loading glyphs and rendering text with a malformed TTF
+Pitch/size isn't calculated with 64 bits precisions
+
+",True,False,False,False
+libuv___libuv,66ab38918c911bcff025562cf06237d7fedaba0c,0,"unix: call setgoups before calling setuid/setgid
+
+Partial fix for #1093
+
+",True,False,False,False
+libyal___libevt,3239b4cf752003cec8caee93dfb2b39be2e5ce66,1,"Bug fixes.
+
+",True,False,False,False
+liyansong2018___elfspirit,68c540df97c049a90b0646e7295066e2e0d18540,1,"First commit
+
+",False,False,False,True
+locutusofborg___ettercap,626dc56686f15f2dda13c48f78c2a666cb6d8506,0,"Exit gracefully in case of corrupted filters (Closes issue #782)
+
+",False,False,False,False
+loicmarechal___libmeshb,642801bee0f4866e0f6a81dab8aaf26d7c99ec02,1,"Add files via upload
+",False,False,False,False
+lora-net___loramac-node,3e9d56f694a058d1bed9e426657114bc57de1654,1,"Updated the way secure-element identity is handled.
+
+",False,False,False,False
+lurcher___unixodbc,45ef78e037f578b15fc58938a3a3251655e71d6f,0,"New Pre Source
+
+",False,False,False,False
+madler___pigz,b84796614a1791488d8c56436c897a5e812e11f8,1,"Add memory allocation tracking to pigz, including yarn and zlib.
+
+",False,False,False,False
+maekitalo___tntnet,3b2543ece9baa0437d3262ee191db1d4b22dcb0c,1,"optimization: use fixed size buffer of 4k for message header to reduce allocations
+add some unit tests
+
+
+git-svn-id: svn://svn.code.sf.net/p/tntnet/code/trunk@1147 8dd45c8f-be11-0410-86c3-e0da43b70fc1
+
+",True,False,False,False
+mariadb-corporation___mariadb-connector-c,1218ffac1a9adefd6428e68b6154bc54a04343aa,1,"Fix for CONC-452 and CONC-453:
+
+Various coverity scan fixes, including CONC-452 and CONC-453.
+Special thanks to Lukas Javorsky for fixing numerous covscan
+issues (This patch includes part of his pull request #126).
+
+Coverity scan build was using the following cmake parameters:
+-WITH_EXTERNAL_ZLIB=ON -DWITH_UNIT_TESTS=OFF.
+
+CWE-416 (use after free) in dtoa.c (from netlib) is still open.
+
+",True,True,True,False
+matroska-org___libmatroska,0a2d3e3644a7453b6513db2f9bc270f77943573f,0,"KaxBlockInternal: check EBML lace sizes against available buffer space
+
+",False,False,False,False
+milkytracker___milkytracker,3a5474f9102cbdc10fbd9e7b1b2c8d3f3f45d91b,0,"Fix possible stack corruption with XM instrument headers claiming a size of less than 4
+
+Closes #275
+
+",True,False,False,False
+mistertea___eternalterminal,900348bb8bc96e1c7ba4888ac8480f643c43d3c3,0,"red fixes (#468)
+
+* red fixes
+
+* remove magic number
+",True,False,False,False
+mjg59___pupnp-code,80c2b7a82ab65150c415585be14b1328ec9ccc0a,1,"Indent plus Doxygen in webserver.
+
+",False,False,False,False
+mjurczak___mbed-coap,4647a68e364401e81dbd370728127d844f221d93,0,"Implemented measures to prevent memory leaks in sn_coap_parser_options_parse().
+
+Added a helper uint16_t addition function with overflow detection. The function is used when calculating the extended length and option delta. The overlow detection is needed to avoid wrap-around of option number or length.
+Additional checks in options using sn_coap_parser_options_parse_multiple_options() have been implemented to avoid overwriting of pointers pointing to previously allocated memory.
+
+",False,True,False,False
+mkj___dropbear,8f8a3dff705fad774a10864a2e3dbcfa9779ceff,0,"scp.c: Port OpenSSH CVE-2018-20685 fix (#80)
+
+
+",True,True,True,False
+moddable-opensource___moddable,135aa9a4a6a9b49b60aa730ebc3bcc6247d75c45,0,"XS: #896
+
+",False,False,False,False
+mongodb___mongo,c151e0660b9736fe66b224f1129a16871165251b,0,"SERVER-13573 Fix x.509 auth exception
+
+",True,False,False,False
+mongodb___mongo-python-driver,638bb7fbdc6b565f857462b5533340a8f65af6e7,1,"Support Java and C# UUID byte order PYTHON-387
+
+",False,False,False,False
+mpv-player___mpv,cd09ea92bec55ee0faf31c5a1e27d52dddf057b5,1,"demux_mf: use stream API to open list files
+
+mf:// has an obscure feature that lets you pass a list of filenames
+separated by newlines. Who knows whether anyone is using that. It opened
+these listfiles with fopen(), so the recent stream origin bullshit
+doesn't operate on it. Fix this by using the mpv internal stream API
+instead. Unfortunately there is no fgets(), so write an ad-hoc one. (An
+implementation of line reading via ""stream"" is still in demux_playlist,
+but it's better to keep it quarantined there.)
+
+",True,False,False,False
+mtrojnar___stunnel,0e158f6f007242e1ad0309d743390e8362d79d3f,1,"stunnel-5.56
+
+",False,False,False,True
+mumble-voip___mumble,5632c35d6759f5e13a7dfe78e4ee6403ff6a8e3e,0,"Explicitly remove file permissions for settings and DB
+
+",False,False,False,False
+nagiosenterprises___nagioscore,1b197346d490df2e2d3b1dcce5ac6134ad0c8752,0,"halfway revert hack/configure changes - switch order of daemon_init/drop_privileges
+
+",False,False,False,False
+neoraider___fastd,737925113363b6130879729cdff9ccc46c33eaea,0,"receive: fix buffer leak when receiving invalid packets
+
+For fastd versions before v20, this was just a memory leak (which could
+still be used for DoS, as it's remotely triggerable). With the new
+buffer management of fastd v20, this will trigger an assertion failure
+instead as soon as the buffer pool is empty.
+
+",True,False,False,False
+neovim___neovim,4fad66fbe637818b6b3d6bc5d21923ba72795040,0,"vim-patch:8.0.0056
+
+Problem:    When setting 'filetype' there is no check for a valid name.
+Solution:   Only allow valid characters in 'filetype', 'syntax' and 'keymap'.
+
+https://github.com/vim/vim/commit/d0b5138ba4bccff8a744c99836041ef6322ed39a
+
+",True,False,False,False
+netdata___netdata,1958a34558a2874bb771a9d92dd121f1118e45dc,1,"added rrd memory mode ""none"" to allow netdata act as a proxy to forward metrics to another netdata
+
+",False,False,False,False
+objsys___oocborrt,024f7f70831253540de69cf641954cf5ce53d0bf,1,"Add files via upload
+",False,False,False,False
+ocaml___ocaml,659615c7b100a89eafe6253e7a5b9d84d0e8df74,0,"fix PR#7003 and a few other bugs caused by misuse of Int_val
+
+git-svn-id: http://caml.inria.fr/svn/ocaml/trunk@16525 f963ae5c-01c2-4b8c-9fe0-0dff7051ff02
+
+",True,False,False,False
+oetiker___rrdtool-1.x,64ed5314af1255ab6dded45f70b39cdeab5ae2ec,0,"a proper fix to the bad_format checking misery
+
+Conflicts:
+
+	src/rrd_graph.c
+
+",True,False,False,False
+open-power___skiboot,5be38b672c1410e2f10acd3ad2eecfdc81d5daf7,0,"secvar: fix endian conversion
+
+unpack_timestamp() calls le32_to_cpu() for endian conversion of
+uint16_t ""year"" value. This patch fixes the code to use le16_to_cpu().
+
+Signed-off-by: Nayna Jain <nayna@linux.ibm.com>
+Reviewed-by: Daniel Axtens <dja@axtens.net>
+Signed-off-by: Vasant Hegde <hegdevasant@linux.vnet.ibm.com>
+
+",True,False,False,False
+open5gs___open5gs,a0f2535cb5a29bba6dbbccdb90c74ccd770cc700,0,"A crafted packet from UE can crash SGW-U/UPF
+
+",False,False,False,False
+openbmc___phosphor-host-ipmid,42bed64d8e34d55bae9ab8fb395a00ce412dcd8e,1,"IPMI password entry cleanup
+
+Whenever user is removed from the system, password map in IPMI
+database has to be cleaned up. Similarly password entry must
+be updated when user rename happens. This commit add's API
+changes for the same
+
+Change-Id: I304c721b31fc7fbad019c85d8ca2ecc60ca398d8
+Signed-off-by: Richard Marian Thomaiyar <richard.marian.thomaiyar@linux.intel.com>
+
+",False,False,False,False
+openenclave___openenclave,1e2a9a386a0e7ed53bdc0014aa0141469351805e,1,"Add pread and pwrite
+
+Signed-off-by: Thomas Tendyck <tt@edgeless.systems>
+
+",False,False,False,False
+opensc___pam_p11,c3f0f54e148e0866869a2ff67aab20db2a1949af,1,"Add compatibility for cards without certificates
+
+i.e. OpenPGP card in particular
+
+",False,False,False,False
+opensips___opensips,2d322be656338b17ef4ad22f36d2641a80cfc3dc,1,"Added GRUU support according to RFC 5627
+
+
+
+git-svn-id: svn+ssh://svn.code.sf.net/p/opensips/svn/trunk@8406 689a6050-402a-0410-94f2-e92a70836424
+
+",False,False,False,False
+openthread___openthread,b8c3161281f8e15873f8decabd8eac461717aefe,1,"[commissioner] add network name length check in GeneratePskc() (#4404)
+
+",False,False,False,False
+oracle___linux-uek,49c68f5f892d8c2be00e0a89ff2a035422c03b59,0,"fs: move filp_close() outside of __close_fd_get_file()
+
+Just one caller of this, and just use filp_close() there manually.
+This is important to allow async close/removal of the fd.
+
+Signed-off-by: Jens Axboe <axboe@kernel.dk>
+(cherry picked from commit 6e802a4ba056a6f2f51ac9d54eead3ed6f9829a2)
+Conflicts:
+    drivers/android/binder.c: no real conflict but code base difference
+Orabug: 33413846
+Signed-off-by: Prasad Singamsetty <prasad.singamsetty@oracle.com>
+Reviewed-by: Himanshu Madhani <himanshu.madhani@oracle.com>
+Signed-off-by: Brian Maly <brian.maly@oracle.com>
+
+",False,False,False,False
+osquery___osquery,5cd2d6cbd3f86ffd9c272d98dba561a7ea310484,1,"detangle: Move platform setup and teardown out of Initializer
+
+",False,False,False,False
+pbatard___rufus,36cadcfcca1e3a0bcfa5428e3e71eefe1cc618d4,1,"[pki] improve error handling
+
+* FormatMessage() does not handle PKI errors
+* Also fix an issue with non-official version detection when the language is not English
+
+",True,False,False,False
+phaag___nfdump,3b006ededaf351f1723aea6c727c9edd1b1fff9b,0,"Fix potential unsigned integer underflow
+
+",True,False,False,False
+polarssl___polarssl,1922a4e6aade7b1d685af19d4d9339ddb5c02859,0,"ssl_parse_certificate() now calls x509parse_crt_der() directly
+
+",False,False,False,False
+powerdns___pdns,6cf71cf4d7b55a780c8bb8f35cb22c4be585757e,1,"Limit the maximum length of a qname
+
+",False,False,False,False
+projectacrn___acrn-hypervisor,25c0e3817eb332660dd63d1d4522e63dcc94e79a,0,"hv: validate input for dmar_free_irte function
+
+ Malicious input 'index' may trigger buffer
+ overflow on array 'irte_alloc_bitmap[]'.
+
+ This patch validate that 'index' shall be
+ less than 'CONFIG_MAX_IR_ENTRIES' and also
+ remove unnecessary check on 'index' in
+ 'ptirq_free_irte()' function with this fix.
+
+Tracked-On: #6132
+Signed-off-by: Yonghua Huang <yonghua.huang@intel.com>
+
+",True,True,True,False
+psi-im___iris,02e976d4426a1319a7af7d26d7aba9d8c6077570,0,"Try to fix XMPP Client User Impersonation Vulnerability
+
+",True,True,True,False
+puma___puma,50185aec02e4f44967e8bc65035b019d38cf2b1a,1,"Fail build if compiling extensions raises warnings (#1953) (#2494)
+
+* Fail build if compiling extensions raises warnings (#1953)
+
+Make warning into errors and also fix all compiler warnings reported in
+mini_ssl source code.
+
+* Fix some compiler warnings and errors reported by checks
+
+* Add MAKE_WARNINGS_INTO_ERRORS env variable
+
+MAKE_WARNINGS_INTO_ERRORS environment variable toggles whether a build should
+treat all warnings into errors or not.
+
+Move appending WERRORFLAG to cflags after OpenSSL methods verification because
+on some specifics builds this causes mkmf to wrongly detect methods in OpenSSL
+headers.
+
+* Add noentry to write date to avoid unused variables
+
+* Ignore implicit-fallthrough warnings
+
+Those warnings are related to ragel state machine generated code.
+
+* Enforce no warnings on GH Actions
+
+* Update History.md file reflecting latest changes
+",True,False,False,False
+qt___qtbase,6b400e3147dcfd8cc3a393ace1bd118c93762e0c,0,"Improve fix for avoiding huge number of tiny dashes
+
+Some pathological cases were not caught by the previous fix.
+
+Fixes: QTBUG-95239
+Pick-to: 6.2 6.1 5.15
+Change-Id: I0337ee3923ff93ccb36c4d7b810a9c0667354cc5
+Reviewed-by: Robert Löhning <robert.loehning@qt.io>
+
+",True,False,False,False
+qt___qtsvg,36cfd9efb9b22b891adee9c48d30202289cfa620,0,"Do stricter error checking when parsing path nodes
+
+The SVG spec mandates that path parsing should terminate on the first
+error encountered, and an error be reported. To improve the handling
+of corrupt files, implement such error handling, and also limit the
+number of QPainterPath elements to a reasonable range.
+
+Fixes: QTBUG-96044
+Pick-to: 6.2 5.15 5.12
+Change-Id: Ic5e65d6b658516d6f1317c72de365c8c7ad81891
+Reviewed-by: Allan Sandfeld Jensen <allan.jensen@qt.io>
+Reviewed-by: Robert Löhning <robert.loehning@qt.io>
+
+",True,False,False,False
+randombit___botan,2cfa191a940b7b884f24d23d94227ff382c672b4,1,"Add EC_Group::inverse_mod_order
+
+Centralizing this logic allows curve specific implementations such
+as using a precomputed ladder for exponentiating by p - 2
+
+GH #1479
+
+",False,False,False,False
+redis___hiredis,76a7b10005c70babee357a7d0f2becf28ec7ed1e,0,"Fix for integer/buffer overflow CVE-2021-32765
+
+This fix prevents hiredis from trying to allocate more than `SIZE_MAX`
+bytes, which would result in a buffer overrun.
+
+[Full Details](https://github.com/redis/hiredis/security/advisories/GHSA-hfm9-39pp-55p2)
+
+",True,True,True,False
+relic-toolkit___relic,365744449ba99ee66de2880902d774ec0da5ed20,1,"updates
+
+",False,False,False,False
+resiprocate___resiprocate,c6e91cd00ec65098c3bc3c020de5f16f86a5ec40,1,"Initial revision
+
+
+git-svn-id: https://svn.resiprocate.org/rep/resiprocate/main@1479 ddefafc4-47db-0310-ae44-fa13212b10f2
+
+",False,False,False,True
+rizinorg___rizin,aa6917772d2f32e5a7daab25a46c72df0b5ea406,0,"Fix oob write for dwarf with abbrev with count 0 (Fix #2083) (#2086)
+
+
+",True,False,False,False
+samtools___htslib,29c294e6842a56ba3b9a24a24a5f6de1575b0961,1,"Fixed a raft of integer overflows in VCF land.
+
+- Cast data into size_t before multiplication to avoid wrapping around
+  int32.
+
+- Added checks for return values to align_mem and ks_resize
+
+- Simplified the byzantine calculation in align_mem
+
+- Fixed kroundup_size_t and kroundup32 so they cannot wrap around to
+  zero and turn the realloc into a free.
+
+- Also added a check for ~2Gb on total length of FORMAT fields, which
+  nullifies the need for some of the above.  We may wish to remove
+  this at some point if we want to cope with truely mammoth
+  multi-sample data, and the above fixes means doing so will not
+  expose bugs.
+
+  However for now this check adds protection against malformed data
+  creating excessive memory usage and CPU requirements.
+
+Credit to OSS-Fuzz
+Fixes oss-fuzz 21139
+Fixes oss-fuzz 20881
+
+",True,False,False,False
+silnrsi___graphite,4dc0e5bab12f0da9c9857dfec0612e57802af808,1,"Check Glat table size earlier
+
+",False,False,False,False
+sipa___bitcoin,7bf8b7c25c944110dbe85ef9e4eebd858da34158,1,"-bip16 option (default: 1) to support / not support BIP 16. And bumped default BIP16 switchover date from Feb 15 to Mar 1
+
+",False,False,False,False
+skalenetwork___sgxwallet,77425c862ad20cd270d42c54f3d63e1eb4e02195,0,"SKALE-3205-restart
+
+",False,False,False,False
+skvadrik___re2c,c4603ba5ce229db83a2a4fb93e6d4b4e3ec3776a,0,"Fix crash in lexer refill (reported by Agostino Sarubbo).
+
+The crash happened in a rare case of a very long lexeme that doen't fit
+into the buffer, forcing buffer reallocation.
+
+The crash was caused by an incorrect calculation of the shift offset
+(it was smaller than necessary). As a consequence, the data from buffer
+start and up to the beginning of the current lexeme was not discarded
+(as it should have been), resulting in less free space for new data than
+expected.
+
+",True,False,False,False
+snapcore___snapd,bc463e228508034cbd1fe14ee30d7c7a301dbb4e,1,"Split off mount support functions to dedicated module
+
+Note that unlike what was there before, all functions are always defined,
+regardless of STRICT_CONFINEMENT. The body of some functions ends up being
+empty but they are always there.
+
+Signed-off-by: Zygmunt Krynicki <zkrynicki@gmail.com>
+
+",False,False,False,False
+solokeys___solo,3b4b6dd4fef981b2372bdbe3084806c476d98331,1,"remove solo functions from device.h
+
+",False,False,False,False
+sonicdoe___detect-character-encoding,181565b9bbe8f06add71e4269df91b5e367ffb32,1,"Added support of nan@2.0.9
+
+",False,False,False,False
+sparklemotion___nokogiri,47e251642c2263c5176cf2d402fc63f74ec2ee50,1,"fix(memory): Ensure RelaxNG parsing does not leak the parser context
+
+Fixes #2114
+
+",True,False,False,False
+sprinfall___webcc,26bb6b341a647e42e8fcbe73d14d0740aa314758,1,"introduce string_view
+
+",False,False,False,False
+squid-cache___squid,051824924c709bd6162a378f746fb859454c674e,0,"Merge pull request from GHSA-jjq6-mh2h-g39h
+
+
+",False,False,False,False
+stachenov___quazip,5d2fc16a1976e5bf78d2927b012f67a2ae047a98,0,"Fixed the Zip Slip vulnerability in JlCompress
+
+When extracting a file with a dangerous path like ""../evil.exe""
+from a ZIP archive with JlCompress::extractDir(), the target
+file would be created outside of the target directory, potentially
+even overwriting an existing file there.
+
+",True,True,True,False
+stedolan___jq,52487ff81258ed65992065a2a6ffa1286064f6eb,1,"Remove globals from parser, use explicit structure.
+
+",False,False,False,False
+stephane___libmodbus,5ccdf5ef79d742640355d1132fa9e2abc7fbaefc,0,"Fix VD-1301 and VD-1302 vulnerabilities
+
+This patch was contributed by Maor Vermucht and Or Peles from
+VDOO Connected Trust.
+
+",True,True,True,False
+stoth68000___media-tree,065e1477d277174242e73e7334c717b840d0693f,1,"[media] saa7164: fix sparse warnings
+
+Fix many sparse warnings:
+
+drivers/media/pci/saa7164/saa7164-core.c:97:18: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-core.c:122:31: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-core.c:122:31: warning: incorrect type in initializer (different address spaces)
+drivers/media/pci/saa7164/saa7164-core.c:122:31:    expected unsigned char [noderef] [usertype] <asn:2>*bufcpu
+drivers/media/pci/saa7164/saa7164-core.c:122:31:    got unsigned char [usertype] *<noident>
+drivers/media/pci/saa7164/saa7164-core.c:282:44: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-core.c:286:38: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-core.c:286:35: warning: incorrect type in assignment (different address spaces)
+drivers/media/pci/saa7164/saa7164-core.c:286:35:    expected unsigned char [noderef] [usertype] <asn:2>*p
+drivers/media/pci/saa7164/saa7164-core.c:286:35:    got unsigned char [usertype] *<noident>
+drivers/media/pci/saa7164/saa7164-core.c:352:44: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-core.c:527:53: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-core.c:129:30: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:133:38: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:133:72: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:134:35: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:287:61: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:288:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:289:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:290:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:291:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:292:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:293:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:294:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-fw.c:548:52: warning: incorrect type in argument 5 (different address spaces)
+drivers/media/pci/saa7164/saa7164-fw.c:548:52:    expected unsigned char [usertype] *dst
+drivers/media/pci/saa7164/saa7164-fw.c:548:52:    got unsigned char [noderef] [usertype] <asn:2>*
+drivers/media/pci/saa7164/saa7164-fw.c:579:44: warning: incorrect type in argument 5 (different address spaces)
+drivers/media/pci/saa7164/saa7164-fw.c:579:44:    expected unsigned char [usertype] *dst
+drivers/media/pci/saa7164/saa7164-fw.c:579:44:    got unsigned char [noderef] [usertype] <asn:2>*
+drivers/media/pci/saa7164/saa7164-fw.c:597:44: warning: incorrect type in argument 5 (different address spaces)
+drivers/media/pci/saa7164/saa7164-fw.c:597:44:    expected unsigned char [usertype] *dst
+drivers/media/pci/saa7164/saa7164-fw.c:597:44:    got unsigned char [noderef] [usertype] <asn:2>*
+drivers/media/pci/saa7164/saa7164-bus.c:36:36: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-bus.c:41:36: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-bus.c:151:19: warning: incorrect type in assignment (different base types)
+drivers/media/pci/saa7164/saa7164-bus.c:151:19:    expected unsigned short [unsigned] [usertype] size
+drivers/media/pci/saa7164/saa7164-bus.c:151:19:    got restricted __le16 [usertype] <noident>
+drivers/media/pci/saa7164/saa7164-bus.c:152:22: warning: incorrect type in assignment (different base types)
+drivers/media/pci/saa7164/saa7164-bus.c:152:22:    expected unsigned int [unsigned] [usertype] command
+",True,False,False,False
+strukturag___libde265,8e89fe0e175d2870c39486fdd09250b230ec10b8,0,"error on out-of-range cpb_cnt_minus1 (oss-fuzz issue 27590)
+
+",False,False,False,False
+swaywm___swaylock,1d1c75b6316d21933069a9d201f966d84099f6ca,0,"Add support for ext-session-lock-v1
+
+This is a new protocol to lock the session [1]. It should be more
+reliable than layer-shell + input-inhibitor.
+
+[1]: https://gitlab.freedesktop.org/wayland/wayland-protocols/-/merge_requests/131
+
+",False,False,False,False
+tbeu___matio,5fa49ef9fc4368fe3d19b5fdaa36d8fa5e7f4606,0,"Fix integer addition overflow
+
+As reported by https://github.com/tbeu/matio/issues/121
+
+",True,True,True,False
+tex-live___texlive-source,6ed0077520e2b0da1fd060c7f88db7b2e6068e4c,0,"writet1 protection against buffer overflow
+
+git-svn-id: svn://tug.org/texlive/trunk/Build/source@48697 c570f23f-e606-0410-a88d-b1316a301751
+
+",False,True,False,False
+the-tcpdump-group___libpcap,dee8194481b61a9136d3e613af7c4fdb16387cf0,1,"If a routine is declared static, define it as static.
+
+This squelches some warnings.
+
+While we're at it, use kernel normal form for function defintions.
+
+",False,False,False,False
+tigervnc___tigervnc,3c5be39e92ef06902a5c502616ec052381345f7a,1,"[Development] Rename CSecurityTLSBase class to CSecurityTLS.
+
+
+git-svn-id: svn://svn.code.sf.net/p/tigervnc/code/trunk@4110 3789f03b-4d11-0410-bbf8-ca57d06f2519
+
+",False,False,False,False
+tildearrow___furnace,0eb02422d5161767e9983bdaa5c429762d3477ce,0,"fix possible pattern crash
+
+issue #325
+
+",True,False,False,False
+tillkamppeter___ippusbxd,05b615ae49f41e3fbf387a0d92faa3cbd84ac776,1,"Add no-printer debug/development mode
+
+This new mode allows to run the daemon and to open the port on
+localhost without having an IPP-over-USB printer. It simply ignores
+the content of any request from a client and answers the request with
+a short message in HTML, which especially means that if one accesses
+with a browser, the message gets displayed.
+
+This mode is for testing and debugging the TCP interface if one has no
+IPP-over-USB printer handy, for example for security-auditing or for
+regression testing during package build on a distribution's build
+servers.
+
+The mode is activated by the ""-N"" command line option and makes the
+options for identifying a USB printer ignored. It does not make sense
+for production use.
+
+",False,True,False,False
+tmate-io___tmate-ssh-server,1c020d1f5ca462f5b150b46a027aaa1bbe3c9596,0,"Harden /tmp/tmate directory
+
+Suggested by Matthias Gerstner
+
+",False,False,False,False
+torproject___tor,79b59a2dfcb68897ee89d98587d09e55f07e68d7,0,"TROVE-2017-004: Fix assertion failure in relay_send_end_cell_from_edge_
+
+This fixes an assertion failure in relay_send_end_cell_from_edge_() when an
+origin circuit and a cpath_layer = NULL were passed.
+
+A service rendezvous circuit could do such a thing when a malformed BEGIN cell
+is received but shouldn't in the first place because the service needs to send
+an END cell on the circuit for which it can not do without a cpath_layer.
+
+Fixes #22493
+
+Reported-by: Roger Dingledine <arma@torproject.org>
+Signed-off-by: David Goulet <dgoulet@torproject.org>
+
+",True,False,False,False
+trgil___gilcc,803969389ca9c06237075a7f8eeb1a19e6651759,0,"Fix parser tmp-buffer overflow issue
+
+",True,True,True,False
+troglobit___ssdp-responder,c82ca705427d00cdb573674e5641b0f90b50829a,1,"Major refactor, pivot code from SOCK_RAW to SOCK_DGRAM
+
+- One multicast socket for receiving, bound to 239.255.255.250:1900
+- One shared unicast/multicast socket for sending reply/notify, bound
+  to ifaddr:1900, we also join 239.255.255.250 to ensure we recieve
+  M-SEARCH queries on all interfaces, regardless of the routing table
+- Move web server to port 1901
+- Find all system interface addresses, treat each as a separate
+  interface and join 239.255.255.250
+
+Signed-off-by: Joachim Nilsson <troglobit@gmail.com>
+
+",False,False,False,False
+tryghost___node-sqlite3,593c9d498be2510d286349134537e3bf89401c4a,0,"bug: fix segfault of invalid toString() object (#1450)
+
+* bug: verify toString() returns valid data
+* test: faulty toString test
+",True,False,False,False
+turbovnc___turbovnc,5d5c7140058ff648a71d27d7a690f53aa1c7963f,1,"Doc: Use more consistent/standard terminology
+
+- ""server machine"" = ""VNC host"", ""TurboVNC host"", or ""host"", depending
+  on the context
+- ""machine"" = ""host"", when referring to the machine on which the VNC
+  server runs
+- ""server"" = ""host"", when referring to the machine rather than the
+  software
+- ""server"" = ""session"", when referring to a specific instance of Xvnc
+- ""TurboVNC Server session"" = ""TurboVNC session"" (""TurboVNC Server
+  session"" is redundant)
+- ""server session"" = ""VNC session"", when used generically, or ""TurboVNC
+  session"", when it applies only to TurboVNC
+- ""client"" = ""viewer"", when referring to the software rather than the
+  machine
+- Use specific references to the TurboVNC Server and Viewer (as opposed
+  to generic references, such as ""a TurboVNC server"" or ""TurboVNC
+  viewers"") when referring to performance, since we can't guarantee the
+  same performance with anyone else's software, but leave the generic
+  references when referring to compatibility (mainly because
+  LibVNCServer/LibVNCCLient is arguably ""a TurboVNC server/viewer"",
+  since it uses our codec and all of our extensions.)
+
+ChangeLog.md:
+- Fix a factual error in the description of 1.2[6] (not that it matters,
+  given that the applet feature no longer exists)
+
+unix/Xvnc/README:
+- Eliminate vestigial reference to Xorg 7.7
+
+unix/Xvnc/programs/Xserver/Xvnc.man:
+- ""XFree86"" = ""X.org""
+
+unix/Xvnc/programs/Xserver/hw/vnc/auth.c:
+- Change vestigial ""authentication method"" references to ""security
+  type"", both in identifier names and user-visible messages
+
++ A few minor formatting tweaks
+
+",True,True,True,True
+ucbrise___opaque,33a28439438443968dd6f52d67582a18dc7e29c1,1,"Prevent Spark shell from exiting upon exception (#50)
+
+This PR introduces logic that prevents the Spark shell from exiting upon an exception. Opaque now handles enclave errors by catching C++ exceptions and rethrowing them with JNI.
+
+Also introduces `OpaqueException`, a type of Java exception representing an exception occurring from within an Opaque enclave.
+
+Refactors some code to throw C++ runtime errors that are caught in `ecall`s, which then proceed to throw `OpaqueException`s. Previously, Opaque would simply exit out of the Spark shell.
+
+Adds a test to test this functionality.
+
+Fixes #27.
+
+Co-authored-by: Ankur Dave <ankurdave@gmail.com>
+",True,False,False,False
+ultravnc___ultravnc,04ad89062cfbcc9f927ca0b5fae3b4dc2365c030,1,"viewer Dialog , bug fix, cleanup
+
+",True,False,False,True
+umlaeute___v4l2loopback,3f8c928bd1c88833a6b39ab60c8418b5f6180363,1,"make sure to neither exceed size of cap->card nor dev->card_label
+
+",False,False,False,False
+unbit___uwsgi,678726859c7b76b6f9c4d8d422533648fd604594,1,"applied Łukasz Mierzwa patch for carbon no workers
+
+",True,False,False,True
+veyon___veyon,cde893085beadc05d23688ac9dc0eed2b0b0c8f6,1,"Platform: Windows: more wide string and const cast fixes
+
+",True,False,False,False
+vslavik___winsparkle,07fe601a231a58a940c73aa1308deaa60855021a,1,"Fix CleanLeftovers can't handle unicode path
+
+",True,False,False,False
+wez___atomicparsley,020176f688d9efec68f1ce1b100e052bff1cfc2e,1,"fix memory leak and avoid some heap allocations
+
+It's not necessary to heap allocate these small buffers; using
+the stack avoids the need to remember to free them as well.
+
+Refs: #30
+Fixes: #31
+
+",True,False,False,False
+wireapp___wire-avs,40d373ede795443ae6f2f756e9fb1f4f4ae90bbe,0,"Import latest release-7.1 files from old repo
+
+",False,False,False,True
+wolfssl___wolfmqtt,237f693c5731dcbd6adc9de69d9f575421c4414e,1,"Added support for returning publish reason code with MQTT 5.
+
+",False,False,False,False
+xelerance___openswan,9eaa6c2a823c1d2b58913506a15f9474bf857a3d,0,"wo#7449 . verify padding contents for IKEv2 RSA sig check
+
+Special thanks to Sze Yiu Chau of Purdue University (schau@purdue.edu)
+who reported the issue.
+
+",False,False,False,False
+yast___yast-core,1808259f4ef4697569bf41c8c27ca169425181c9,1,"agent-ini: do not truncate strings longer than 2048 while writing (bnc#492859)
+
+svn path=/trunk/core/; revision=56967
+
+",False,False,False,False
+zcash___zcash,69c4391b0f5ff225bf063df6dc5ceff4549191c1,1,"Check commitment validity within the decryption API for Sapling note plaintexts.
+
+",False,False,False,False
+zhaozg___lua-openssl,4c868b68ff46e1ce9feaed83dc0c18ecce82761d,1,"fix code style
+
+",True,False,False,False
+zyantific___zydis,55dd08c210722aed81b38132f5fd4a04ec1943b5,0,"Fix struct initialization in formatter
+
+",True,False,False,False
+albertodemichelis___squirrel,23a0620658714b996d20da3d4dd1a0dcf9b0bd98,0,"check max member count in class
+
+",False,False,False,False
+arangodb___arangodb,75b3b2e21fd4a6a43e7a544fea40231b8e5faf76,1,"Mark Foxx, Frontend and JS startup options as Coordinator and single server only (#11232)
+
+
+",False,False,False,False
+bitlbee___bitlbee,30d598ce7cd3f136ee9d7097f39fa9818a272441,0,"purple: Fix crash on ft requests from unknown contacts
+
+Followup to 701ab81 (included in 3.5) which was a partial fix which only
+improved things for non-libpurple file transfers (that is, just jabber)
+
+",True,False,False,False
+bittorrent___bootstrap-dht,bbc0b7191e3f48461ca6e5b1b34bdf4b3f1e79a9,1,"update version of lazy_bdecode from libtorrent
+
+",False,False,False,False
+cesanta___mongoose,30bfb245f5d6f5cf5559e2f62767955d32663032,1,"Make mongoose more bare-metal Keil friendly. Declare settings after arch. Introduce MG_ENABLE_FILE
+
+",False,False,False,False
+collectd___collectd,b589096f907052b3a4da2b9ccc9b0e2e888dfc18,0,"network plugin: Fix heap overflow in parse_packet().
+
+Emilien Gaspar has identified a heap overflow in parse_packet(), the
+function used by the network plugin to parse incoming network packets.
+
+This is a vulnerability in collectd, though the scope is not clear at
+this point. At the very least specially crafted network packets can be
+used to crash the daemon. We can't rule out a potential remote code
+execution though.
+
+Fixes: CVE-2016-6254
+
+",True,True,True,False
+crawl___crawl,3eb5a028ed162d6cdcd38458d4314d8081838e59,1,"Split Clua::init_lua()
+
+This commit allows Clua instances to not load most of the stuff that
+clua and dlua load.
+
+This commit also inlines load_cmacro() and load_chooks(), since these
+functions were not descriptive of what the code actually did.
+
+",False,False,False,False
+domoticz___domoticz,cc83cf857107adc4d3154c4537299a23277e732c,1,"replace all special chars for safe html
+
+",False,False,False,False
+googlei18n___sfntly,53e7e87e47c9d9ce7579e53583904ce4921daead,1,"Port files under /data to Aug 11 version.
+ReadableFontData.Search*() not ported since they're already in another CL under review.
+
+
+",False,False,False,False
+jasper-software___jasper,41f214b121b837fa30d9ca5f2430212110f5cd9b,0,"Fixes #264.
+
+The JP2 decoder was allowing the decoding of a code stream to be
+attempted when the stream has inconsistent values for the number of
+components and/or the component types.  For such invalid streams,
+only a warning would be issued and decoding would proceed.  This is
+dangerous, however, as it can lead to many unexpected paths through
+the code, which in some cases have been demonstrated to result in
+security vulnerabilities.  This code change makes decoding of these
+types invalid code streams a hard error.
+
+",True,True,True,False
+jsummers___deark,287f5ac31dfdc074669182f51ece637706070eeb,0,"pict: Fixed a bug with ICC profile extraction
+
+Could cause a NULL pointer dereference.
+
+Found by F. Çelik.
+
+",True,False,False,False
+kamailio___kamailio,2fbc66fb8789a9e0749aca301119ab7c046676c5,1,"tmx: t_precheck_tran() - light filtering of retransmissions
+
+- keep track of processed messages per process to catch retransmissions
+  in early phase, to avoid simultaneous processing until transaction is
+  created
+
+",False,False,False,False
+laverdet___isolated-vm,2646e6c1558bac66285daeab54c7d490ed332b15,0,"Don't invoke accessors or proxies via Reference functions
+
+",False,False,False,False
+leesavide___abcm2ps,2f56e1179cab6affeb8afa9d6c324008fe40d8e3,0,"fix: array overflow when wrong duration in voice overlay
+
+Issue #83,
+
+",True,True,True,False
+libreswan___libreswan,2899351224fe2940aec37d7656e1e392c0fe07f0,0,"SECURITY: Properly handle IKEv2 I1 notification packet without KE payload
+
+",False,True,False,False
+lighttpd___lighttpd1.4,32120d5b8b3203fc21ccb9eafb0eaf824bb59354,0,"[core] fix abort in http-parseopts (fixes #2945)
+
+fix abort in server.http-parseopts with url-path-2f-decode enabled
+
+(thx stze)
+
+x-ref:
+  ""Security - SIGABRT during GET request handling with url-path-2f-decode enabled""
+  https://redmine.lighttpd.net/issues/2945
+
+",True,True,True,False
+luke-jr___bfgminer,c80ad8548251eb0e15329fc240c89070640c9d79,0,"Stratum: extract_sockaddr: Truncate overlong addresses rather than stack overflow
+
+Thanks to Mick Ayzenberg <mick@dejavusecurity.com> for finding this!
+
+",False,True,False,False
+lxc___lxcfs,35482f9149cb4fd6810f5e896cc225e5cbd09439,1,"convert to using cgfs instead of cgmanager
+
+remove lxcfs_mkdir - it is not needed since we don't need a clean dbus connection
+
+Signed-off-by: Serge Hallyn <serge.hallyn@ubuntu.com>
+
+",False,False,False,False
+mjg59___linux,3482fb5e0c1c20ce0dbcfc5ca3b6558a8c455b10,1,"ACPI, APEI, EINJ: Changes to the ACPI/APEI/EINJ debugfs interface
+
+When I added support for ACPI5 I made the assumption that
+injected processor errors would just need to know the APICID,
+memory errors just the address and mask, and PCIe errors just the
+segment/bus/device/function. So I had the code check the type of injection
+and multiplex the ""param1"" value appropriately.
+
+This was not a good assumption :-(
+
+There are injection scenarios where we need to specify more than one of
+these items. E.g. injecting a cache error we need to specify an APICID
+of the cpu that owns the cache, and also an address (so that we can trip
+the error by accessing the address).
+
+Add a ""flags"" file to give the user direct access to specify which items
+are valid in the ACPI SET_ERROR_TYPE_WITH_ADDRESS structure. Also add
+new files param3 and param4 to hold all these values.
+
+For backwards compatability with old injection scripts we maintain the
+old behaviour if flags remains set at zero (or is reset to 0).
+
+Acked-by: Naveen N. Rao <naveen.n.rao@linux.vnet.ibm.com>
+Signed-off-by: Tony Luck <tony.luck@intel.com>
+
+",False,False,False,False
+monkey___monkey,15f72c1ee5e0afad20232bdf0fcecab8d62a5d89,0,"Mandril: check decoded URI (fix #92)
+
+Signed-off-by: Eduardo Silva <eduardo@monkey.io>
+
+",True,False,False,False
+mysql___mysql-server,0dbd5a8797ed4bd18e8b883988fb62177eb0f73f,0,"Bug#21973610: BUFFER OVERFLOW ISSUES
+
+Description : Incorrect usage of sprintf/strcpy caused
+              possible buffer overflow issues at various
+              places.
+
+Solution : - Fixed mysql_plugin and mysqlshow
+           - Fixed regex library issues
+
+Reviewed-By : Georgi Kodinov <georgi.kodinov@oracle.com>
+Reviewed-By : Venkata S Murthy Sidagam <venkata.sidagam@oracle.com>
+
+",True,True,True,False
+ned14___nedmalloc,2965eca30c408c13473c4146a9d47d547d288db1,0,"Avoid overflowing allocation size in calloc()
+
+",False,False,False,False

@@ -1,0 +1,5175 @@
+repo,commit_id,label,commit_date,url,status,commit_message,diff,diff_truncated,error
+01org___tpm2.0-tools,a351091921c8b7d73a7193eaa56933f16c5dfb7f,1,1488402035.0,https://github.com/01org/tpm2.0-tools.git,ok,"fix build warning
+
+Fixes #184
+
+Signed-off-by: William Roberts <william.c.roberts@intel.com>
+
+","diff --git a/lib/string-bytes.c b/lib/string-bytes.c
+index 4f110d9..2f47891 100644
+--- a/lib/string-bytes.c
++++ b/lib/string-bytes.c
+@@ -4,6 +4,27 @@
+ #include <stdio.h>
+ 
+ #include ""string-bytes.h""
++
++bool string_bytes_concat_buffer(TPM2B_MAX_BUFFER *result, TPM2B *append) {
++
++    if (!result || !append) {
++        return false;
++    }
++
++    if ((result->t.size + append->size) < result->t.size) {
++        return false;
++    }
++
++    if ((result->t.size + append->size) > MAX_DIGEST_BUFFER) {
++        return false;
++    }
++
++    memcpy(&result->t.buffer[result->t.size], append->buffer, append->size);
++    result->t.size += append->size;
++
++    return true;
++}
++
+ bool string_bytes_get_uint16(const char *str, uint16_t *value) {
+ 
+     uint32_t tmp;
+diff --git a/lib/string-bytes.h b/lib/string-bytes.h
+index 45c0f89..2ab8136 100644
+--- a/lib/string-bytes.h
++++ b/lib/string-bytes.h
+@@ -9,6 +9,17 @@
+ int str2ByteStructure(const char *inStr, UINT16 *byteLenth, BYTE *byteBuffer);
+ int hex2ByteStructure(const char *inStr, UINT16 *byteLenth, BYTE *byteBuffer);
+ 
++/**
++ * Appends a TPM2B buffer to a MAX buffer.
++ * @param result
++ *  The MAX buffer to append to
++ * @param append
++ *  The buffer to append to result.
++ * @return
++ *  true on success, false otherwise.
++ */
++bool string_bytes_concat_buffer(TPM2B_MAX_BUFFER *result, TPM2B *append);
++
+ /**
+  * Converts a numerical string into a uint32 value.
+  * @param str
+diff --git a/lib/tpm_kdfa.c b/lib/tpm_kdfa.c
+index 0614444..0ba8679 100644
+--- a/lib/tpm_kdfa.c
++++ b/lib/tpm_kdfa.c
+@@ -84,7 +84,10 @@ TPM_RC tpm_kdfa(TSS2_SYS_CONTEXT *sapi_context, TPMI_ALG_HASH hashAlg,
+             return( rval );
+         }
+ 
+-        ConcatSizedByteBuffer( resultKey, &(tmpResult.b) );
++        bool res = string_bytes_concat_buffer(resultKey, &(tmpResult.b));
++        if (!res) {
++            return TSS2_SYS_RC_BAD_VALUE;
++        }
+     }
+ 
+     // Truncate the result to the desired size.
+diff --git a/lib/tpm_session.c b/lib/tpm_session.c
+index 735044d..82c223c 100644
+--- a/lib/tpm_session.c
++++ b/lib/tpm_session.c
+@@ -25,10 +25,12 @@
+ // THE POSSIBILITY OF SUCH DAMAGE.
+ //**********************************************************************;
+ 
+-#include <sapi/tpm20.h>
+-
++#include <stdbool.h>
+ #include <stdlib.h>
+ 
++#include <sapi/tpm20.h>
++
++#include ""string-bytes.h""
+ #include ""tpm_kdfa.h""
+ #include ""tpm_session.h""
+ 
+@@ -44,6 +46,42 @@ typedef struct {
+ static SESSION_LIST_ENTRY *local_sessions_list = 0;
+ static INT16 local_session_entries_used = 0;
+ 
++/*
++ * GetDigestSize() was taken from the TSS code base
++ * and moved here since it was not part of the public
++ * exxported API at the time.
++ */
++typedef struct {
++    TPM_ALG_ID  algId;
++    UINT16      size;  // Size of digest
++} HASH_SIZE_INFO;
++
++HASH_SIZE_INFO   hashSizes[] = {
++    {TPM_ALG_SHA1,          SHA1_DIGEST_SIZE},
++    {TPM_ALG_SHA256,        SHA256_DIGEST_SIZE},
++#ifdef TPM_ALG_SHA384
++    {TPM_ALG_SHA384,        SHA384_DIGEST_SIZE},
++#endif
++#ifdef TPM_ALG_SHA512
++    {TPM_ALG_SHA512,        SHA512_DIGEST_SIZE},
++#endif
++    {TPM_ALG_SM3_256,       SM3_256_DIGEST_SIZE},
++    {TPM_ALG_NULL,0}
++};
++
++static UINT16 GetDigestSize( TPM_ALG_ID authHash )
++{
++    INT8  i;
++    for(i = 0; i < ( sizeof( hashSizes ) / sizeof( HASH_SIZE_INFO ) ); i++ )
++    {
++        if( hashSizes[i].algId == authHash )
++            return hashSizes[i].size;
++    }
++
++    // If not found, return 0 size, and let TPM handle the error.
++    return( 0 );
++}
++
+ static TPM_RC AddSession( SESSION_LIST_ENTRY **sessionEntry )
+ {
+     SESSION_LIST_ENTRY **newEntry;
+@@ -140,16 +178,16 @@ static TPM_RC StartAuthSession(TSS2_SYS_CONTEXT *sapi_context, SESSION *session
+         {
+             // Generate the key used as input to the KDF.
+             // Generate the key used as input to the KDF.
+-            rval = ConcatSizedByteBuffer( (TPM2B_MAX_BUFFER *)&key, &( session->authValueBind.b ) );
+-            if( rval != TPM_RC_SUCCESS )
++            bool result = string_bytes_concat_buffer( (TPM2B_MAX_BUFFER *)&key, &( session->authValueBind.b ) );
++            if (!result)
+             {
+-               return rval;
++               return TSS2_SYS_RC_BAD_VALUE;
+             }
+ 
+-            rval = ConcatSizedByteBuffer( (TPM2B_MAX_BUFFER *)&key, &( session->salt.b ) );
+-            if( rval != TPM_RC_SUCCESS )
++            result = string_bytes_concat_buffer( (TPM2B_MAX_BUFFER *)&key, &( session->salt.b ) );
++            if (!result)
+             {
+-                return rval;
++                return TSS2_SYS_RC_BAD_VALUE;
+             }
+ 
+             bytes = GetDigestSize( session->authHash );
+diff --git a/test/unit/tpm2-rc-decode_unit.c b/test/unit/tpm2-rc-decode_unit.c
+index d9cbe85..1c70beb 100644
+--- a/test/unit/tpm2-rc-decode_unit.c
++++ b/test/unit/tpm2-rc-decode_unit.c
+@@ -545,64 +545,68 @@ tpm2_rc_get_tss_err_code_bad_size_from_sys (void **state)
+ int
+ main (int argc, char* argv[])
+ {
+-    const UnitTest tests[] = {
+-        unit_test (tpm2_rc_is_format_zero_true),
+-        unit_test (tpm2_rc_is_format_zero_false),
+-        unit_test (tpm2_rc_is_format_one_true),
+-        unit_test (tpm2_rc_is_format_one_false),
+-        unit_test (tpm2_rc_is_tpm12_true),
+-        unit_test (tpm2_rc_is_tpm12_false),
+-        unit_test (tpm2_rc_is_tpm2_01),
+-        unit_test (tpm2_rc_is_tpm2_10),
+-        unit_test (tpm2_rc_is_tpm2_11),
+-        unit_test (tpm2_rc_is_vendor_defined_code_all_but_7),
+-        unit_test (tpm2_rc_is_vendor_defined_code_7_set),
+-        unit_test (tpm2_rc_is_vendor_defined_code_8_unset),
+-        unit_test (tpm2_rc_is_vendor_defined_code_10_unset),
+-        unit_test (tpm2_rc_is_vendor_defined_code_no_9),
+-        unit_test (tpm2_rc_is_warning_code_success),
+-        unit_test (tpm2_rc_is_warning_code_8_unset),
+-        unit_test (tpm2_rc_is_warning_code_7_set),
+-        unit_test (tpm2_rc_is_warning_code_10_set),
+-        unit_test (tpm2_rc_is_warning_code_11_unset),
+-        unit_test (tpm2_rc_is_error_code_success),
+-        unit_test (tpm2_rc_is_error_code_8_unset),
+-        unit_test (tpm2_rc_is_error_code_7_set),
+-        unit_test (tpm2_rc_is_error_code_10_set),
+-        unit_test (tpm2_rc_is_error_code_11_set),
+-        unit_test (tpm2_rc_is_error_code_with_parameter_success),
+-        unit_test (tpm2_rc_is_error_code_with_parameter_6_unset),
+-        unit_test (tpm2_rc_is_error_code_with_parameter_7_unset),
+-        unit_test (tpm2_rc_is_error_code_with_handle_success),
+-        unit_test (tpm2_rc_is_error_code_with_handle_6_set),
+-        unit_test (tpm2_rc_is_error_code_with_handle_7_unset),
+-        unit_test (tpm2_rc_is_error_code_with_handle_11_set),
+-        unit_test (tpm2_rc_is_error_code_with_session_success),
+-        unit_test (tpm2_rc_is_error_code_with_session_6_set),
+-        unit_test (tpm2_rc_is_error_code_with_session_7_unset),
+-        unit_test (tpm2_rc_is_error_code_with_session_11_unset),
+-        unit_test (tpm2_rc_get_code_7bit_all),
+-        unit_test (tpm2_rc_get_code_7bit_general_failure),
+-        unit_test (tpm2_rc_get_code_6bit_all),
+-        unit_test (tpm2_rc_get_code_6bit_general_failure),
+-        unit_test (tpm2_rc_get_parameter_number_f),
+-        unit_test (tpm2_rc_get_parameter_number_9),
+-        unit_test (tpm2_rc_get_handle_number_1),
+-        unit_test (tpm2_rc_get_handle_number_7),
+-        unit_test (tpm2_rc_get_handle_number_f),
+-        unit_test (tpm2_rc_get_session_number_1),
+-        unit_test (tpm2_rc_get_session_number_7),
+-        unit_test (tpm2_rc_get_session_number_f),
+-        unit_test (tpm2_rc_get_layer_tpm),
+-        unit_test (tpm2_rc_get_layer_sys),
+-        unit_test (tpm2_rc_get_layer_tcti),
+-        unit_test (tpm2_rc_is_from_tss_tpm),
+-        unit_test (tpm2_rc_is_from_tss_sys),
+-        unit_test (tpm2_rc_is_from_tss_tcti),
+-        unit_test (tpm2_rc_get_tss_err_code_general_from_tcti),
+-        unit_test (tpm2_rc_get_tss_err_code_try_again_from_tcti),
+-        unit_test (tpm2_rc_get_tss_err_code_abi_mismatch_from_sys),
+-        unit_test (tpm2_rc_get_tss_err_code_bad_size_from_sys),
++    (void)argc;
++    (void)argv;
++
++    const struct CMUnitTest tests[] = {
++        cmocka_unit_test (tpm2_rc_is_format_zero_true),
++        cmocka_unit_test (tpm2_rc_is_format_zero_false),
++        cmocka_unit_test (tpm2_rc_is_format_one_true),
++        cmocka_unit_test (tpm2_rc_is_format_one_false),
++        cmocka_unit_test (tpm2_rc_is_tpm12_true),
++        cmocka_unit_test (tpm2_rc_is_tpm12_false),
++        cmocka_unit_test (tpm2_rc_is_tpm2_01),
++        cmocka_unit_test (tpm2_rc_is_tpm2_10),
++        cmocka_unit_test (tpm2_rc_is_tpm2_11),
++        cmocka_unit_test (tpm2_rc_is_vendor_defined_code_all_but_7),
++        cmocka_unit_test (tpm2_rc_is_vendor_defined_code_7_set),
++        cmocka_unit_test (tpm2_rc_is_vendor_defined_code_8_unset),
++        cmocka_unit_test (tpm2_rc_is_vendor_defined_code_10_unset),
++        cmocka_unit_test (tpm2_rc_is_vendor_defined_code_no_9),
++        cmocka_unit_test (tpm2_rc_is_warning_code_success),
++        cmocka_unit_test (tpm2_rc_is_warning_code_8_unset),
++        cmocka_unit_test (tpm2_rc_is_warning_code_7_set),
++        cmocka_unit_test (tpm2_rc_is_warning_code_10_set),
++        cmocka_unit_test (tpm2_rc_is_warning_code_11_unset),
++        cmocka_unit_test (tpm2_rc_is_error_code_success),
++        cmocka_unit_test (tpm2_rc_is_error_code_8_unset),
++        cmocka_unit_test (tpm2_rc_is_error_code_7_set),
++        cmocka_unit_test (tpm2_rc_is_error_code_10_set),
++        cmocka_unit_test (tpm2_rc_is_error_code_11_set),
++        cmocka_unit_test (tpm2_rc_is_error_code_with_parameter_success),
++        cmocka_unit_test (tpm2_rc_is_error_code_with_parameter_6_unset),
++        cmocka_unit_test (tpm2_rc_is_error_code_with_parameter_7_unset),
++        cmocka_unit_test (tpm2_rc_is_error_code_with_handle_success),
++        cmocka_unit_test (tpm2_rc_is_error_code_with_handle_6_set),
++        cmocka_unit_test (tpm2_rc_is_error_code_with_handle_7_unset),
++        cmocka_unit_test (tpm2_rc_is_error_code_with_handle_11_set),
++        cmocka_unit_test (tpm2_rc_is_error_code_with_session_success),
++        cmocka_unit_test (tpm2_rc_is_error_code_with_session_6_set),
++        cmocka_unit_test (tpm2_rc_is_error_code_with_session_7_unset),
++        cmocka_unit_test (tpm2_rc_is_error_code_with_session_11_unset),
++        cmocka_unit_test (tpm2_rc_get_code_7bit_all),
++        cmocka_unit_test (tpm2_rc_get_code_7bit_general_failure),
++        cmocka_unit_test (tpm2_rc_get_code_6bit_all),
++        cmocka_unit_test (tpm2_rc_get_code_6bit_general_failure),
++        cmocka_unit_test (tpm2_rc_get_parameter_number_f),
++        cmocka_unit_test (tpm2_rc_get_parameter_number_9),
++        cmocka_unit_test (tpm2_rc_get_handle_number_1),
++        cmocka_unit_test (tpm2_rc_get_handle_number_7),
++        cmocka_unit_test (tpm2_rc_get_handle_number_f),
++        cmocka_unit_test (tpm2_rc_get_session_number_1),
++        cmocka_unit_test (tpm2_rc_get_session_number_7),
++        cmocka_unit_test (tpm2_rc_get_session_number_f),
++        cmocka_unit_test (tpm2_rc_get_layer_tpm),
++        cmocka_unit_test (tpm2_rc_get_layer_sys),
++        cmocka_unit_test (tpm2_rc_get_layer_tcti),
++        cmocka_unit_test (tpm2_rc_is_from_tss_tpm),
++        cmocka_unit_test (tpm2_rc_is_from_tss_sys),
++        cmocka_unit_test (tpm2_rc_is_from_tss_tcti),
++        cmocka_unit_test (tpm2_rc_get_tss_err_code_general_from_tcti),
++        cmocka_unit_test (tpm2_rc_get_tss_err_code_try_again_from_tcti),
++        cmocka_unit_test (tpm2_rc_get_tss_err_code_abi_mismatch_from_sys),
++        cmocka_unit_test (tpm2_rc_get_tss_err_code_bad_size_from_sys),
+     };
+-    return run_tests (tests);
++
++    return cmocka_run_group_tests(tests, NULL, NULL);
+ }
+diff --git a/test/unit/tpm2-rc-entry_unit.c b/test/unit/tpm2-rc-entry_unit.c
+index 178a40c..396a708 100644
+--- a/test/unit/tpm2-rc-entry_unit.c
++++ b/test/unit/tpm2-rc-entry_unit.c
+@@ -258,35 +258,39 @@ int
+ main (int   argc,
+       char *argv[])
+ {
+-    const UnitTest tests[] = {
+-        unit_test (tpm2_rc_entry_tss_base_rc_general),
+-        unit_test (tpm2_rc_entry_tss_base_rc_insufficient_buffer),
+-        unit_test (tpm2_rc_entry_tss_base_rc_bad_min),
+-        unit_test (tpm2_rc_entry_tss_base_rc_bad_max),
+-        unit_test (tpm2_rc_entry_tss_tcti_rc_general),
+-        unit_test (tpm2_rc_entry_tss_sapi_rc_bad_value),
+-        unit_test (tpm2_rc_entry_parameter_1),
+-        unit_test (tpm2_rc_entry_parameter_a),
+-        unit_test (tpm2_rc_entry_handle_3),
+-        unit_test (tpm2_rc_entry_handle_7),
+-        unit_test (tpm2_rc_entry_session_2),
+-        unit_test (tpm2_rc_entry_session_5),
+-        unit_test (tpm2_rc_entry_layer_tcti_from_general_failure),
+-        unit_test (tpm2_rc_entry_layer_tcti_from_not_permitted),
+-        unit_test (tpm2_rc_entry_layer_sapi_from_no_encrypt_param),
+-        unit_test (tpm2_rc_entry_layer_sapi_from_bad_tcti_structure),
+-        unit_test (tpm2_rc_entry_layer_part2_from_all),
+-        unit_test (tpm2_rc_entry_layer_tpm),
+-        unit_test (tpm2_rc_entry_layer_bad),
+-        unit_test (tpm2_rc_entry_fmt0_failure),
+-        unit_test (tpm2_rc_entry_fmt0_pcr_changed),
+-        unit_test (tpm2_rc_entry_fmt0_bad),
+-        unit_test (tpm2_rc_entry_fmt1_hierarchy),
+-        unit_test (tpm2_rc_entry_fmt1_expired),
+-        unit_test (tpm2_rc_entry_fmt1_bad),
+-        unit_test (tpm2_rc_entry_warn_memory),
+-        unit_test (tpm2_rc_entry_warn_reference_s5),
+-        unit_test (tpm2_rc_entry_warn_bad),
++    (void)argc;
++    (void)argv;
++
++    const struct CMUnitTest tests[] = {
++        cmocka_unit_test (tpm2_rc_entry_tss_base_rc_general),
++        cmocka_unit_test (tpm2_rc_entry_tss_base_rc_insufficient_buffer),
++        cmocka_unit_test (tpm2_rc_entry_tss_base_rc_bad_min),
++        cmocka_unit_test (tpm2_rc_entry_tss_base_rc_bad_max),
++        cmocka_unit_test (tpm2_rc_entry_tss_tcti_rc_general),
++        cmocka_unit_test (tpm2_rc_entry_tss_sapi_rc_bad_value),
++        cmocka_unit_test (tpm2_rc_entry_parameter_1),
++        cmocka_unit_test (tpm2_rc_entry_parameter_a),
++        cmocka_unit_test (tpm2_rc_entry_handle_3),
++        cmocka_unit_test (tpm2_rc_entry_handle_7),
++        cmocka_unit_test (tpm2_rc_entry_session_2),
++        cmocka_unit_test (tpm2_rc_entry_session_5),
++        cmocka_unit_test (tpm2_rc_entry_layer_tcti_from_general_failure),
++        cmocka_unit_test (tpm2_rc_entry_layer_tcti_from_not_permitted),
++        cmocka_unit_test (tpm2_rc_entry_layer_sapi_from_no_encrypt_param),
++        cmocka_unit_test (tpm2_rc_entry_layer_sapi_from_bad_tcti_structure),
++        cmocka_unit_test (tpm2_rc_entry_layer_part2_from_all),
++        cmocka_unit_test (tpm2_rc_entry_layer_tpm),
++        cmocka_unit_test (tpm2_rc_entry_layer_bad),
++        cmocka_unit_test (tpm2_rc_entry_fmt0_failure),
++        cmocka_unit_test (tpm2_rc_entry_fmt0_pcr_changed),
++        cmocka_unit_test (tpm2_rc_entry_fmt0_bad),
++        cmocka_unit_test (tpm2_rc_entry_fmt1_hierarchy),
++        cmocka_unit_test (tpm2_rc_entry_fmt1_expired),
++        cmocka_unit_test (tpm2_rc_entry_fmt1_bad),
++        cmocka_unit_test (tpm2_rc_entry_warn_memory),
++        cmocka_unit_test (tpm2_rc_entry_warn_reference_s5),
++        cmocka_unit_test (tpm2_rc_entry_warn_bad),
+     };
+-    return run_tests (tests);
++
++    return cmocka_run_group_tests(tests, NULL, NULL);
+ }
+diff --git a/tools/tpm2_createprimary.c b/tools/tpm2_createprimary.c
+index 464bd3a..2a9dc52 100644
+--- a/tools/tpm2_createprimary.c
++++ b/tools/tpm2_createprimary.c
+@@ -42,6 +42,7 @@
+ #include <sapi/tpm20.h>
+ #include <tcti/tcti_socket.h>
+ 
++#include ""files.h""
+ #include ""main.h""
+ #include ""options.h""
+ #include ""string-bytes.h""
+diff --git a/tools/tpm2_encryptdecrypt.c b/tools/tpm2_encryptdecrypt.c
+index fdeddf8..3f966c0 100644
+--- a/tools/tpm2_encryptdecrypt.c
++++ b/tools/tpm2_encryptdecrypt.c
+@@ -91,7 +91,7 @@ static bool encryptDecrypt(tpm_encrypt_decrypt_ctx *ctx) {
+ 
+     TPM",True,
+10gen-archive___mongo-c-driver-legacy,1a1f5e26a4309480d88598913f9eebf9e9cba8ca,0,1357594202.0,https://github.com/10gen-archive/mongo-c-driver-legacy.git,ok,"don't mix up int and size_t (first pass to fix that)
+
+","diff --git a/src/bcon.c b/src/bcon.c
+index 87803f9..8b2a2d7 100644
+--- a/src/bcon.c
++++ b/src/bcon.c
+@@ -172,7 +172,7 @@ static bcon_error_t bson_append_bcon_with_state(bson *b, const bcon *bc, bcon_st
+     unsigned char doc_stack[DOC_STACK_SIZE];
+     size_t doc_stack_pointer = 0;
+     size_t array_index = 0;
+-    unsigned int array_index_stack[ARRAY_INDEX_STACK_SIZE];
++    size_t array_index_stack[ARRAY_INDEX_STACK_SIZE];
+     size_t array_index_stack_pointer = 0;
+     char array_index_buffer[ARRAY_INDEX_BUFFER_SIZE]; /* max BSON size */
+     int end_of_data;
+diff --git a/src/bson.c b/src/bson.c
+index ef68c4c..37c299b 100644
+--- a/src/bson.c
++++ b/src/bson.c
+@@ -106,7 +106,7 @@ MONGO_EXPORT int bson_size( const bson *b ) {
+     return i;
+ }
+ 
+-MONGO_EXPORT int bson_buffer_size( const bson *b ) {
++MONGO_EXPORT size_t bson_buffer_size( const bson *b ) {
+     return (b->cur - b->data + 1);
+ }
+ 
+@@ -306,7 +306,7 @@ MONGO_EXPORT bson_bool_t bson_iterator_more( const bson_iterator *i ) {
+ }
+ 
+ MONGO_EXPORT bson_type bson_iterator_next( bson_iterator *i ) {
+-    int ds;
++    size_t ds;
+ 
+     if ( i->first ) {
+         i->first = 0;
+@@ -420,7 +420,7 @@ MONGO_EXPORT int bson_iterator_int( const bson_iterator *i ) {
+     case BSON_INT:
+         return bson_iterator_int_raw( i );
+     case BSON_LONG:
+-        return bson_iterator_long_raw( i );
++        return ( int )bson_iterator_long_raw( i );
+     case BSON_DOUBLE:
+         return bson_iterator_double_raw( i );
+     default:
+@@ -604,7 +604,7 @@ static void bson_append_byte( bson *b, char c ) {
+     b->cur++;
+ }
+ 
+-static void bson_append( bson *b, const void *data, int len ) {
++static void bson_append( bson *b, const void *data, size_t len ) {
+     memcpy( b->cur , data , len );
+     b->cur += len;
+ }
+@@ -614,12 +614,17 @@ static void bson_append32( bson *b, const void *data ) {
+     b->cur += 4;
+ }
+ 
++static void bson_append32_as_int( bson *b, int data ) {
++    bson_little_endian32( b->cur, &data );
++    b->cur += 4;
++}
++
+ static void bson_append64( bson *b, const void *data ) {
+     bson_little_endian64( b->cur, data );
+     b->cur += 8;
+ }
+ 
+-int bson_ensure_space( bson *b, const int bytesNeeded ) {
++int bson_ensure_space( bson *b, const size_t bytesNeeded ) {
+     int pos = b->cur - b->data;
+     char *orig = b->data;
+     int new_size;
+@@ -657,7 +662,7 @@ MONGO_EXPORT int bson_finish( bson *b ) {
+     if ( ! b->finished ) {
+         if ( bson_ensure_space( b, 1 ) == BSON_ERROR ) return BSON_ERROR;
+         bson_append_byte( b, 0 );
+-        i = b->cur - b->data;
++        i = ( int )( b->cur - b->data );
+         bson_little_endian32( b->data, &i );
+         b->finished = 1;
+     }
+@@ -675,7 +680,7 @@ MONGO_EXPORT void bson_destroy( bson *b ) {
+     }
+ }
+ 
+-static int bson_append_estart( bson *b, int type, const char *name, const int dataSize ) {
++static int bson_append_estart( bson *b, int type, const char *name, const size_t dataSize ) {
+     const int len = strlen( name ) + 1;
+ 
+     if ( b->finished ) {
+@@ -742,15 +747,15 @@ MONGO_EXPORT int bson_append_undefined( bson *b, const char *name ) {
+ }
+ 
+ static int bson_append_string_base( bson *b, const char *name,
+-                                    const char *value, int len, bson_type type ) {
++                                    const char *value, size_t len, bson_type type ) {
+ 
+-    int sl = len + 1;
++    size_t sl = len + 1;
+     if ( bson_check_string( b, ( const char * )value, sl - 1 ) == BSON_ERROR )
+         return BSON_ERROR;
+     if ( bson_append_estart( b, type, name, 4 + sl ) == BSON_ERROR ) {
+         return BSON_ERROR;
+     }
+-    bson_append32( b , &sl );
++    bson_append32_as_int( b , ( int )sl );
+     bson_append( b , value , sl - 1 );
+     bson_append( b , ""\0"" , 1 );
+     return BSON_OK;
+@@ -768,28 +773,28 @@ MONGO_EXPORT int bson_append_code( bson *b, const char *name, const char *value
+     return bson_append_string_base( b, name, value, strlen ( value ), BSON_CODE );
+ }
+ 
+-MONGO_EXPORT int bson_append_string_n( bson *b, const char *name, const char *value, int len ) {
++MONGO_EXPORT int bson_append_string_n( bson *b, const char *name, const char *value, size_t len ) {
+     return bson_append_string_base( b, name, value, len, BSON_STRING );
+ }
+ 
+-MONGO_EXPORT int bson_append_symbol_n( bson *b, const char *name, const char *value, int len ) {
++MONGO_EXPORT int bson_append_symbol_n( bson *b, const char *name, const char *value, size_t len ) {
+     return bson_append_string_base( b, name, value, len, BSON_SYMBOL );
+ }
+ 
+-MONGO_EXPORT int bson_append_code_n( bson *b, const char *name, const char *value, int len ) {
++MONGO_EXPORT int bson_append_code_n( bson *b, const char *name, const char *value, size_t len ) {
+     return bson_append_string_base( b, name, value, len, BSON_CODE );
+ }
+ 
+ MONGO_EXPORT int bson_append_code_w_scope_n( bson *b, const char *name,
+-        const char *code, int len, const bson *scope ) {
++        const char *code, size_t len, const bson *scope ) {
+ 
+-    int sl, size;
++    size_t sl, size;
+     if ( !scope ) return BSON_ERROR;
+     sl = len + 1;
+     size = 4 + 4 + sl + bson_size( scope );
+     if ( bson_append_estart( b, BSON_CODEWSCOPE, name, size ) == BSON_ERROR )
+         return BSON_ERROR;
+-    bson_append32( b, &size );
++    bson_append32_as_int( b, ( int )size );
+     bson_append32( b, &sl );
+     bson_append( b, code, sl );
+     bson_append( b, scope->data, bson_size( scope ) );
+@@ -800,20 +805,20 @@ MONGO_EXPORT int bson_append_code_w_scope( bson *b, const char *name, const char
+     return bson_append_code_w_scope_n( b, name, code, strlen ( code ), scope );
+ }
+ 
+-MONGO_EXPORT int bson_append_binary( bson *b, const char *name, char type, const char *str, int len ) {
++MONGO_EXPORT int bson_append_binary( bson *b, const char *name, char type, const char *str, size_t len ) {
+     if ( type == BSON_BIN_BINARY_OLD ) {
+         int subtwolen = len + 4;
+         if ( bson_append_estart( b, BSON_BINDATA, name, 4+1+4+len ) == BSON_ERROR )
+             return BSON_ERROR;
+-        bson_append32( b, &subtwolen );
++        bson_append32_as_int( b, ( int )subtwolen );
+         bson_append_byte( b, type );
+-        bson_append32( b, &len );
++        bson_append32_as_int( b, ( int )len );
+         bson_append( b, str, len );
+     }
+     else {
+         if ( bson_append_estart( b, BSON_BINDATA, name, 4+1+len ) == BSON_ERROR )
+             return BSON_ERROR;
+-        bson_append32( b, &len );
++        bson_append32_as_int( b, ( int )len );
+         bson_append_byte( b, type );
+         bson_append( b, str, len );
+     }
+@@ -834,8 +839,8 @@ MONGO_EXPORT int bson_append_new_oid( bson *b, const char *name ) {
+ }
+ 
+ MONGO_EXPORT int bson_append_regex( bson *b, const char *name, const char *pattern, const char *opts ) {
+-    const int plen = strlen( pattern )+1;
+-    const int olen = strlen( opts )+1;
++    const size_t plen = strlen( pattern )+1;
++    const size_t olen = strlen( opts )+1;
+     if ( bson_append_estart( b, BSON_REGEX, name, plen + olen ) == BSON_ERROR )
+         return BSON_ERROR;
+     if ( bson_check_string( b, pattern, plen - 1 ) == BSON_ERROR )
+@@ -855,7 +860,7 @@ MONGO_EXPORT int bson_append_bson( bson *b, const char *name, const bson *bson )
+ 
+ MONGO_EXPORT int bson_append_element( bson *b, const char *name_or_null, const bson_iterator *elem ) {
+     bson_iterator next = *elem;
+-    int size;
++    size_t size;
+ 
+     bson_iterator_next( &next );
+     size = next.cur - elem->cur;
+@@ -866,7 +871,7 @@ MONGO_EXPORT int bson_append_element( bson *b, const char *name_or_null, const b
+         bson_append( b, elem->cur, size );
+     }
+     else {
+-        int data_size = size - 2 - strlen( bson_iterator_key( elem ) );
++        size_t data_size = size - 2 - strlen( bson_iterator_key( elem ) );
+         bson_append_estart( b, elem->cur[0], name_or_null, data_size );
+         bson_append( b, bson_iterator_value( elem ), data_size );
+     }
+@@ -922,7 +927,7 @@ MONGO_EXPORT int bson_append_finish_object( bson *b ) {
+     bson_append_byte( b , 0 );
+ 
+     start = b->data + b->stack[ --b->stackPos ];
+-    i = b->cur - start;
++    i = ( int )( b->cur - start );
+     bson_little_endian32( start, &i );
+ 
+     return BSON_OK;
+@@ -950,14 +955,14 @@ MONGO_EXPORT void bson_free( void *ptr ) {
+     bson_free_func( ptr );
+ }
+ 
+-MONGO_EXPORT void *bson_malloc( int size ) {
++MONGO_EXPORT void *bson_malloc( size_t size ) {
+     void *p;
+     p = bson_malloc_func( size );
+     bson_fatal_msg( !!p, ""malloc() failed"" );
+     return p;
+ }
+ 
+-void *bson_realloc( void *ptr, int size ) {
++void *bson_realloc( void *ptr, size_t size ) {
+     void *p;
+     p = bson_realloc_func( ptr, size );
+     bson_fatal_msg( !!p, ""realloc() failed"" );
+diff --git a/src/bson.h b/src/bson.h
+index 5982947..4808f0f 100644
+--- a/src/bson.h
++++ b/src/bson.h
+@@ -135,7 +135,7 @@ typedef struct {
+     char *cur;     /**< Pointer to the current position. */
+     int dataSize;  /**< The number of bytes allocated to char *data. */
+     bson_bool_t finished; /**< When finished, the BSON object can no longer be modified. */
+-    int stack[32];        /**< A stack used to keep track of nested BSON elements. */
++    size_t stack[32];        /**< A stack used to keep track of nested BSON elements. */
+     int stackPos;         /**< Index of current stack position. */
+     int err; /**< Bitfield representing errors or warnings on this buffer */
+     char *errstr; /**< A string representation of the most recent error or warning. */
+@@ -170,7 +170,7 @@ MONGO_EXPORT void  bson_dispose(bson* b);
+  * @return the size.
+  */
+ MONGO_EXPORT int bson_size( const bson *b );
+-MONGO_EXPORT int bson_buffer_size( const bson *b );
++MONGO_EXPORT size_t bson_buffer_size( const bson *b );
+ 
+ /**
+  * Print a string representation of a BSON object.
+@@ -602,7 +602,7 @@ void bson_init_size( bson *b, int size );
+  * @return BSON_OK or BSON_ERROR with the bson error object set.
+  *   Exits if allocation fails.
+  */
+-int bson_ensure_space( bson *b, const int bytesNeeded );
++int bson_ensure_space( bson *b, const size_t bytesNeeded );
+ 
+ /**
+  * Finalize a bson object.
+@@ -717,7 +717,7 @@ MONGO_EXPORT int bson_append_string( bson *b, const char *name, const char *str
+  *
+  * @return BSON_OK or BSON_ERROR.
+  */
+-MONGO_EXPORT int bson_append_string_n( bson *b, const char *name, const char *str, int len );
++MONGO_EXPORT int bson_append_string_n( bson *b, const char *name, const char *str, size_t len );
+ 
+ /**
+  * Append a symbol to a bson.
+@@ -740,7 +740,7 @@ MONGO_EXPORT int bson_append_symbol( bson *b, const char *name, const char *str
+  *
+  * @return BSON_OK or BSON_ERROR.
+  */
+-MONGO_EXPORT int bson_append_symbol_n( bson *b, const char *name, const char *str, int len );
++MONGO_EXPORT int bson_append_symbol_n( bson *b, const char *name, const char *str, size_t len );
+ 
+ /**
+  * Append code to a bson.
+@@ -764,7 +764,7 @@ MONGO_EXPORT int bson_append_code( bson *b, const char *name, const char *str );
+  *
+  * @return BSON_OK or BSON_ERROR.
+  */
+-MONGO_EXPORT int bson_append_code_n( bson *b, const char *name, const char *str, int len );
++MONGO_EXPORT int bson_append_code_n( bson *b, const char *name, const char *str, size_t len );
+ 
+ /**
+  * Append code to a bson with scope.
+@@ -789,7 +789,7 @@ MONGO_EXPORT int bson_append_code_w_scope( bson *b, const char *name, const char
+  *
+  * @return BSON_OK or BSON_ERROR.
+  */
+-MONGO_EXPORT int bson_append_code_w_scope_n( bson *b, const char *name, const char *code, int size, const bson *scope );
++MONGO_EXPORT int bson_append_code_w_scope_n( bson *b, const char *name, const char *code, size_t size, const bson *scope );
+ 
+ /**
+  * Append binary data to a bson.
+@@ -802,7 +802,7 @@ MONGO_EXPORT int bson_append_code_w_scope_n( bson *b, const char *name, const ch
+  *
+  * @return BSON_OK or BSON_ERROR.
+  */
+-MONGO_EXPORT int bson_append_binary( bson *b, const char *name, char type, const char *str, int len );
++MONGO_EXPORT int bson_append_binary( bson *b, const char *name, char type, const char *str, size_t len );
+ 
+ /**
+  * Append a bson_bool_t to a bson.
+@@ -977,7 +977,7 @@ MONGO_EXPORT void bson_free( void *ptr );
+  *
+  * @sa malloc(3)
+  */
+-MONGO_EXPORT void *bson_malloc( int size );
++MONGO_EXPORT void *bson_malloc( size_t size );
+ 
+ /**
+  * Changes the size of allocated memory and checks return value,
+@@ -990,7 +990,7 @@ MONGO_EXPORT void *bson_malloc( int size );
+  *
+  * @sa realloc()
+  */
+-void *bson_realloc( void *ptr, int size );
++void *bson_realloc( void *ptr, size_t size );
+ 
+ /**
+  * Set a function for error handling.
+diff --git a/src/encoding.c b/src/encoding.c
+index f325dcc..9a9017b 100644
+--- a/src/encoding.c
++++ b/src/encoding.c
+@@ -102,7 +102,7 @@ static int isLegalUTF8( const unsigned char *source, int length ) {
+ }
+ 
+ /* If the name is part of a db ref ($ref, $db, or $id), then return true. */
+-static int bson_string_is_db_ref( const unsigned char *string, const int length ) {
++static int bson_string_is_db_ref( const unsigned char *string, const size_t length ) {
+     int result = 0;
+ 
+     if( length >= 4 ) {
+@@ -120,10 +120,10 @@ static int bson_string_is_db_ref( const unsigned char *string, const int length
+ }
+ 
+ static int bson_validate_string( bson *b, const unsigned char *string,
+-                                 const int length, const char check_utf8, const char check_dot,
++                                 const size_t length, const char check_utf8, const char check_dot,
+                                  const char check_dollar ) {
+ 
+-    int position = 0;
++    size_t position = 0;
+     int sequence_length = 1;
+ 
+     if( check_dollar && string[0] == '$' ) {
+@@ -155,13 +155,13 @@ static int bson_validate_string( bson *b, const unsigned char *string,
+ 
+ 
+ int bson_check_string( bson *b, const char *string,
+-                       const int length ) {
++                       const size_t length ) {
+ 
+     return bson_validate_string( b, ( const unsigned char * )string, length, 1, 0, 0 );
+ }
+ 
+ int bson_check_field_name( bson *b, const char *string,
+-                           const int length ) {
++                           const size_t length ) {
+ 
+     return bson_validate_string( b, ( const unsigned char * )string, length, 1, 1, 1 );
+ }
+diff --git a/src/encoding.h b/src/encoding.h
+index f13c31e..ec34c2e 100644
+--- a/src/encoding.h
++++ b/src/encoding.h
+@@ -35,7 +35,7 @@ MONGO_EXTERN_C_START
+  *     Set the value of b->err appropriately.
+  */
+ int bson_check_field_name( bson *b, const char *string,
+-                           const int length );
++                           const size_t length );
+ 
+ /**
+  * Check that a string is valid UTF8. Sets the buffer bit field appropriately.
+@@ -48,7 +48,7 @@ int bson_check_field_name( bson *b, const char *string,
+  *     Sets b->err on error.
+  */
+ bson_bool_t bson_check_string( bson *b, const char *string,
+-                               const int length );
++                               const size_t length );
+ 
+ MONGO_EXTERN_C_END
+ #endif
+diff --git a/src/env.c b/src/env.c
+index 2aa8545..f428d44 100644
+--- a/src/env.c
++++ b/src/env.c
+@@ -38,12 +38,12 @@ int mongo_env_close_socket( int socket ) {
+     return closesocket( socket );
+ }
+ 
+-int mongo_env_write_socket( mongo *conn, const void *buf, int len ) {
++int mongo_env_write_socket( mongo *conn, const void *buf, size_t len ) {
+     const char *cbuf = buf;
+     int flags = 0;
+ 
+     while ( len ) {
+-        int sent = send( conn->sock, cbuf, len, flags );
++        size_t sent = send( conn->sock, cbuf, len, flags );
+         if ( sent == -1 ) {
+             __mongo_set_error( conn, MONGO_IO_ERROR, NULL, WSAGetLastError() );
+             conn->connected = 0;
+@@ -56,11 +56,11 @@ int mongo_env_write_socket( mongo *conn, const void *buf, int len ) {
+     return MONGO_OK;
+ }
+ 
+-int mongo_env_read_socket( mongo *conn, void *buf, int len ) {
++int mongo_env_read_socket( mongo *conn, void *buf, size_t len ) {
+     char *cbuf = buf;
+ 
+     while ( len ) {
+-        int sent = recv( conn->sock, cb",True,
+aawc___unrar,0ff832d31470471803b175cfff4e40c1b08ee779,0,1515096476.0,https://github.com/aawc/unrar.git,ok,"5.6.1.4: Use in-memory archive instead of file IO
+
+","diff --git a/arccmt.cpp b/arccmt.cpp
+index e0db392..33f2204 100644
+--- a/arccmt.cpp
++++ b/arccmt.cpp
+@@ -120,7 +120,7 @@ bool Archive::GetComment(Array<wchar> *CmtData)
+     // 4x memory for OEM to UTF-8 output here.
+     OemToCharA((char *)&CmtRaw[0],(char *)&CmtRaw[0]);
+ #endif
+-    CharToWide((char *)&CmtRaw[0],CmtData->Addr(0),CmtLength);
++    CharToWide((char *)&CmtRaw[0],CmtData->Addr(0),CmtData->Size());
+     CmtData->Alloc(wcslen(CmtData->Addr(0)));
+   }
+ #endif
+diff --git a/archive.cpp b/archive.cpp
+index 2abe60d..401fc34 100644
+--- a/archive.cpp
++++ b/archive.cpp
+@@ -3,6 +3,10 @@
+ #include ""arccmt.cpp""
+ 
+ 
++#ifdef USE_ARCMEM
++#include ""arcmem.cpp""
++#endif
++
+ Archive::Archive(RAROptions *InitCmd)
+ {
+   Cmd=NULL; // Just in case we'll have an exception in 'new' below.
+@@ -48,6 +52,10 @@ Archive::Archive(RAROptions *InitCmd)
+ 
+   SilentOpen=false;
+ 
++#ifdef USE_QOPEN
++  ProhibitQOpen=false;
++#endif
++
+ }
+ 
+ 
+@@ -294,39 +302,92 @@ uint Archive::FullHeaderSize(size_t Size)
+ 
+ 
+ 
+-#ifdef USE_QOPEN
+ bool Archive::Open(const wchar *Name,uint Mode)
+ {
++#ifdef USE_QOPEN
+   // Important if we reuse Archive object and it has virtual QOpen
+   // file position not matching real. For example, for 'l -v volname'.
+   QOpen.Unload();
++#endif
++
++#ifdef USE_ARCMEM
++  if (Cmd->ArcInMem)
++  {
++    wcsncpyz(FileName,Name,ASIZE(FileName));
++    ArcMem.Load(Cmd->ArcMemData,Cmd->ArcMemSize);
++    Cmd->SetArcInMem(NULL,0); // Return in memory data for first volume only, not for next volumes.
++    return true;
++  }
++#endif
+ 
+   return File::Open(Name,Mode);
+ }
+ 
+ 
++
++bool Archive::Close()
++{
++#ifdef USE_ARCMEM
++  if (ArcMem.Unload())
++    return true;
++#endif
++  return File::Close();
++}
++
++
++
+ int Archive::Read(void *Data,size_t Size)
+ {
+-  size_t Result;
+-  if (QOpen.Read(Data,Size,Result))
+-    return (int)Result;
++#ifdef USE_QOPEN
++  size_t QResult;
++  if (QOpen.Read(Data,Size,QResult))
++    return (int)QResult;
++#endif
++#ifdef USE_ARCMEM
++  size_t AResult;
++  if (ArcMem.Read(Data,Size,AResult))
++    return (int)AResult;
++#endif
+   return File::Read(Data,Size);
+ }
+ 
+ 
+ void Archive::Seek(int64 Offset,int Method)
+ {
+-  if (!QOpen.Seek(Offset,Method))
+-    File::Seek(Offset,Method);
++#ifdef USE_QOPEN
++  if (QOpen.Seek(Offset,Method))
++    return;
++#endif
++#ifdef USE_ARCMEM
++  if (ArcMem.Seek(Offset,Method))
++    return;
++#endif
++  File::Seek(Offset,Method);
+ }
+ 
+ 
+ int64 Archive::Tell()
+ {
++#ifdef USE_QOPEN
+   int64 QPos;
+   if (QOpen.Tell(&QPos))
+     return QPos;
++#endif
++#ifdef USE_ARCMEM
++  int64 APos;
++  if (ArcMem.Tell(&APos))
++    return APos;
++#endif
+   return File::Tell();
+ }
+-#endif
+ 
++
++
++bool Archive::IsOpened()
++{
++#ifdef USE_ARCMEM
++  if (ArcMem.IsLoaded())
++    return true;
++#endif
++  return File::IsOpened();
++};
+diff --git a/archive.hpp b/archive.hpp
+index 6e85b9f..473912f 100644
+--- a/archive.hpp
++++ b/archive.hpp
+@@ -55,6 +55,10 @@ class Archive:public File
+     bool SilentOpen;
+ #ifdef USE_QOPEN
+     QuickOpen QOpen;
++    bool ProhibitQOpen;
++#endif
++#ifdef USE_ARCMEM
++    ArcMemory ArcMem;
+ #endif
+   public:
+     Archive(RAROptions *InitCmd=NULL);
+@@ -89,12 +93,15 @@ class Archive:public File
+ #if 0
+     void GetRecoveryInfo(bool Required,int64 *Size,int *Percent);
+ #endif
+-#ifdef USE_QOPEN
+     bool Open(const wchar *Name,uint Mode=FMF_READ);
++    bool Close();
+     int Read(void *Data,size_t Size);
+     void Seek(int64 Offset,int Method);
+     int64 Tell();
++    bool IsOpened();
++#ifdef USE_QOPEN
+     void QOpenUnload() {QOpen.Unload();}
++    void SetProhibitQOpen(bool Mode) {ProhibitQOpen=Mode;}
+ #endif
+ 
+     BaseBlock ShortBlock;
+diff --git a/arcmem.cpp b/arcmem.cpp
+new file mode 100644
+index 0000000..a849785
+--- /dev/null
++++ b/arcmem.cpp
+@@ -0,0 +1,62 @@
++ArcMemory::ArcMemory()
++{
++  Loaded=false;
++  SeekPos=0;
++}
++
++
++void ArcMemory::Load(const byte *Data,size_t Size)
++{
++  ArcData.Alloc(Size);
++  memcpy(&ArcData[0],Data,Size);
++  Loaded=true;
++  SeekPos=0;
++}
++
++
++bool ArcMemory::Unload()
++{
++  if (!Loaded)
++    return false;
++  Loaded=false;
++  return true;
++}
++
++
++bool ArcMemory::Read(void *Data,size_t Size,size_t &Result)
++{
++  if (!Loaded)
++    return false;
++  Result=(size_t)Min(Size,ArcData.Size()-SeekPos);
++  memcpy(Data,&ArcData[(size_t)SeekPos],Result);
++  SeekPos+=Result;
++  return true;
++}
++
++
++bool ArcMemory::Seek(int64 Offset,int Method)
++{
++  if (!Loaded)
++    return false;
++  if (Method==SEEK_SET)
++    SeekPos=Min(Offset,ArcData.Size());
++  else
++    if (Method==SEEK_CUR || Method==SEEK_END)
++    {
++      if (Method==SEEK_END)
++        SeekPos=ArcData.Size();
++      SeekPos+=(uint64)Offset;
++      if (SeekPos>ArcData.Size())
++        SeekPos=Offset<0 ? 0 : ArcData.Size();
++    }
++  return true;
++}
++
++
++bool ArcMemory::Tell(int64 *Pos)
++{
++  if (!Loaded)
++    return false;
++  *Pos=SeekPos;
++  return true;
++}
+diff --git a/arcmem.hpp b/arcmem.hpp
+new file mode 100644
+index 0000000..6fbe7c3
+--- /dev/null
++++ b/arcmem.hpp
+@@ -0,0 +1,22 @@
++#ifndef _RAR_ARCMEM_
++#define _RAR_ARCMEM_
++
++// Memory interface for software fuzzers.
++
++class ArcMemory
++{
++  private:
++    bool Loaded;
++    Array<byte> ArcData;
++    uint64 SeekPos;
++  public:
++    ArcMemory();
++    void Load(const byte *Data,size_t Size);
++    bool Unload();
++    bool IsLoaded() {return Loaded;}
++    bool Read(void *Data,size_t Size,size_t &Result);
++    bool Seek(int64 Offset,int Method);
++    bool Tell(int64 *Pos);
++};
++
++#endif
+diff --git a/arcread.cpp b/arcread.cpp
+index a4900f9..6b3de71 100644
+--- a/arcread.cpp
++++ b/arcread.cpp
+@@ -757,7 +757,7 @@ size_t Archive::ReadHeader50()
+           ProcessExtra50(&Raw,(size_t)ExtraSize,&MainHead);
+ 
+ #ifdef USE_QOPEN
+-        if (MainHead.Locator && MainHead.QOpenOffset>0 && Cmd->QOpenMode!=QOPEN_NONE)
++        if (!ProhibitQOpen && MainHead.Locator && MainHead.QOpenOffset>0 && Cmd->QOpenMode!=QOPEN_NONE)
+         {
+           // We seek to QO block in the end of archive when processing
+           // QOpen.Load, so we need to preserve current block positions
+@@ -1091,7 +1091,7 @@ void Archive::ProcessExtra50(RawRead *Raw,size_t ExtraSize,BaseBlock *bb)
+ 
+               wchar VerText[20];
+               swprintf(VerText,ASIZE(VerText),L"";%u"",Version);
+-              wcsncatz(FileHead.FileName,VerText,ASIZE(FileHead.FileName));
++              wcsncatz(hd->FileName,VerText,ASIZE(hd->FileName));
+             }
+           }
+           break;
+diff --git a/cmddata.cpp b/cmddata.cpp
+index 1b6da65..baa3eb6 100644
+--- a/cmddata.cpp
++++ b/cmddata.cpp
+@@ -97,7 +97,7 @@ void CommandData::ParseArg(wchar *Arg)
+   else
+     if (*Command==0)
+     {
+-      wcsncpy(Command,Arg,ASIZE(Command));
++      wcsncpyz(Command,Arg,ASIZE(Command));
+ 
+ 
+       *Command=toupperw(*Command);
+@@ -1194,8 +1194,8 @@ int CommandData::IsProcessFile(FileHeader &FileHead,bool *ExactMatch,int MatchTy
+ {
+   if (MatchedArg!=NULL && MatchedArgSize>0)
+     *MatchedArg=0;
+-  if (wcslen(FileHead.FileName)>=NM)
+-    return 0;
++//  if (wcslen(FileHead.FileName)>=NM)
++//    return 0;
+   bool Dir=FileHead.Dir;
+   if (ExclCheck(FileHead.FileName,Dir,false,true))
+     return 0;
+@@ -1249,7 +1249,7 @@ void CommandData::ProcessCommand()
+       wcsncpyz(ArcName,Name,ASIZE(ArcName));
+   }
+ 
+-  if (wcschr(L""AFUMD"",*Command)==NULL)
++  if (wcschr(L""AFUMD"",*Command)==NULL && !ArcInMem)
+   {
+     if (GenerateArcName)
+       GenerateArchiveName(ArcName,ASIZE(ArcName),GenerateMask,false);
+diff --git a/compress.hpp b/compress.hpp
+index 8e4f1ed..73f7ee4 100644
+--- a/compress.hpp
++++ b/compress.hpp
+@@ -6,7 +6,16 @@
+ class PackDef
+ {
+   public:
++    // Maximum LZ match length we can encode even for short distances.
+     static const uint MAX_LZ_MATCH = 0x1001;
++
++    // We increment LZ match length for longer distances, because shortest
++    // matches are not allowed for them. Maximum length increment is 3
++    // for distances larger than 256KB (0x40000). Here we define the maximum
++    // incremented LZ match. Normally packer does not use it, but we must be
++    // ready to process it in corrupt archives.
++    static const uint MAX_INC_LZ_MATCH = MAX_LZ_MATCH + 3;
++
+     static const uint MAX3_LZ_MATCH = 0x101; // Maximum match length for RAR v3.
+     static const uint LOW_DIST_REP_COUNT = 16;
+ 
+diff --git a/file.hpp b/file.hpp
+index f8cff4f..20734e2 100644
+--- a/file.hpp
++++ b/file.hpp
+@@ -78,7 +78,7 @@ class File
+     bool Create(const wchar *Name,uint Mode=FMF_UPDATE|FMF_SHAREREAD);
+     void TCreate(const wchar *Name,uint Mode=FMF_UPDATE|FMF_SHAREREAD);
+     bool WCreate(const wchar *Name,uint Mode=FMF_UPDATE|FMF_SHAREREAD);
+-    bool Close();
++    virtual bool Close();
+     bool Delete();
+     bool Rename(const wchar *NewName);
+     bool Write(const void *Data,size_t Size);
+@@ -96,7 +96,7 @@ class File
+     void SetCloseFileTime(RarTime *ftm,RarTime *fta=NULL);
+     static void SetCloseFileTimeByName(const wchar *Name,RarTime *ftm,RarTime *fta);
+     void GetOpenFileTime(RarTime *ft);
+-    bool IsOpened() {return hFile!=FILE_BAD_HANDLE;};
++    virtual bool IsOpened() {return hFile!=FILE_BAD_HANDLE;};
+     int64 FileLength();
+     void SetHandleType(FILE_HANDLETYPE Type) {HandleType=Type;}
+     FILE_HANDLETYPE GetHandleType() {return HandleType;}
+diff --git a/makefile b/makefile
+index 4f46c2a..f70755f 100644
+--- a/makefile
++++ b/makefile
+@@ -3,7 +3,7 @@
+ 
+ # Linux using GCC
+ CXX=c++
+-CXXFLAGS=-O2
++CXXFLAGS=-O2 -Wno-logical-op-parentheses -Wno-switch -Wno-dangling-else
+ LIBFLAGS=-fPIC
+ DEFINES=-D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -DRAR_SMP
+ STRIP=strip
+diff --git a/options.hpp b/options.hpp
+index b4fed13..781a59e 100644
+--- a/options.hpp
++++ b/options.hpp
+@@ -89,10 +89,24 @@ class RAROptions
+     bool InclAttrSet;
+     size_t WinSize;
+     wchar TempPath[NM];
+-#ifdef USE_QOPEN
+     wchar SFXModule[NM];
++
++#ifdef USE_QOPEN
+     QOPEN_MODE QOpenMode;
+ #endif
++
++    bool ArcInMem;
++#ifdef USE_ARCMEM
++    void SetArcInMem(byte *Data,size_t Size)
++    {
++      ArcMemData=Data;
++      ArcMemSize=Size;
++      ArcInMem=Data!=NULL && Size>0;
++    }
++    byte *ArcMemData;
++    size_t ArcMemSize;
++#endif
++
+     bool ConfigDisabled; // Switch -cfg-.
+     wchar ExtrPath[NM];
+     wchar CommentFile[NM];
+diff --git a/qopen.cpp b/qopen.cpp
+index 789e5c0..97851ca 100644
+--- a/qopen.cpp
++++ b/qopen.cpp
+@@ -61,14 +61,27 @@ void QuickOpen::Close()
+ 
+ void QuickOpen::Load(uint64 BlockPos)
+ {
+-  if (!Loaded) // If loading the first time, perform additional intialization.
++  if (!Loaded)
+   {
++    // If loading for the first time, perform additional intialization.
+     SeekPos=Arc->Tell();
+     UnsyncSeekPos=false;
+ 
+     SaveFilePos SavePos(*Arc);
+     Arc->Seek(BlockPos,SEEK_SET);
+-    if (Arc->ReadHeader()==0 || Arc->GetHeaderType()!=HEAD_SERVICE ||
++
++    // If BlockPos points to original main header, we'll have the infinite
++    // recursion, because ReadHeader() for main header will attempt to load
++    // QOpen and call QuickOpen::Load again. If BlockPos points to long chain
++    // of other main headers, we'll have multiple recursive calls of this
++    // function wasting resources. So we prohibit QOpen temporarily to
++    // prevent this. ReadHeader() calls QOpen.Init and sets MainHead Locator
++    // and QOpenOffset fields, so we cannot use them to prohibit QOpen.
++    Arc->SetProhibitQOpen(true);
++    size_t ReadSize=Arc->ReadHeader();
++    Arc->SetProhibitQOpen(false);
++
++    if (ReadSize==0 || Arc->GetHeaderType()!=HEAD_SERVICE ||
+         !Arc->SubHead.CmpName(SUBHEAD_TYPE_QOPEN))
+       return;
+     QLHeaderPos=Arc->CurBlockPos;
+diff --git a/rar.cpp b/rar.cpp
+index 326bf90..a410576 100644
+--- a/rar.cpp
++++ b/rar.cpp
+@@ -75,6 +75,13 @@ int main(int argc, char *argv[])
+     ErrHandler.SetSilent(Cmd->AllYes || Cmd->MsgStream==MSG_NULL);
+ 
+     Cmd->OutTitle();
++/*
++    byte Buf[10000];
++    File Src;
++    Src.TOpen(L""123.rar"");
++    int Size=Src.Read(Buf,sizeof(Buf));
++    Cmd->SetArcInMem(Buf,Size);
++*/
+     Cmd->ProcessCommand();
+     delete Cmd;
+   }
+diff --git a/rar.hpp b/rar.hpp
+index 65e0496..99b3ee7 100644
+--- a/rar.hpp
++++ b/rar.hpp
+@@ -45,6 +45,9 @@
+ #ifdef USE_QOPEN
+ #include ""qopen.hpp""
+ #endif
++#ifdef USE_ARCMEM
++#include ""arcmem.hpp""
++#endif
+ #include ""archive.hpp""
+ #include ""match.hpp""
+ #include ""cmddata.hpp""
+diff --git a/rardefs.hpp b/rardefs.hpp
+index 90d4120..aa7c329 100644
+--- a/rardefs.hpp
++++ b/rardefs.hpp
+@@ -24,6 +24,7 @@
+ #ifndef SFX_MODULE
+ #define USE_QOPEN
+ #endif
++#define USE_ARCMEM
+ 
+ // Produce the value, which is equal or larger than 'v' and aligned to 'a'.
+ #define ALIGN_VALUE(v,a) (size_t(v) + ( (~size_t(v) + 1) & (a - 1) ) )
+diff --git a/recvol5.cpp b/recvol5.cpp
+index fddc25d..fd74c1b 100644
+--- a/recvol5.cpp
++++ b/recvol5.cpp
+@@ -143,6 +143,8 @@ bool RecVolumes5::Restore(RAROptions *Cmd,const wchar *Name,bool Silent)
+     return false; // Number part is missing in the name.
+   while (Num>ArcName && IsDigit(*(Num-1)))
+     Num--;
++  if (Num==ArcName)
++    return false; // Entire volume name is numeric, not possible for REV file.
+   wcsncpyz(Num,L""*.*"",ASIZE(ArcName)-(Num-ArcName));
+   
+   wchar FirstVolName[NM];
+diff --git a/unicode.cpp b/unicode.cpp
+index 8ce752a..9f002ac 100644
+--- a/unicode.cpp
++++ b/unicode.cpp
+@@ -155,7 +155,7 @@ bool WideToCharMap(const wchar *Src,char *Dest,size_t DestSize,bool &Success)
+     {
+       mbstate_t ps;
+       memset(&ps,0,sizeof(ps));
+-      if (wcrtomb(Dest+DestPos,Src[SrcPos],&ps)==-1)
++      if (wcrtomb(Dest+DestPos,Src[SrcPos],&ps)==(size_t)-1)
+       {
+         Dest[DestPos]='_';
+         Success=false;
+@@ -192,7 +192,8 @@ void CharToWideMap(const char *Src,wchar *Dest,size_t DestSize,bool &Success)
+     }
+     mbstate_t ps;
+     memset(&ps,0,sizeof(ps));
+-    if (mbrtowc(Dest+DestPos,Src+SrcPos,MB_CUR_MAX,&ps)==-1)
++    size_t res=mbrtowc(Dest+DestPos,Src+SrcPos,MB_CUR_MAX,&ps);
++    if (res==(size_t)-1 || res==(size_t)-2)
+     {
+       // For security reasons we do not want to map low ASCII characters,
+       // so we do not have additional .. and path separator codes.
+diff --git a/unpack.hpp b/unpack.hpp
+index cd71106..93d5b87 100644
+--- a/unpack.hpp
++++ b/unpack.hpp
+@@ -329,7 +329,7 @@ class Unpack:PackDef
+     bool ReadEndOfBlock();
+     bool ReadVMCode();
+     bool ReadVMCodePPM();
+-    bool AddVMCode(uint FirstByte,byte *Code,int CodeSize);
++    bool AddVMCode(uint FirstByte,byte *Code,uint CodeSize);
+     int SafePPMDecodeChar();
+     bool ReadTables30();
+     bool UnpReadBuf30();
+diff --git a/unpack30.cpp b/unpack30.cpp
+index 515fff1..6a8efa2 100644
+--- a/unpack30.cpp
++++ b/unpack30.cpp
+@@ -358,7 +358,7 @@ bool Unpack::ReadVMCodePPM()
+ }
+ 
+ 
+-bool Unpack::AddVMCode(uint FirstByte,byte *Code,int CodeSize)
++bool Unpack::AddVMCode(uint FirstByte,byte *Code,uint CodeSize)
+ {
+   VMCodeInp.InitBitInput();
+   memcpy(VMCodeInp.InBuf,Code,Min(BitInput::MAX_SIZE,CodeSize));
+@@ -470,7 +470,7 @@ bool Unpack::AddVMCode(uint FirstByte,byte *Code,int CodeSize)
+   if (NewFilter)
+   {
+     uint VMCodeSize=RarVM::ReadData(VMCodeInp);
+-    if (VMCodeSize>=0x10000 || VMCodeSize==0)
++    if (VMCodeSize>=0x10000 || VMCodeSize==0 || VMCodeInp.InAddr+VMCodeSize>CodeSize)
+       return false;
+     Array<byte> VMCode(VMCodeSize);
+     for (uint I=0;I<VMCodeSize;I++)
+diff --git a/unpack50.cpp b/unpack50.cpp
+index d8a5959..dac1f6f 100644
+--- a/unpack50.cpp
++++ b/unpack50.cpp
+@@ -42,7 +42,7 @@ void Unpack::Unpack5(bool Solid)
+         break;
+     }
+ 
+-    if (((WriteBorder-UnpPtr) & MaxWinMask)<MAX_LZ_MATCH+3 && WriteBorder!=UnpPtr)
++    if (((WriteBorder-UnpPtr) & MaxWinMask)<MAX_INC_LZ_MATCH && WriteBorder!=UnpPtr)
+     {
+       UnpWriteBuf();
+       if (WrittenFileSize>DestUnpSize)
+diff --git a/unpack50mt.cpp b/unpack50mt.cpp
+index c4acaf1..59e111b 100644
+--- a/unpack50mt.cpp
++++ b/unpack50mt.cpp
+@@ -451,7 +451,7 @@ bool Unpack::ProcessDecoded(UnpackThreadData &D)
+   while (Item<Border)
+   {
+     UnpPtr&=MaxWinMask;
+-    if (((WriteBorder-UnpPtr) & MaxWinMask)<MAX_LZ_MATCH+3 && WriteBorder!=UnpPtr)
++    if (((WriteBorder-UnpPtr) & MaxWinMask)<MAX_INC_LZ_MATCH && WriteBorder!=U",True,
+abrt___libreport,257578a23d1537a2d235aaa2b1488ee4f818e360,0,1444635269.0,https://github.com/abrt/libreport.git,ok,"wizard: fix save users changes after reviewing dump dir files
+
+If the user reviewed the dump dir's files during reporting the crash, the
+changes was thrown away and original data was passed to the bugzilla bug
+report.
+
+report-gtk saves the first text view buffer and then reloads data from the
+reported problem directory, which causes that the changes made to those text
+views are thrown away.
+
+Function save_text_if_changed(), except of saving text, also reload the files
+from dump dir and update gui state from the dump dir. The commit moves the
+reloading and updating gui functions away from this function.
+
+Related to rhbz#1270235
+
+Signed-off-by: Matej Habrnal <mhabrnal@redhat.com>
+
+","diff --git a/src/gui-wizard-gtk/wizard.c b/src/gui-wizard-gtk/wizard.c
+index 55a4b58..2d8d6ba 100644
+--- a/src/gui-wizard-gtk/wizard.c
++++ b/src/gui-wizard-gtk/wizard.c
+@@ -433,8 +433,6 @@ static void save_text_if_changed(const char *name, const char *new_value)
+ 
+ //FIXME: else: what to do with still-unsaved data in the widget??
+         dd_close(dd);
+-        problem_data_reload_from_dump_dir();
+-        update_gui_state_from_problem_data(/* don't update selected event */ 0);
+     }
+ }
+ 
+@@ -777,7 +775,11 @@ static void tv_details_row_activated(
+         load_text_to_text_view(GTK_TEXT_VIEW(textview), item_name);
+ 
+         if (gtk_dialog_run(GTK_DIALOG(dialog)) == GTK_RESPONSE_OK)
++        {
+             save_text_from_text_view(GTK_TEXT_VIEW(textview), item_name);
++            problem_data_reload_from_dump_dir();
++            update_gui_state_from_problem_data(/* don't update selected event */ 0);
++        }
+ 
+         gtk_widget_destroy(textview);
+         gtk_widget_destroy(scrolled);
+@@ -2709,7 +2711,8 @@ static void on_page_prepare(GtkNotebook *assistant, GtkWidget *page, gpointer us
+      * these tabs will be lost */
+     save_items_from_notepad();
+     save_text_from_text_view(g_tv_comment, FILENAME_COMMENT);
+-
++    problem_data_reload_from_dump_dir();
++    update_gui_state_from_problem_data(/* don't update selected event */ 0);
+ 
+     if (pages[PAGENO_SUMMARY].page_widget == page)
+     {
+",False,
+acassen___keepalived,04f2d32871bb3b11d7dc024039952f2fe2750306,0,1541030053.0,https://github.com/acassen/keepalived.git,ok,"When opening files for write, ensure they aren't symbolic links
+
+Issue #1048 identified that if, for example, a non privileged user
+created a symbolic link from /etc/keepalvied.data to /etc/passwd,
+writing to /etc/keepalived.data (which could be invoked via DBus)
+would cause /etc/passwd to be overwritten.
+
+This commit stops keepalived writing to pathnames where the ultimate
+component is a symbolic link, by setting O_NOFOLLOW whenever opening
+a file for writing.
+
+This might break some setups, where, for example, /etc/keepalived.data
+was a symbolic link to /home/fred/keepalived.data. If this was the case,
+instead create a symbolic link from /home/fred/keepalived.data to
+/tmp/keepalived.data, so that the file is still accessible via
+/home/fred/keepalived.data.
+
+There doesn't appear to be a way around this backward incompatibility,
+since even checking if the pathname is a symbolic link prior to opening
+for writing would create a race condition.
+
+Signed-off-by: Quentin Armitage <quentin@armitage.org.uk>
+
+","diff --git a/keepalived/core/main.c b/keepalived/core/main.c
+index 03757f6..e494976 100644
+--- a/keepalived/core/main.c
++++ b/keepalived/core/main.c
+@@ -1399,7 +1399,7 @@ parse_cmdline(int argc, char **argv)
+ 			__set_bit(DONT_FORK_BIT, &debug);
+ 			__set_bit(NO_SYSLOG_BIT, &debug);
+ 			if (optarg && optarg[0]) {
+-				int fd = open(optarg, O_WRONLY | O_APPEND | O_CREAT, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
++				int fd = open(optarg, O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+ 				if (fd == -1) {
+ 					fprintf(stderr, ""Unable to open config-test log file %s\n"", optarg);
+ 					exit(EXIT_FAILURE);
+diff --git a/keepalived/core/pidfile.c b/keepalived/core/pidfile.c
+index 08a202f..83f6f2f 100644
+--- a/keepalived/core/pidfile.c
++++ b/keepalived/core/pidfile.c
+@@ -60,7 +60,7 @@ int
+ pidfile_write(const char *pid_file, int pid)
+ {
+ 	FILE *pidfile = NULL;
+-	int pidfd = creat(pid_file, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
++	int pidfd = open(pid_file, O_NOFOLLOW | O_CREAT | O_WRONLY | O_TRUNC, S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+ 
+ 	if (pidfd != -1) pidfile = fdopen(pidfd, ""w"");
+ 
+diff --git a/keepalived/core/smtp.c b/keepalived/core/smtp.c
+index bacd4e5..d16ef3d 100644
+--- a/keepalived/core/smtp.c
++++ b/keepalived/core/smtp.c
+@@ -570,7 +570,7 @@ smtp_connect(smtp_t * smtp)
+ static void
+ smtp_log_to_file(smtp_t *smtp)
+ {
+-	FILE *fp = fopen(""/tmp/smtp-alert.log"", ""a"");
++	FILE *fp = fopen_safe(""/tmp/smtp-alert.log"", ""a"");
+ 	time_t now;
+ 	struct tm tm;
+ 	char time_buf[25];
+diff --git a/keepalived/vrrp/vrrp_dbus.c b/keepalived/vrrp/vrrp_dbus.c
+index 07f8c2b..4cfb163 100644
+--- a/keepalived/vrrp/vrrp_dbus.c
++++ b/keepalived/vrrp/vrrp_dbus.c
+@@ -594,7 +594,7 @@ read_file(gchar* filepath)
+ 	size_t length;
+ 	gchar *ret = NULL;
+ 
+-	f = fopen(filepath, ""rb"");
++	f = fopen(filepath, ""r"");
+ 	if (f) {
+ 		fseek(f, 0, SEEK_END);
+ 		length = (size_t)ftell(f);
+diff --git a/keepalived/vrrp/vrrp_json.c b/keepalived/vrrp/vrrp_json.c
+index ef5a19a..1a6ea87 100644
+--- a/keepalived/vrrp/vrrp_json.c
++++ b/keepalived/vrrp/vrrp_json.c
+@@ -37,6 +37,7 @@
+ #include ""vrrp_iprule.h""
+ #include ""logger.h""
+ #include ""timer.h""
++#include ""utils.h""
+ 
+ static inline double
+ timeval_to_double(const timeval_t *t)
+@@ -55,7 +56,7 @@ vrrp_print_json(void)
+ 	if (LIST_ISEMPTY(vrrp_data->vrrp))
+ 		return;
+ 
+-	file = fopen (""/tmp/keepalived.json"",""w"");
++	file = fopen_safe(""/tmp/keepalived.json"", ""w"");
+ 	if (!file) {
+ 		log_message(LOG_INFO, ""Can't open /tmp/keepalived.json (%d: %s)"",
+ 			errno, strerror(errno));
+diff --git a/keepalived/vrrp/vrrp_parser.c b/keepalived/vrrp/vrrp_parser.c
+index a13bcdc..84704b4 100644
+--- a/keepalived/vrrp/vrrp_parser.c
++++ b/keepalived/vrrp/vrrp_parser.c
+@@ -1205,7 +1205,7 @@ vrrp_tfile_end_handler(void)
+ 
+ 	if (!__test_bit(CONFIG_TEST_BIT, &debug)) {
+ 		/* Write the value to the file */
+-		if ((tf = fopen(tfile->file_path, ""w""))) {
++		if ((tf = fopen_safe(tfile->file_path, ""w""))) {
+ 			fprintf(tf, ""%d\n"", track_file_init_value);
+ 			fclose(tf);
+ 		}
+diff --git a/keepalived/vrrp/vrrp_print.c b/keepalived/vrrp/vrrp_print.c
+index 63458d5..aeb74bc 100644
+--- a/keepalived/vrrp/vrrp_print.c
++++ b/keepalived/vrrp/vrrp_print.c
+@@ -32,6 +32,7 @@
+ #include ""vrrp.h""
+ #include ""vrrp_data.h""
+ #include ""vrrp_print.h""
++#include ""utils.h""
+ 
+ static const char *dump_file = ""/tmp/keepalived.data"";
+ static const char *stats_file = ""/tmp/keepalived.stats"";
+@@ -39,7 +40,7 @@ static const char *stats_file = ""/tmp/keepalived.stats"";
+ void
+ vrrp_print_data(void)
+ {
+-	FILE *file = fopen (dump_file, ""w"");
++	FILE *file = fopen_safe(dump_file, ""w"");
+ 
+ 	if (!file) {
+ 		log_message(LOG_INFO, ""Can't open %s (%d: %s)"",
+@@ -55,8 +56,9 @@ vrrp_print_data(void)
+ void
+ vrrp_print_stats(void)
+ {
+-	FILE *file;
+-	file = fopen (stats_file, ""w"");
++	FILE *file = fopen_safe(stats_file, ""w"");
++	element e;
++	vrrp_t *vrrp;
+ 
+ 	if (!file) {
+ 		log_message(LOG_INFO, ""Can't open %s (%d: %s)"",
+@@ -64,19 +66,14 @@ vrrp_print_stats(void)
+ 		return;
+ 	}
+ 
+-	list l = vrrp_data->vrrp;
+-	element e;
+-	vrrp_t *vrrp;
+ 
+-	for (e = LIST_HEAD(l); e; ELEMENT_NEXT(e)) {
+-		vrrp = ELEMENT_DATA(e);
++	LIST_FOREACH(vrrp_data->vrrp, vrrp, e) {
+ 		fprintf(file, ""VRRP Instance: %s\n"", vrrp->iname);
+ 		fprintf(file, ""  Advertisements:\n"");
+ 		fprintf(file, ""    Received: %"" PRIu64 ""\n"", vrrp->stats->advert_rcvd);
+ 		fprintf(file, ""    Sent: %d\n"", vrrp->stats->advert_sent);
+ 		fprintf(file, ""  Became master: %d\n"", vrrp->stats->become_master);
+-		fprintf(file, ""  Released master: %d\n"",
+-			vrrp->stats->release_master);
++		fprintf(file, ""  Released master: %d\n"", vrrp->stats->release_master);
+ 		fprintf(file, ""  Packet Errors:\n"");
+ 		fprintf(file, ""    Length: %"" PRIu64 ""\n"", vrrp->stats->packet_len_err);
+ 		fprintf(file, ""    TTL: %"" PRIu64 ""\n"", vrrp->stats->ip_ttl_err);
+diff --git a/keepalived/vrrp/vrrp_scheduler.c b/keepalived/vrrp/vrrp_scheduler.c
+index dcc1383..59217c6 100644
+--- a/keepalived/vrrp/vrrp_scheduler.c
++++ b/keepalived/vrrp/vrrp_scheduler.c
+@@ -1134,7 +1134,7 @@ dump_threads(void)
+ 					NULL,
+ #endif
+ 					global_data->instance_name);
+-	fp = fopen(file_name, ""a"");
++	fp = fopen_safe(file_name, ""a"");
+ 	FREE(file_name);
+ 
+ 	set_time_now();
+diff --git a/lib/logger.c b/lib/logger.c
+index 5b2c734..20153c8 100644
+--- a/lib/logger.c
++++ b/lib/logger.c
+@@ -78,7 +78,7 @@ open_log_file(const char *name, const char *prog, const char *namespace, const c
+ 
+ 	file_name = make_file_name(name, prog, namespace, instance);
+ 
+-	log_file = fopen(file_name, ""a"");
++	log_file = fopen_safe(file_name, ""a"");
+ 	if (log_file) {
+ 		int n = fileno(log_file);
+ 		fcntl(n, F_SETFD, FD_CLOEXEC | fcntl(n, F_GETFD));
+diff --git a/lib/memory.c b/lib/memory.c
+index e7dd693..3001f3e 100644
+--- a/lib/memory.c
++++ b/lib/memory.c
+@@ -621,7 +621,7 @@ mem_log_init(const char* prog_name, const char *banner)
+ 	}
+ 
+ 	snprintf(log_name, log_name_len, ""/tmp/%s_mem.%d.log"", prog_name, getpid());
+-	log_op = fopen(log_name, ""a"");
++	log_op = fopen_safe(log_name, ""a"");
+ 	if (log_op == NULL) {
+ 		log_message(LOG_INFO, ""Unable to open %s for appending"", log_name);
+ 		log_op = stderr;
+diff --git a/lib/notify.c b/lib/notify.c
+index f96f39f..3a8c066 100644
+--- a/lib/notify.c
++++ b/lib/notify.c
+@@ -236,7 +236,7 @@ fifo_open(notify_fifo_t* fifo, int (*script_exit)(thread_t *), const char *type)
+ 				notify_fifo_exec(master, script_exit, fifo, fifo->script);
+ 
+ 			/* Now open the fifo */
+-			if ((fifo->fd = open(fifo->name, O_RDWR | O_CLOEXEC | O_NONBLOCK)) == -1) {
++			if ((fifo->fd = open(fifo->name, O_RDWR | O_CLOEXEC | O_NONBLOCK | O_NOFOLLOW)) == -1) {
+ 				log_message(LOG_INFO, ""Unable to open %snotify fifo %s - errno %d"", type, fifo->name, errno);
+ 				if (fifo->created_fifo) {
+ 					unlink(fifo->name);
+diff --git a/lib/parser.c b/lib/parser.c
+index c862093..1d53595 100644
+--- a/lib/parser.c
++++ b/lib/parser.c
+@@ -455,11 +455,11 @@ dump_keywords(vector_t *keydump, int level, FILE *fp)
+ {
+ 	unsigned int i;
+ 	keyword_t *keyword_vec;
+-	char file_name[21];
++	char file_name[22];
+ 
+ 	if (!level) {
+ 		snprintf(file_name, sizeof(file_name), ""/tmp/keywords.%d"", getpid());
+-		fp = fopen(file_name, ""w"");
++		fp = fopen_safe(file_name, ""w"");
+ 		if (!fp)
+ 			return;
+ 	}
+diff --git a/lib/utils.c b/lib/utils.c
+index 4462029..4aac594 100644
+--- a/lib/utils.c
++++ b/lib/utils.c
+@@ -123,7 +123,7 @@ write_stacktrace(const char *file_name, const char *str)
+ 
+ 	nptrs = backtrace(buffer, 100);
+ 	if (file_name) {
+-		fd = open(file_name, O_WRONLY | O_APPEND | O_CREAT, 0644);
++		fd = open(file_name, O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH | S_IWOTH);
+ 		if (str)
+ 			dprintf(fd, ""%s\n"", str);
+ 		backtrace_symbols_fd(buffer, nptrs, fd);
+@@ -788,6 +788,47 @@ string_equal(const char *str1, const char *str2)
+ 	return !strcmp(str1, str2);
+ }
+ 
++/* We need to use O_NOFOLLOW if opening a file for write, so that a non privileged user can't
++ * create a symbolic link from the path to a system file and cause a system file to be overwritten. */
++FILE *fopen_safe(const char *path, const char *mode)
++{
++	int fd;
++	FILE *file;
++	int flags = O_NOFOLLOW | O_CREAT;
++
++	if (mode[0] == 'r')
++		return fopen(path, mode);
++
++	if (mode[0] != 'a' && mode[0] != 'w')
++		return NULL;
++
++	if (mode[1] &&
++	    (mode[1] != '+' || mode[2]))
++		return NULL;
++
++	if (mode[0] == 'w')
++		flags |= O_TRUNC;
++	else
++		flags |= O_APPEND;
++
++	if (mode[1])
++		flags |= O_RDWR;
++	else
++		flags |= O_WRONLY;
++
++	fd = open(path, flags, S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP | S_IROTH | S_IWOTH);
++	if (fd == -1)
++		return NULL;
++
++	file = fdopen (fd, ""w"");
++	if (!file) {
++		close(fd);
++		return NULL;
++	}
++
++	return file;
++}
++
+ void
+ set_std_fd(bool force)
+ {
+diff --git a/lib/utils.h b/lib/utils.h
+index 8c4a6a6..19682d0 100644
+--- a/lib/utils.h
++++ b/lib/utils.h
+@@ -182,6 +182,7 @@ extern int inet_inaddrcmp(int, const void *, const void *);
+ extern int inet_sockaddrcmp(const struct sockaddr_storage *, const struct sockaddr_storage *);
+ extern char *get_local_name(void);
+ extern bool string_equal(const char *, const char *);
++extern FILE *fopen_safe(const char *, const char *);
+ extern void set_std_fd(bool);
+ extern void close_std_fd(void);
+ #if !defined _HAVE_LIBIPTC_ || defined _LIBIPTC_DYNAMIC_
+",False,
+adaptivecomputing___torque,236795a5ecf7f43ee6dc972933b87ccc96c9343a,1,1259431219.0,https://github.com/adaptivecomputing/torque.git,ok,"Merged with 2.4-fixes revisions 3209-3257
+
+
+","diff --git a/src/iff/iff2.c b/src/iff/iff2.c
+index d334f9e..97e1439 100644
+--- a/src/iff/iff2.c
++++ b/src/iff/iff2.c
+@@ -341,9 +341,9 @@ int main(
+ 
+   /* send authentication information */
+ 
+-  if ((rc = encode_DIS_ReqHdr(sock, PBS_BATCH_AuthenUser, pwent->pw_name)) ||
+-      (rc = diswui(sock, parentport)) ||
+-      (rc = encode_DIS_ReqExtend(sock, NULL)))
++  if ((rc = tcp_encode_DIS_ReqHdr(sock, PBS_BATCH_AuthenUser, pwent->pw_name)) ||
++      (rc = tcp_diswui(sock, parentport)) ||
++      (rc = tcp_encode_DIS_ReqExtend(sock, NULL)))
+     {
+     /* FAILURE */
+ 
+diff --git a/src/include/rpp.h b/src/include/rpp.h
+index b76d03f..17f305d 100644
+--- a/src/include/rpp.h
++++ b/src/include/rpp.h
+@@ -96,6 +96,9 @@ int   rpp_eom(int);
+ int   rpp_getc(int);
+ int   rpp_putc(int, int);
+ char *  netaddr(struct sockaddr_in *);
++int rpp_get_stream_state(int index);
++
++
+ unsigned long  crc(unsigned char *, unsigned long);
+ 
+ 
+diff --git a/src/lib/Libcmds/cnt2server.c b/src/lib/Libcmds/cnt2server.c
+index 99bb712..dee797f 100644
+--- a/src/lib/Libcmds/cnt2server.c
++++ b/src/lib/Libcmds/cnt2server.c
+@@ -135,7 +135,6 @@ int cnt2server(
+ 
+   char Server[1024];
+ 
+-
+   if (cnt2server_retry > 0)
+     {
+     firsttime = time(NULL);
+@@ -253,7 +252,6 @@ start:
+               }
+ 
+             fprintf(stderr, ""Cannot connect to default server host '%s' - check pbs_server daemon.\n"",
+-
+               pbs_default());
+             }
+           else
+diff --git a/src/lib/Libdis/dis.c b/src/lib/Libdis/dis.c
+index 7d9f5e3..412b0f1 100644
+--- a/src/lib/Libdis/dis.c
++++ b/src/lib/Libdis/dis.c
+@@ -109,5 +109,5 @@ const char *dis_emsg[] =
+   ""End of File""
+   };
+ 
+-char dis_buffer[DIS_BUFSIZ];
++/*char dis_buffer[DIS_BUFSIZ];*/
+ 
+diff --git a/src/lib/Libdis/dis_.h b/src/lib/Libdis/dis_.h
+index 94b4550..f070fe6 100644
+--- a/src/lib/Libdis/dis_.h
++++ b/src/lib/Libdis/dis_.h
+@@ -106,6 +106,6 @@ extern unsigned dis_lmx10;
+ extern dis_long_double_t *dis_lp10;
+ extern dis_long_double_t *dis_ln10;
+ 
+-extern char dis_buffer[DIS_BUFSIZ];
++/*extern char dis_buffer[DIS_BUFSIZ];*/
+ extern char *dis_umax;
+ extern unsigned dis_umaxd;
+diff --git a/src/lib/Libdis/disiui_.c b/src/lib/Libdis/disiui_.c
+index 7d63a3c..18d7a0d 100644
+--- a/src/lib/Libdis/disiui_.c
++++ b/src/lib/Libdis/disiui_.c
+@@ -101,11 +101,13 @@ void
+ disiui_(void)
+   {
+   char  *cp;
++  char  scratch[DIS_BUFSIZ+1];
+ 
+   assert(dis_umax == NULL);
+   assert(dis_umaxd == 0);
+ 
+-  cp = discui_(dis_buffer + DIS_BUFSIZ, UINT_MAX, &dis_umaxd);
++  memset(scratch, 0, DIS_BUFSIZ+1);
++  cp = discui_(&scratch[DIS_BUFSIZ], UINT_MAX, &dis_umaxd);
+   assert(dis_umaxd > 0);
+   dis_umax = (char *)malloc(dis_umaxd);
+   assert(dis_umax != NULL);
+diff --git a/src/lib/Libdis/disrf.c b/src/lib/Libdis/disrf.c
+index c1a2c10..238b654 100644
+--- a/src/lib/Libdis/disrf.c
++++ b/src/lib/Libdis/disrf.c
+@@ -118,10 +118,13 @@ static int disrd_(
+   int  negate;
+   unsigned int  unum;
+   char  *cp;
++  char scratch[DIS_BUFSIZ+1];
+ 
+   if (dis_umaxd == 0)
+     disiui_();
+ 
++  memset(scratch, 0, DIS_BUFSIZ+1);
++
+   c = (*dis_getc)(stream);
+ 
+   switch (c)
+@@ -253,12 +256,12 @@ static int disrd_(
+ 
+       if (count > 1)
+         {
+-        if ((*dis_gets)(stream, dis_buffer + 1, count - 1) != (int)count - 1)
++        if ((*dis_gets)(stream, scratch + 1, count - 1) != (int)count - 1)
+           {
+           return(DIS_EOD);
+           }
+ 
+-        cp = dis_buffer;
++        cp = scratch;
+ 
+         if (count >= dis_umaxd)
+           {
+@@ -267,7 +270,7 @@ static int disrd_(
+ 
+           *cp = c;
+ 
+-          if (memcmp(dis_buffer, dis_umax, dis_umaxd) > 0)
++          if (memcmp(scratch, dis_umax, dis_umaxd) > 0)
+             break;
+           }
+ 
+diff --git a/src/lib/Libdis/disrl_.c b/src/lib/Libdis/disrl_.c
+index 2b73531..87843bf 100644
+--- a/src/lib/Libdis/disrl_.c
++++ b/src/lib/Libdis/disrl_.c
+@@ -100,11 +100,13 @@ int disrl_(
+   unsigned unum;
+   char  *cp;
+   dis_long_double_t fpnum;
++  char  scratch[DIS_BUFSIZ+1];
+ 
+   assert(stream >= 0);
+   assert(dis_getc != NULL);
+   assert(disr_skip != NULL);
+ 
++  memset(scratch, 0, DIS_BUFSIZ+1);
+   if (dis_umaxd == 0)
+     disiui_();
+ 
+@@ -237,7 +239,7 @@ int disrl_(
+ 
+       if (count > 1)
+         {
+-        if ((*dis_gets)(stream, dis_buffer + 1, count - 1) != (int)count - 1)
++        if ((*dis_gets)(stream, scratch + 1, count - 1) != (int)count - 1)
+           {
+           /* cannot read all requested characters from stream */
+ 
+@@ -246,7 +248,7 @@ int disrl_(
+           return(DIS_EOD);
+           }
+ 
+-        cp = dis_buffer;
++        cp = scratch;
+ 
+         if (count >= dis_umaxd)
+           {
+@@ -255,7 +257,7 @@ int disrl_(
+ 
+           *cp = c;
+ 
+-          if (memcmp(dis_buffer, dis_umax, dis_umaxd) > 0)
++          if (memcmp(scratch, dis_umax, dis_umaxd) > 0)
+             break;
+           }
+ 
+diff --git a/src/lib/Libdis/disrsi_.c b/src/lib/Libdis/disrsi_.c
+index a42f02d..69edd28 100644
+--- a/src/lib/Libdis/disrsi_.c
++++ b/src/lib/Libdis/disrsi_.c
+@@ -99,6 +99,7 @@ int disrsi_(
+   unsigned locval;
+   unsigned ndigs;
+   char  *cp;
++  char  scratch[DIS_BUFSIZ+1];
+ 
+   assert(negate != NULL);
+   assert(value != NULL);
+@@ -107,6 +108,7 @@ int disrsi_(
+   assert(dis_getc != NULL);
+   assert(dis_gets != NULL);
+ 
++  memset(scratch, 0, DIS_BUFSIZ+1);
+   if (dis_umaxd == 0)
+     disiui_();
+ 
+@@ -119,7 +121,7 @@ int disrsi_(
+ 
+       *negate = c == '-';
+ 
+-      if ((*dis_gets)(stream, dis_buffer, count) != (int)count)
++      if ((*dis_gets)(stream, scratch, count) != (int)count)
+         {
+         return(DIS_EOD);
+         }
+@@ -129,11 +131,11 @@ int disrsi_(
+         if (count > dis_umaxd)
+           goto overflow;
+ 
+-        if (memcmp(dis_buffer, dis_umax, dis_umaxd) > 0)
++        if (memcmp(scratch, dis_umax, dis_umaxd) > 0)
+           goto overflow;
+         }
+ 
+-      cp = dis_buffer;
++      cp = scratch;
+ 
+       locval = 0;
+ 
+@@ -182,12 +184,12 @@ int disrsi_(
+ 
+       if (count > 1)
+         {
+-        if ((*dis_gets)(stream, dis_buffer + 1, count - 1) != (int)count - 1)
++        if ((*dis_gets)(stream, scratch + 1, count - 1) != (int)count - 1)
+           {
+           return(DIS_EOD);
+           }
+ 
+-        cp = dis_buffer;
++        cp = scratch;
+ 
+         if (count >= dis_umaxd)
+           {
+@@ -196,7 +198,7 @@ int disrsi_(
+ 
+           *cp = c;
+ 
+-          if (memcmp(dis_buffer, dis_umax, dis_umaxd) > 0)
++          if (memcmp(scratch, dis_umax, dis_umaxd) > 0)
+             break;
+           }
+ 
+diff --git a/src/lib/Libdis/disrsl_.c b/src/lib/Libdis/disrsl_.c
+index 4aa07c7..09fdf51 100644
+--- a/src/lib/Libdis/disrsl_.c
++++ b/src/lib/Libdis/disrsl_.c
+@@ -102,6 +102,7 @@ int disrsl_(
+   unsigned long locval;
+   unsigned long ndigs;
+   char  *cp;
++  char  scratch[DIS_BUFSIZ+1];
+ 
+   assert(negate != NULL);
+   assert(value != NULL);
+@@ -110,9 +111,11 @@ int disrsl_(
+   assert(dis_getc != NULL);
+   assert(dis_gets != NULL);
+ 
++  memset(scratch, 0, DIS_BUFSIZ+1);
++
+   if (ulmaxdigs == 0)
+     {
+-    cp = discul_(dis_buffer + DIS_BUFSIZ, ULONG_MAX, &ulmaxdigs);
++    cp = discul_(scratch + DIS_BUFSIZ, ULONG_MAX, &ulmaxdigs);
+ 
+     ulmax = (char *)malloc(ulmaxdigs);
+ 
+@@ -140,7 +143,7 @@ int disrsl_(
+ 
+       *negate = (c == '-');
+ 
+-      if ((*dis_gets)(stream, dis_buffer, count) != (int)count)
++      if ((*dis_gets)(stream, scratch, count) != (int)count)
+         {
+         return(DIS_EOD);
+         }
+@@ -150,11 +153,11 @@ int disrsl_(
+         if (count > ulmaxdigs)
+           goto overflow;
+ 
+-        if (memcmp(dis_buffer, ulmax, ulmaxdigs) > 0)
++        if (memcmp(scratch, ulmax, ulmaxdigs) > 0)
+           goto overflow;
+         }
+ 
+-      cp = dis_buffer;
++      cp = scratch;
+ 
+       locval = 0;
+ 
+@@ -207,14 +210,14 @@ int disrsl_(
+ 
+       if (count > 1)
+         {
+-        if ((*dis_gets)(stream, dis_buffer + 1, count - 1) != (int)count - 1)
++        if ((*dis_gets)(stream, scratch + 1, count - 1) != (int)count - 1)
+           {
+           /* FAILURE */
+ 
+           return(DIS_EOD);
+           }
+ 
+-        cp = dis_buffer;
++        cp = scratch;
+ 
+         if (count >= ulmaxdigs)
+           {
+@@ -223,7 +226,7 @@ int disrsl_(
+ 
+           *cp = c;
+ 
+-          if (memcmp(dis_buffer, ulmax, ulmaxdigs) > 0)
++          if (memcmp(scratch, ulmax, ulmaxdigs) > 0)
+             break;
+           }
+ 
+diff --git a/src/lib/Libdis/diswf.c b/src/lib/Libdis/diswf.c
+index a397dcf..707e748 100644
+--- a/src/lib/Libdis/diswf.c
++++ b/src/lib/Libdis/diswf.c
+@@ -113,11 +113,13 @@ double  value;
+   char  *cp;
+   char  *ocp;
+   double  dval;
++  char  scratch[DIS_BUFSIZ+1];
+ 
+   assert(stream >= 0);
+   assert(dis_puts != NULL);
+   assert(disw_commit != NULL);
+ 
++  memset(scratch, 0, DIS_BUFSIZ+1);
+   /* Make zero a special case.  If we don't it will blow exponent  */
+   /* calculation.        */
+ 
+@@ -186,7 +188,7 @@ double  value;
+ 
+   /* Starting in the middle of the buffer, convert coefficient digits, */
+   /* most significant first.      */
+-  ocp = cp = &dis_buffer[DIS_BUFSIZ - FLT_DIG];
++  ocp = cp = &scratch[DIS_BUFSIZ - FLT_DIG];
+ 
+   ndigs = FLT_DIG;
+ 
+diff --git a/src/lib/Libdis/diswl_.c b/src/lib/Libdis/diswl_.c
+index f142ce2..8c9fc1d 100644
+--- a/src/lib/Libdis/diswl_.c
++++ b/src/lib/Libdis/diswl_.c
+@@ -141,12 +141,14 @@ diswl_(int stream, dis_long_double_t value, unsigned ndigs)
+   char  *cp;
+   char  *ocp;
+   dis_long_double_t ldval;
++  char  scratch[DIS_BUFSIZ+1];
+ 
+   assert(ndigs > 0 && ndigs <= LDBL_DIG);
+   assert(stream >= 0);
+   assert(dis_puts != NULL);
+   assert(disw_commit != NULL);
+ 
++  memset(scratch, 0, DIS_BUFSIZ+1);
+   /* Make zero a special case.  If we don't it will blow exponent  */
+   /* calculation.        */
+ 
+@@ -215,7 +217,7 @@ diswl_(int stream, dis_long_double_t value, unsigned ndigs)
+ 
+   /* Starting in the middle of the buffer, convert coefficient digits, */
+   /* most significant first.      */
+-  ocp = cp = &dis_buffer[DIS_BUFSIZ - ndigs];
++  ocp = cp = &scratch[DIS_BUFSIZ - ndigs];
+ 
+   do
+     {
+diff --git a/src/lib/Libdis/diswsi.c b/src/lib/Libdis/diswsi.c
+index 563c957..7dc7ceb 100644
+--- a/src/lib/Libdis/diswsi.c
++++ b/src/lib/Libdis/diswsi.c
+@@ -122,11 +122,14 @@ int diswsi(
+   char     *cp;
+ 
+   int       rc;
++  char		scratch[DIS_BUFSIZ+1];
+ 
+   assert(stream >= 0);
+   assert(dis_puts != NULL);
+   assert(disw_commit != NULL);
+ 
++  memset(scratch, 0, DIS_BUFSIZ+1);
++
+   if (value < 0)
+     {
+     uval = (unsigned) - (value + 1) + 1;
+@@ -140,7 +143,7 @@ int diswsi(
+     c = '+';
+     }
+ 
+-  cp = discui_(&dis_buffer[DIS_BUFSIZ], uval, &ndigs);
++  cp = discui_(&scratch[DIS_BUFSIZ], uval, &ndigs);
+ 
+   *--cp = c;
+ 
+@@ -150,7 +153,7 @@ int diswsi(
+   retval = (*dis_puts)(
+              stream,
+              cp,
+-             (size_t)(&dis_buffer[DIS_BUFSIZ] - cp)) < 0 ?  DIS_PROTO : DIS_SUCCESS;
++             strlen(cp)) < 0 ?  DIS_PROTO : DIS_SUCCESS;
+ 
+   /* disw_commit -> rpp_wcommit */
+ 
+diff --git a/src/lib/Libdis/diswsl.c b/src/lib/Libdis/diswsl.c
+index a0cdeae..6edeef6 100644
+--- a/src/lib/Libdis/diswsl.c
++++ b/src/lib/Libdis/diswsl.c
+@@ -119,11 +119,14 @@ int diswsl(
+   unsigned long ulval;
+   char  c;
+   char  *cp;
++  char  scratch[DIS_BUFSIZ+1];
+ 
+   assert(stream >= 0);
+   assert(dis_puts != NULL);
+   assert(disw_commit != NULL);
+ 
++  memset(scratch, 0, DIS_BUFSIZ+1);
++
+   if (value < 0)
+     {
+     ulval = (unsigned long) - (value + 1) + 1;
+@@ -135,7 +138,7 @@ int diswsl(
+     c = '+';
+     }
+ 
+-  cp = discul_(&dis_buffer[DIS_BUFSIZ], ulval, &ndigs);
++  cp = discul_(&scratch[DIS_BUFSIZ], ulval, &ndigs);
+ 
+   *--cp = c;
+ 
+@@ -143,7 +146,7 @@ int diswsl(
+     cp = discui_(cp, ndigs, &ndigs);
+ 
+   retval = (*dis_puts)(stream, cp,
+-                       (size_t)(&dis_buffer[DIS_BUFSIZ] - cp)) < 0 ?
++                       strlen(cp)) < 0 ?
+            DIS_PROTO : DIS_SUCCESS;
+ 
+   return (((*disw_commit)(stream, retval == DIS_SUCCESS) < 0) ?
+diff --git a/src/lib/Libdis/diswui_.c b/src/lib/Libdis/diswui_.c
+index c73271a..5dea826 100644
+--- a/src/lib/Libdis/diswui_.c
++++ b/src/lib/Libdis/diswui_.c
+@@ -90,17 +90,19 @@ diswui_(int stream, unsigned value)
+   {
+   unsigned ndigs;
+   char  *cp;
++  char  scratch[DIS_BUFSIZ+1];
+ 
+   assert(stream >= 0);
+   assert(dis_puts != NULL);
+ 
+-  cp = discui_(&dis_buffer[DIS_BUFSIZ], value, &ndigs);
++  memset(scratch, 0, DIS_BUFSIZ+1);
++  cp = discui_(&scratch[DIS_BUFSIZ], value, &ndigs);
+   *--cp = '+';
+ 
+   while (ndigs > 1)
+     cp = discui_(cp, ndigs, &ndigs);
+ 
+-  if ((*dis_puts)(stream, cp, (size_t)(&dis_buffer[DIS_BUFSIZ] - cp)) < 0)
++  if ((*dis_puts)(stream, cp, strlen(cp)) < 0)
+     return(DIS_PROTO);
+ 
+   return (DIS_SUCCESS);
+diff --git a/src/lib/Libdis/diswul.c b/src/lib/Libdis/diswul.c
+index 39de6f2..6b61e5d 100644
+--- a/src/lib/Libdis/diswul.c
++++ b/src/lib/Libdis/diswul.c
+@@ -125,19 +125,21 @@ int diswul(
+   char         *cp;
+ 
+   int           rc;
++  char  scratch[DIS_BUFSIZ+1];
+ 
+   assert(stream >= 0);
+   assert(dis_puts != NULL);
+   assert(disw_commit != NULL);
+ 
+-  cp = discul_(&dis_buffer[DIS_BUFSIZ], value, &ndigs);
++  memset(scratch, 0, DIS_BUFSIZ+1);
++  cp = discul_(&scratch[DIS_BUFSIZ], value, &ndigs);
+ 
+   *--cp = '+';
+ 
+   while (ndigs > 1)
+     cp = discui_(cp, ndigs, &ndigs);
+ 
+-  retval = (*dis_puts)(stream, cp, (size_t)(&dis_buffer[DIS_BUFSIZ] - cp)) < 0 ?
++  retval = (*dis_puts)(stream, cp, strlen(cp)) < 0 ?
+            DIS_PROTO :
+            DIS_SUCCESS;
+ 
+diff --git a/src/lib/Libifl/rpp.c b/src/lib/Libifl/rpp.c
+index 4353c23..9de1472 100644
+--- a/src/lib/Libifl/rpp.c
++++ b/src/lib/Libifl/rpp.c
+@@ -1195,7 +1195,6 @@ rpp_create_sp(void)
+     }
+ 
+   DBPRT((DBTO, ""rpp_create_sp: new index %d\n"",
+-
+          i))
+ 
+   return(i);
+@@ -3203,7 +3202,6 @@ static int rpp_attention(
+ 
+   switch (sp->state)
+     {
+-
+     case RPP_STALE:  /* need to report error */
+ 
+       return(TRUE);
+@@ -4036,5 +4034,19 @@ int RPPReset(void)
+   return(0);
+   }
+ 
++int rpp_get_stream_state(int index)
++{
++  struct stream *sp;
++
++  sp = &stream_array[index];
++
++  if(sp)
++    {
++    return(sp->state);
++    }
++
++  return(-1);
++}
++
+ /* END rpp.c */
+ 
+diff --git a/src/lib/Libifl/tcp_dis.c b/src/lib/Libifl/tcp_dis.c
+index 3a7ee42..e17725a 100644
+--- a/src/lib/Libifl/tcp_dis.c
++++ b/src/lib/Libifl/tcp_dis.c
+@@ -775,7 +775,6 @@ void DIS_tcp_setup(
+   int fd)
+ 
+   {
+-
+   struct tcp_chan *tcp;
+   struct tcpdisbuf *tp;
+ 
+diff --git a/src/lib/Libifl/tm.c b/src/lib/Libifl/tm.c
+index 1109e7f..517d483 100644
+--- a/src/lib/Libifl/tm.c
++++ b/src/lib/Libifl/tm.c
+@@ -579,37 +579,37 @@ static int startcom(
+     return(-1);
+     }
+ 
+-  ret = diswsi(local_conn, TM_PROTOCOL);
++  ret = tcp_diswsi(local_conn, TM_PROTOCOL);
+ 
+   if (ret != DIS_SUCCESS)
+     goto done;
+ 
+-  ret = diswsi(local_conn, TM_PROTOCOL_VER);
++  ret = tcp_diswsi(local_conn, TM_PROTOCOL_VER);
+ 
+   if (ret != DIS_SUCCESS)
+     goto done;
+ 
+-  ret = diswcs(local_conn, tm_jobid, tm_jobid_len);
++  ret = tcp_diswcs(local_conn, tm_jobid, tm_jobid_len);
+ 
+   if (ret != DIS_SUCCESS)
+     goto done;
+ 
+-  ret = diswcs(local_conn, tm_jobcookie, tm_jobcookie_len);
++  ret = tcp_diswcs(local_conn, tm_jobcookie, tm_jobcookie_len);
+ 
+   if (ret != DIS_SUCCESS)
+     goto done;
+ 
+-  ret = diswsi(local_conn, com);
++  ret = tcp_diswsi(local_conn, com);
+ 
+   if (ret != DIS_SUCCESS)
+     goto done;
+ 
+-  ret = diswsi(local_conn, event);
++  ret = tcp_diswsi(local_conn, event);
+ 
+   if (ret != DIS_SUCCESS)
+     goto done;
+ 
+-  ret = diswui(local_conn, tm_jobtid);
++  ret = tcp_diswui(local_conn, tm_jobtid);
+ 
+   if (ret != DIS_SUCCESS)
+     goto done;
+@@ -795,12 +795,12 @@ int tm_spawn(
+     return(TM_ENOTCONNECTED);
+     }
+ 
+-  if (diswsi(local_conn, where) != DIS_SUCCESS) /* send where */
++  if (tcp_diswsi(local_conn, where) != DIS_SUCCESS) /* send where */
+     {
+     return(TM_ENOTCONNECTED);
+     }
+ 
+-  if (diswsi(local_conn, argc) != DIS_SUCCESS) /* send argc */
++  if (tcp_diswsi(local_conn, argc) != DIS_SUCCESS) /* send argc */
+     {
+     return(TM_ENOTCONNECTED);
+     }
+@@ -811,7 +811,7 @@ int tm_spawn(
+     {
+     cp = argv[i];
+ 
+-    if (diswcs(local_conn, cp",True,
+adrienverge___openfortivpn,6328a070ddaab16faaf008cb9a8a62439c30f2a8,0,1582732196.0,https://github.com/adrienverge/openfortivpn.git,ok,"fix TLS Certificate CommonName NULL Byte Vulnerability
+
+CVE-2020-7043 TLS Certificate CommonName NULL Byte Vulnerability is fixed
+with this commit
+
+with #8 hostname validation for the certificate was introduced
+but unfortunately strncasecmp() was used to compare the byte array
+against the expected hostname. This does not correctly treat a CN
+which contains a NULL byte. In order to fix this vulnerability
+the reference implementation from iSECPartners has been included
+into the code.
+
+","diff --git a/Makefile.am b/Makefile.am
+index 9c74e50..c351510 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -5,7 +5,9 @@ openfortivpn_SOURCES = src/config.c src/config.h src/hdlc.c src/hdlc.h \
+ 		       src/http.c src/http.h src/io.c src/io.h src/ipv4.c \
+ 		       src/ipv4.h src/log.c src/log.h src/tunnel.c \
+ 		       src/tunnel.h src/main.c src/ssl.h src/xml.c \
+-		       src/xml.h src/userinput.c src/userinput.h
++		       src/xml.h src/userinput.c src/userinput.h \
++		       src/openssl_hostname_validation.c \
++		       src/openssl_hostname_validation.h
+ openfortivpn_CFLAGS = -Wall -pedantic -std=gnu99
+ openfortivpn_CPPFLAGS = -DSYSCONFDIR=\""$(sysconfdir)\"" \
+ 			-DPPP_PATH=\""@PPP_PATH@\"" \
+diff --git a/src/openssl_hostname_validation.c b/src/openssl_hostname_validation.c
+new file mode 100644
+index 0000000..a654e4c
+--- /dev/null
++++ b/src/openssl_hostname_validation.c
+@@ -0,0 +1,165 @@
++/* Obtained from: https://github.com/iSECPartners/ssl-conservatory */
++
++/*
++ * Helper functions to perform basic hostname validation using OpenSSL.
++ *
++ * Author:  Alban Diquet
++ *
++ * Copyright (C) 2012, iSEC Partners.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a copy of
++ * this software and associated documentation files (the ""Software""), to deal in
++ * the Software without restriction, including without limitation the rights to
++ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
++ * of the Software, and to permit persons to whom the Software is furnished to do
++ * so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in all
++ * copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED ""AS IS"", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++ * SOFTWARE.
++ *
++ */
++ 
++
++#include <strings.h>
++#include <openssl/x509v3.h>
++#include <openssl/ssl.h>
++
++#define HOSTNAME_MAX_SIZE 255
++
++#ifndef HAVE_X509_CHECK_HOST
++
++#include ""openssl_hostname_validation.h""
++
++
++/**
++* Tries to find a match for hostname in the certificate's Common Name field.
++*
++* Returns MatchFound if a match was found.
++* Returns MatchNotFound if no matches were found.
++* Returns MalformedCertificate if the Common Name had a NUL character embedded in it.
++* Returns Error if the Common Name could not be extracted.
++*/
++static HostnameValidationResult matches_common_name(const char *hostname, const X509 *server_cert) {
++	int common_name_loc = -1;
++	X509_NAME_ENTRY *common_name_entry = NULL;
++	ASN1_STRING *common_name_asn1 = NULL;
++	char *common_name_str = NULL;
++
++	// Find the position of the CN field in the Subject field of the certificate
++	common_name_loc = X509_NAME_get_index_by_NID(X509_get_subject_name((X509 *) server_cert), NID_commonName, -1);
++	if (common_name_loc < 0) {
++		return Error;
++	}
++
++	// Extract the CN field
++	common_name_entry = X509_NAME_get_entry(X509_get_subject_name((X509 *) server_cert), common_name_loc);
++	if (common_name_entry == NULL) {
++		return Error;
++	}
++
++	// Convert the CN field to a C string
++	common_name_asn1 = X509_NAME_ENTRY_get_data(common_name_entry);
++	if (common_name_asn1 == NULL) {
++		return Error;
++	}			
++	common_name_str = (char *) ASN1_STRING_data(common_name_asn1);
++
++	// Make sure there isn't an embedded NUL character in the CN
++	if (ASN1_STRING_length(common_name_asn1) != strlen(common_name_str)) {
++		return MalformedCertificate;
++	}
++
++	// Compare expected hostname with the CN
++	if (strcasecmp(hostname, common_name_str) == 0) {
++		return MatchFound;
++	}
++	else {
++		return MatchNotFound;
++	}
++}
++
++
++/**
++* Tries to find a match for hostname in the certificate's Subject Alternative Name extension.
++*
++* Returns MatchFound if a match was found.
++* Returns MatchNotFound if no matches were found.
++* Returns MalformedCertificate if any of the hostnames had a NUL character embedded in it.
++* Returns NoSANPresent if the SAN extension was not present in the certificate.
++*/
++static HostnameValidationResult matches_subject_alternative_name(const char *hostname, const X509 *server_cert) {
++	HostnameValidationResult result = MatchNotFound;
++	int i;
++	int san_names_nb = -1;
++	STACK_OF(GENERAL_NAME) *san_names = NULL;
++
++	// Try to extract the names within the SAN extension from the certificate
++	san_names = X509_get_ext_d2i((X509 *) server_cert, NID_subject_alt_name, NULL, NULL);
++	if (san_names == NULL) {
++		return NoSANPresent;
++	}
++	san_names_nb = sk_GENERAL_NAME_num(san_names);
++
++	// Check each name within the extension
++	for (i=0; i<san_names_nb; i++) {
++		const GENERAL_NAME *current_name = sk_GENERAL_NAME_value(san_names, i);
++
++		if (current_name->type == GEN_DNS) {
++			// Current name is a DNS name, let's check it
++			char *dns_name = (char *) ASN1_STRING_data(current_name->d.dNSName);
++
++			// Make sure there isn't an embedded NUL character in the DNS name
++			if (ASN1_STRING_length(current_name->d.dNSName) != strlen(dns_name)) {
++				result = MalformedCertificate;
++				break;
++			}
++			else { // Compare expected hostname with the DNS name
++				if (strcasecmp(hostname, dns_name) == 0) {
++					result = MatchFound;
++					break;
++				}
++			}
++		}
++	}
++	sk_GENERAL_NAME_pop_free(san_names, GENERAL_NAME_free);
++
++	return result;
++}
++
++
++/**
++* Validates the server's identity by looking for the expected hostname in the
++* server's certificate. As described in RFC 6125, it first tries to find a match
++* in the Subject Alternative Name extension. If the extension is not present in
++* the certificate, it checks the Common Name instead.
++*
++* Returns MatchFound if a match was found.
++* Returns MatchNotFound if no matches were found.
++* Returns MalformedCertificate if any of the hostnames had a NUL character embedded in it.
++* Returns Error if there was an error.
++*/
++HostnameValidationResult validate_hostname(const char *hostname, const X509 *server_cert) {
++	HostnameValidationResult result;
++
++	if((hostname == NULL) || (server_cert == NULL))
++		return Error;
++
++	// First try the Subject Alternative Names extension
++	result = matches_subject_alternative_name(hostname, server_cert);
++	if (result == NoSANPresent) {
++		// Extension was not found: try the Common Name
++		result = matches_common_name(hostname, server_cert);
++	}
++
++	return result;
++}
++
++#endif
+diff --git a/src/openssl_hostname_validation.h b/src/openssl_hostname_validation.h
+new file mode 100644
+index 0000000..07e37a7
+--- /dev/null
++++ b/src/openssl_hostname_validation.h
+@@ -0,0 +1,53 @@
++/* Obtained from: https://github.com/iSECPartners/ssl-conservatory */
++
++/*
++ * Helper functions to perform basic hostname validation using OpenSSL.
++ *
++ * Author:  Alban Diquet
++ *
++ * Copyright (C) 2012, iSEC Partners.
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a copy of
++ * this software and associated documentation files (the ""Software""), to deal in
++ * the Software without restriction, including without limitation the rights to
++ * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
++ * of the Software, and to permit persons to whom the Software is furnished to do
++ * so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in all
++ * copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED ""AS IS"", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++ * SOFTWARE.
++ *
++ */
++
++#ifndef HAVE_X509_CHECK_HOST
++ 
++typedef enum {
++	MatchFound,
++	MatchNotFound,
++	NoSANPresent,
++	MalformedCertificate,
++	Error
++} HostnameValidationResult;
++
++/**
++* Validates the server's identity by looking for the expected hostname in the
++* server's certificate. As described in RFC 6125, it first tries to find a match
++* in the Subject Alternative Name extension. If the extension is not present in
++* the certificate, it checks the Common Name instead.
++*
++* Returns MatchFound if a match was found.
++* Returns MatchNotFound if no matches were found.
++* Returns MalformedCertificate if any of the hostnames had a NUL character embedded in it.
++* Returns Error if there was an error.
++*/
++HostnameValidationResult validate_hostname(const char *hostname, const X509 *server_cert);
++
++#endif
+diff --git a/src/tunnel.c b/src/tunnel.c
+index f0466a6..ffd83a6 100644
+--- a/src/tunnel.c
++++ b/src/tunnel.c
+@@ -29,6 +29,9 @@
+ #include ""tunnel.h""
+ #include ""http.h""
+ #include ""log.h""
++#ifndef HAVE_X509_CHECK_HOST
++#include ""openssl_hostname_validation.h""
++#endif
+ 
+ #include <unistd.h>
+ #include <fcntl.h>
+@@ -671,15 +674,10 @@ static int ssl_verify_cert(struct tunnel *tunnel)
+ 	                    0, 0, NULL) == 1)
+ 		cert_valid = 1;
+ #else
+-	char common_name[FIELD_SIZE + 1];
+-	// Use explicit Common Name check if native validation not available.
+-	// Note: this will ignore Subject Alternative Name fields.
+-	if (subj
+-	    && X509_NAME_get_text_by_NID(subj, NID_commonName, common_name,
+-	                                 FIELD_SIZE) > 0
+-	    && strncasecmp(common_name, tunnel->config->gateway_host,
+-	                   FIELD_SIZE) == 0)
+-		cert_valid = 1;
++	// Use validate_hostname form iSECPartners if native validation not available
++	// in order to avoid TLS Certificate CommonName NULL Byte Vulnerability
++	if (validate_hostname(tunnel->config->gateway_host, cert) == MatchFound)
++ 		cert_valid = 1;
+ #endif
+ 
+ 	// Try to validate certificate using local PKI
+diff --git a/tests/lint/run.sh b/tests/lint/run.sh
+index a8e5656..fe1aa50 100755
+--- a/tests/lint/run.sh
++++ b/tests/lint/run.sh
+@@ -3,10 +3,10 @@
+ 
+ rc=0
+ 
+-./tests/lint/eol-at-eof.sh $(git ls-files) || rc=1
++./tests/lint/eol-at-eof.sh $(git ls-files | grep -v openssl_hostname_validation) || rc=1
+ 
+-./tests/lint/line_length.py $(git ls-files '*.[ch]') || rc=1
++./tests/lint/line_length.py $(git ls-files '*.[ch]' | grep -v openssl_hostname_validation) || rc=1
+ 
+-./tests/lint/astyle.sh $(git ls-files '*.[ch]') || rc=1
++./tests/lint/astyle.sh $(git ls-files '*.[ch]' | grep -v openssl_hostname_validation) || rc=1
+ 
+ exit $rc
+",False,
+andrerenaud___pdfgen,0a4972714daa4c2d85c577f900e30ea57f3c9ee9,1,1523220171.0,https://github.com/andrerenaud/pdfgen.git,ok,"Prevent heap overflow when checking .jpg files
+
+Fixes #6
+
+","diff --git a/pdfgen.c b/pdfgen.c
+index e2696fb..e2f43e5 100644
+--- a/pdfgen.c
++++ b/pdfgen.c
+@@ -2012,12 +2012,13 @@ static int jpeg_size(unsigned char* data, unsigned int data_size,
+     if (i + 3 < data_size && data[i] == 0xFF && data[i+1] == 0xD8 &&
+             data[i+2] == 0xFF && data[i+3] == 0xE0) {
+         i += 4;
+-        if(data[i+2] == 'J' && data[i+3] == 'F' && data[i+4] == 'I'
+-                && data[i+5] == 'F' && data[i+6] == 0x00) {
++        if(i + 6 < data_size &&
++                data[i+2] == 'J' && data[i+3] == 'F' && data[i+4] == 'I' &&
++                data[i+5] == 'F' && data[i+6] == 0x00) {
+             unsigned short block_length = data[i] * 256 + data[i+1];
+             while(i<data_size) {
+                 i+=block_length;
+-                if(i >= data_size)
++                if((i + 1) >= data_size)
+                     return -1;
+                 if(data[i] != 0xFF)
+                     return -1;
+",False,
+antonkueltz___fastecdsa,18fb5e416066ea46fe9ad81e475184fff88cdbcf,1,1488849163.0,https://github.com/antonkueltz/fastecdsa.git,ok,"clean up point multiplication to check bits rather than doing mpz to str conversion
+
+","diff --git a/src/curveMath.c b/src/curveMath.c
+index 6ea456d..2fda2e3 100644
+--- a/src/curveMath.c
++++ b/src/curveMath.c
+@@ -82,19 +82,10 @@ void pointZZ_pMul(PointZZ_p * rop, const PointZZ_p * point, const mpz_t scalar,
+     mpz_init_set(R0.y, point->y);
+     pointZZ_pDouble(&R1, point, curve);
+ 
+-    char * dbits = mpz_get_str(NULL, 2, scalar);
+-    int i = 1;
++    int dbits = mpz_sizeinbase(scalar, 2), i;
+ 
+-    while(dbits[i] != '\0') {
+-        if(dbits[i] == '0') {
+-            mpz_set(tmp.x, R1.x);
+-            mpz_set(tmp.y, R1.y);
+-            pointZZ_pAdd(&R1, &R0, &tmp, curve);
+-            mpz_set(tmp.x, R0.x);
+-            mpz_set(tmp.y, R0.y);
+-            pointZZ_pDouble(&R0, &tmp, curve);
+-        }
+-        else {
++    for(i = dbits - 2; i >= 0; i--) {
++        if(mpz_tstbit(scalar, i)) {
+             mpz_set(tmp.x, R0.x);
+             mpz_set(tmp.y, R0.y);
+             pointZZ_pAdd(&R0, &R1, &tmp, curve);
+@@ -102,14 +93,19 @@ void pointZZ_pMul(PointZZ_p * rop, const PointZZ_p * point, const mpz_t scalar,
+             mpz_set(tmp.y, R1.y);
+             pointZZ_pDouble(&R1, &tmp, curve);
+         }
+-
+-        i++;
++        else {
++            mpz_set(tmp.x, R1.x);
++            mpz_set(tmp.y, R1.y);
++            pointZZ_pAdd(&R1, &R0, &tmp, curve);
++            mpz_set(tmp.x, R0.x);
++            mpz_set(tmp.y, R0.y);
++            pointZZ_pDouble(&R0, &tmp, curve);
++        }
+     }
+ 
+     mpz_init_set(rop->x, R0.x);
+     mpz_init_set(rop->y, R0.y);
+     mpz_clears(R0.x, R0.y, R1.x, R1.y, tmp.x, tmp.y, NULL);
+-    free(dbits);
+ }
+ 
+ 
+",False,
+aomediacodec___libavif,060d534faddcdff0442fd5fd83fba41ee9b9655b,1,1583261629.0,https://github.com/aomediacodec/libavif.git,ok,"Image grid support (Summer_in_Tomsk_720p_5x4_grid)
+
+","diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 9a16904..2f2db93 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Added
+ - libgav1 decode codec support. (wantehchang @Google)
+ - Expose codec selection to avifdec/avifenc, speed to avifenc
++- Image grid support (Summer_in_Tomsk_720p_5x4_grid)
+ 
+ ### Changed
+ - AppVeyor builds now compile with dav1d (EwoutH)
+diff --git a/include/avif/avif.h b/include/avif/avif.h
+index 09e56ad..b00a3ca 100644
+--- a/include/avif/avif.h
++++ b/include/avif/avif.h
+@@ -90,7 +90,8 @@ typedef enum avifResult
+     AVIF_RESULT_ISPE_SIZE_MISMATCH,
+     AVIF_RESULT_NO_CODEC_AVAILABLE,
+     AVIF_RESULT_NO_IMAGES_REMAINING,
+-    AVIF_RESULT_INVALID_EXIF_PAYLOAD
++    AVIF_RESULT_INVALID_EXIF_PAYLOAD,
++    AVIF_RESULT_INVALID_IMAGE_GRID
+ } avifResult;
+ 
+ const char * avifResultToString(avifResult result);
+@@ -322,6 +323,7 @@ void avifImageSetMetadataXMP(avifImage * image, const uint8_t * xmp, size_t xmpS
+ 
+ void avifImageAllocatePlanes(avifImage * image, uint32_t planes); // Ignores any pre-existing planes
+ void avifImageFreePlanes(avifImage * image, uint32_t planes);     // Ignores already-freed planes
++void avifImageStealPlanes(avifImage * dstImage, avifImage * srcImage, uint32_t planes);
+ 
+ // Optional YUV<->RGB support
+ avifResult avifImageRGBToYUV(avifImage * image);
+diff --git a/src/avif.c b/src/avif.c
+index 33153a1..3557762 100644
+--- a/src/avif.c
++++ b/src/avif.c
+@@ -88,6 +88,7 @@ const char * avifResultToString(avifResult result)
+         case AVIF_RESULT_NO_CODEC_AVAILABLE:        return ""No codec available"";
+         case AVIF_RESULT_NO_IMAGES_REMAINING:       return ""No images remaining"";
+         case AVIF_RESULT_INVALID_EXIF_PAYLOAD:      return ""Invalid Exif payload"";
++        case AVIF_RESULT_INVALID_IMAGE_GRID:        return ""Invalid image grid"";
+         case AVIF_RESULT_UNKNOWN_ERROR:
+         default:
+             break;
+@@ -345,6 +346,57 @@ void avifImageFreePlanes(avifImage * image, uint32_t planes)
+     }
+ }
+ 
++void avifImageStealPlanes(avifImage * dstImage, avifImage * srcImage, uint32_t planes)
++{
++    avifImageFreePlanes(dstImage, planes);
++
++    if (planes & AVIF_PLANES_RGB) {
++        dstImage->rgbPlanes[AVIF_CHAN_R] = srcImage->rgbPlanes[AVIF_CHAN_R];
++        dstImage->rgbRowBytes[AVIF_CHAN_R] = srcImage->rgbRowBytes[AVIF_CHAN_R];
++        dstImage->rgbPlanes[AVIF_CHAN_G] = srcImage->rgbPlanes[AVIF_CHAN_G];
++        dstImage->rgbRowBytes[AVIF_CHAN_G] = srcImage->rgbRowBytes[AVIF_CHAN_G];
++        dstImage->rgbPlanes[AVIF_CHAN_B] = srcImage->rgbPlanes[AVIF_CHAN_B];
++        dstImage->rgbRowBytes[AVIF_CHAN_B] = srcImage->rgbRowBytes[AVIF_CHAN_B];
++
++        srcImage->rgbPlanes[AVIF_CHAN_R] = NULL;
++        srcImage->rgbRowBytes[AVIF_CHAN_R] = 0;
++        srcImage->rgbPlanes[AVIF_CHAN_G] = NULL;
++        srcImage->rgbRowBytes[AVIF_CHAN_G] = 0;
++        srcImage->rgbPlanes[AVIF_CHAN_B] = NULL;
++        srcImage->rgbRowBytes[AVIF_CHAN_B] = 0;
++    }
++    if (planes & AVIF_PLANES_YUV) {
++        dstImage->yuvPlanes[AVIF_CHAN_Y] = srcImage->yuvPlanes[AVIF_CHAN_Y];
++        dstImage->yuvRowBytes[AVIF_CHAN_Y] = srcImage->yuvRowBytes[AVIF_CHAN_Y];
++        dstImage->yuvPlanes[AVIF_CHAN_U] = srcImage->yuvPlanes[AVIF_CHAN_U];
++        dstImage->yuvRowBytes[AVIF_CHAN_U] = srcImage->yuvRowBytes[AVIF_CHAN_U];
++        dstImage->yuvPlanes[AVIF_CHAN_V] = srcImage->yuvPlanes[AVIF_CHAN_V];
++        dstImage->yuvRowBytes[AVIF_CHAN_V] = srcImage->yuvRowBytes[AVIF_CHAN_V];
++
++        srcImage->yuvPlanes[AVIF_CHAN_Y] = NULL;
++        srcImage->yuvRowBytes[AVIF_CHAN_Y] = 0;
++        srcImage->yuvPlanes[AVIF_CHAN_U] = NULL;
++        srcImage->yuvRowBytes[AVIF_CHAN_U] = 0;
++        srcImage->yuvPlanes[AVIF_CHAN_V] = NULL;
++        srcImage->yuvRowBytes[AVIF_CHAN_V] = 0;
++
++        dstImage->yuvFormat = srcImage->yuvFormat;
++        dstImage->yuvRange = srcImage->yuvRange;
++        dstImage->decoderOwnsYUVPlanes = srcImage->decoderOwnsYUVPlanes;
++        srcImage->decoderOwnsYUVPlanes = AVIF_FALSE;
++    }
++    if (planes & AVIF_PLANES_A) {
++        dstImage->alphaPlane = srcImage->alphaPlane;
++        dstImage->alphaRowBytes = srcImage->alphaRowBytes;
++
++        srcImage->alphaPlane = NULL;
++        srcImage->alphaRowBytes = 0;
++
++        dstImage->decoderOwnsAlphaPlane = srcImage->decoderOwnsAlphaPlane;
++        srcImage->decoderOwnsAlphaPlane = AVIF_FALSE;
++    }
++}
++
+ avifBool avifImageUsesU16(avifImage * image)
+ {
+     return (image->depth > 8) ? AVIF_TRUE : AVIF_FALSE;
+diff --git a/src/codec_aom.c b/src/codec_aom.c
+index 38244ca..a42ecd0 100644
+--- a/src/codec_aom.c
++++ b/src/codec_aom.c
+@@ -137,10 +137,10 @@ static avifBool aomCodecGetNextImage(avifCodec * codec, avifImage * image)
+                 avifImageFreePlanes(image, AVIF_PLANES_ALL);
+             }
+         }
+-
+         image->width = codec->internal->image->d_w;
+         image->height = codec->internal->image->d_h;
+         image->depth = codec->internal->image->bit_depth;
++
+         image->yuvFormat = yuvFormat;
+         image->yuvRange = (codec->internal->image->range == AOM_CR_STUDIO_RANGE) ? AVIF_RANGE_LIMITED : AVIF_RANGE_FULL;
+ 
+@@ -173,10 +173,16 @@ static avifBool aomCodecGetNextImage(avifCodec * codec, avifImage * image)
+     } else {
+         // Alpha plane - ensure image is correct size, fill color
+ 
+-        if ((image->width != codec->internal->image->d_w) || (image->height != codec->internal->image->d_h) ||
+-            (image->depth != codec->internal->image->bit_depth)) {
+-            return AVIF_FALSE;
++        if (image->width && image->height) {
++            if ((image->width != codec->internal->image->d_w) || (image->height != codec->internal->image->d_h) ||
++                (image->depth != codec->internal->image->bit_depth)) {
++                // Alpha plane doesn't match previous alpha plane decode, bail out
++                return AVIF_FALSE;
++            }
+         }
++        image->width = codec->internal->image->d_w;
++        image->height = codec->internal->image->d_h;
++        image->depth = codec->internal->image->bit_depth;
+ 
+         avifImageFreePlanes(image, AVIF_PLANES_A);
+         image->alphaPlane = codec->internal->image->planes[0];
+diff --git a/src/codec_dav1d.c b/src/codec_dav1d.c
+index e3b95bf..813ae0a 100644
+--- a/src/codec_dav1d.c
++++ b/src/codec_dav1d.c
+@@ -144,10 +144,10 @@ static avifBool dav1dCodecGetNextImage(avifCodec * codec, avifImage * image)
+                 avifImageFreePlanes(image, AVIF_PLANES_ALL);
+             }
+         }
+-
+         image->width = dav1dImage->p.w;
+         image->height = dav1dImage->p.h;
+         image->depth = dav1dImage->p.bpc;
++
+         image->yuvFormat = yuvFormat;
+         image->yuvRange = codec->internal->colorRange;
+ 
+@@ -173,10 +173,16 @@ static avifBool dav1dCodecGetNextImage(avifCodec * codec, avifImage * image)
+     } else {
+         // Alpha plane - ensure image is correct size, fill color
+ 
+-        if (!image->width || !image->height || (image->width != (uint32_t)dav1dImage->p.w) ||
+-            (image->height != (uint32_t)dav1dImage->p.h) || (image->depth != (uint32_t)dav1dImage->p.bpc)) {
+-            return AVIF_FALSE;
++        if (image->width && image->height) {
++            if ((image->width != (uint32_t)dav1dImage->p.w) || (image->height != (uint32_t)dav1dImage->p.h) ||
++                (image->depth != (uint32_t)dav1dImage->p.bpc)) {
++                // Alpha plane doesn't match previous alpha plane decode, bail out
++                return AVIF_FALSE;
++            }
+         }
++        image->width = dav1dImage->p.w;
++        image->height = dav1dImage->p.h;
++        image->depth = dav1dImage->p.bpc;
+ 
+         avifImageFreePlanes(image, AVIF_PLANES_A);
+         image->alphaPlane = dav1dImage->data[0];
+diff --git a/src/codec_libgav1.c b/src/codec_libgav1.c
+index 8f47fe9..5d124e7 100644
+--- a/src/codec_libgav1.c
++++ b/src/codec_libgav1.c
+@@ -49,7 +49,8 @@ static avifBool gav1CodecGetNextImage(avifCodec * codec, avifImage * image)
+         // Feed another sample
+         avifSample * sample = &codec->decodeInput->samples.sample[codec->internal->inputSampleIndex];
+         ++codec->internal->inputSampleIndex;
+-        if (Libgav1DecoderEnqueueFrame(codec->internal->gav1Decoder, sample->data.data, sample->data.size, /*user_private_data=*/0) != kLibgav1StatusOk) {
++        if (Libgav1DecoderEnqueueFrame(codec->internal->gav1Decoder, sample->data.data, sample->data.size, /*user_private_data=*/0) !=
++            kLibgav1StatusOk) {
+             return AVIF_FALSE;
+         }
+         // Each Libgav1DecoderDequeueFrame() call invalidates the output frame
+@@ -94,17 +95,16 @@ static avifBool gav1CodecGetNextImage(avifCodec * codec, avifImage * image)
+ 
+         if (image->width && image->height) {
+             if ((image->width != (uint32_t)gav1Image->displayed_width[0]) ||
+-                (image->height != (uint32_t)gav1Image->displayed_height[0]) ||
+-                (image->depth != (uint32_t)gav1Image->bitdepth) ||
++                (image->height != (uint32_t)gav1Image->displayed_height[0]) || (image->depth != (uint32_t)gav1Image->bitdepth) ||
+                 (image->yuvFormat != yuvFormat)) {
+                 // Throw it all out
+                 avifImageFreePlanes(image, AVIF_PLANES_ALL);
+             }
+         }
+-
+         image->width = gav1Image->displayed_width[0];
+         image->height = gav1Image->displayed_height[0];
+         image->depth = gav1Image->bitdepth;
++
+         image->yuvFormat = yuvFormat;
+         image->yuvRange = codec->internal->colorRange;
+ 
+@@ -131,12 +131,16 @@ static avifBool gav1CodecGetNextImage(avifCodec * codec, avifImage * image)
+     } else {
+         // Alpha plane - ensure image is correct size, fill color
+ 
+-        if (!image->width || !image->height ||
+-            (image->width != (uint32_t)gav1Image->displayed_width[0]) ||
+-            (image->height != (uint32_t)gav1Image->displayed_height[0]) ||
+-            (image->depth != (uint32_t)gav1Image->bitdepth)) {
+-            return AVIF_FALSE;
++        if (image->width && image->height) {
++            if ((image->width != (uint32_t)gav1Image->displayed_width[0]) ||
++                (image->height != (uint32_t)gav1Image->displayed_height[0]) || (image->depth != (uint32_t)gav1Image->bitdepth)) {
++                // Alpha plane doesn't match previous alpha plane decode, bail out
++                return AVIF_FALSE;
++            }
+         }
++        image->width = gav1Image->displayed_width[0];
++        image->height = gav1Image->displayed_height[0];
++        image->depth = gav1Image->bitdepth;
+ 
+         avifImageFreePlanes(image, AVIF_PLANES_A);
+         image->alphaPlane = gav1Image->plane[0];
+diff --git a/src/read.c b/src/read.c
+index 5bbd6bf..3982dbe 100644
+--- a/src/read.c
++++ b/src/read.c
+@@ -107,6 +107,7 @@ typedef struct avifItem
+     uint32_t thumbnailForID; // if non-zero, this item is a thumbnail for Item #{thumbnailForID}
+     uint32_t auxForID;       // if non-zero, this item is an auxC plane for Item #{auxForID}
+     uint32_t descForID;      // if non-zero, this item is a content description for Item #{descForID}
++    uint32_t dimgForID;      // if non-zero, this item is a derived image for Item #{dimgForID}
+ } avifItem;
+ AVIF_ARRAY_DECLARE(avifItemArray, avifItem, item);
+ 
+@@ -129,6 +130,15 @@ typedef struct avifItemData
+ } avifItemData;
+ AVIF_ARRAY_DECLARE(avifItemDataArray, avifItemData, idat);
+ 
++// grid storage
++typedef struct avifImageGrid
++{
++    uint8_t rows;
++    uint8_t columns;
++    uint32_t outputWidth;
++    uint32_t outputHeight;
++} avifImageGrid;
++
+ // ---------------------------------------------------------------------------
+ // avifTrack
+ 
+@@ -348,6 +358,14 @@ static avifBool avifCodecDecodeInputGetSamples(avifCodecDecodeInput * decodeInpu
+ // ---------------------------------------------------------------------------
+ // avifData
+ 
++typedef struct avifTile
++{
++    avifCodecDecodeInput * input;
++    struct avifCodec * codec;
++    avifImage * image;
++} avifTile;
++AVIF_ARRAY_DECLARE(avifTileArray, avifTile, tile);
++
+ typedef struct avifData
+ {
+     avifFileType ftyp;
+@@ -356,13 +374,15 @@ typedef struct avifData
+     avifItemDataArray idats;
+     avifTrackArray tracks;
+     avifROData rawInput;
+-    avifCodecDecodeInput * colorInput;
+-    avifCodecDecodeInput * alphaInput;
++    avifTileArray tiles;
++    unsigned int colorTileCount;
++    unsigned int alphaTileCount;
++    avifImageGrid colorGrid;
++    avifImageGrid alphaGrid;
+     avifDecoderSource source;
+     avifSampleTable * sourceSampleTable; // NULL unless (source == AVIF_DECODER_SOURCE_TRACKS), owned by an avifTrack
+     uint32_t primaryItemID;
+     uint32_t metaBoxID; // Ever-incrementing ID for tracking which 'meta' box contains an idat, and which idat an iloc might refer to
+-    struct avifCodec * codec[AVIF_CODEC_PLANES_COUNT];
+ } avifData;
+ 
+ static avifData * avifDataCreate()
+@@ -373,22 +393,53 @@ static avifData * avifDataCreate()
+     avifArrayCreate(&data->properties, sizeof(avifProperty), 16);
+     avifArrayCreate(&data->idats, sizeof(avifItemData), 1);
+     avifArrayCreate(&data->tracks, sizeof(avifTrack), 2);
++    avifArrayCreate(&data->tiles, sizeof(avifTile), 8);
+     return data;
+ }
+ 
+ static void avifDataResetCodec(avifData * data)
+ {
+-    for (int i = 0; i < AVIF_CODEC_PLANES_COUNT; ++i) {
+-        if (data->codec[i]) {
+-            avifCodecDestroy(data->codec[i]);
+-            data->codec[i] = NULL;
++    for (unsigned int i = 0; i < data->tiles.count; ++i) {
++        avifTile * tile = &data->tiles.tile[i];
++        if (tile->codec) {
++            avifCodecDestroy(tile->codec);
++            tile->codec = NULL;
+         }
+     }
+ }
+ 
++static avifTile * avifDataNewTile(avifData * data)
++{
++    avifTile * tile = (avifTile *)avifArrayPushPtr(&data->tiles);
++    tile->image = avifImageCreateEmpty();
++    tile->input = avifCodecDecodeInputCreate();
++    return tile;
++}
++
++static void avifDataClearTiles(avifData * data)
++{
++    for (unsigned int i = 0; i < data->tiles.count; ++i) {
++        avifTile * tile = &data->tiles.tile[i];
++        if (tile->input) {
++            avifCodecDecodeInputDestroy(tile->input);
++            tile->input = NULL;
++        }
++        if (tile->codec) {
++            avifCodecDestroy(tile->codec);
++            tile->codec = NULL;
++        }
++        if (tile->image) {
++            avifImageDestroy(tile->image);
++            tile->image = NULL;
++        }
++    }
++    data->tiles.count = 0;
++    data->colorTileCount = 0;
++    data->alphaTileCount = 0;
++}
++
+ static void avifDataDestroy(avifData * data)
+ {
+-    avifDataResetCodec(data);
+     avifArrayDestroy(&data->items);
+     avifArrayDestroy(&data->properties);
+     avifArrayDestroy(&data->idats);
+@@ -398,12 +449,8 @@ static void avifDataDestroy(avifData * data)
+         }
+     }
+     avifArrayDestroy(&data->tracks);
+-    if (data->colorInput) {
+-        avifCodecDecodeInputDestroy(data->colorInput);
+-    }
+-    if (data->alphaInput) {
+-        avifCodecDecodeInputDestroy(data->alphaInput);
+-    }
++    avifDataClearTiles(data);
++    avifArrayDestroy(&data->tiles);
+     avifFree(data);
+ }
+ 
+@@ -458,6 +505,161 @@ static const uint8_t * avifDataCalcItemPtr(avifData * data, avifItem * item)
+     return offsetBuffer->data + item->offset;
+ }
+ 
++avifBool avifDataGenerateImageGridTiles(avifData * data, avifImageGrid * grid, avifItem * gridItem, avifBool alpha)
++{
++    unsigned int tilesRequested = (unsigned int)grid->rows * (unsigned int)grid->columns;
++
++    // Count number of dimg for this item, bail out if it doesn't match perfectly
++    unsigned int tilesAvailable = 0;
++    for (uint32_t i = 0; i < data->items.count; ++i) {
++        avifItem * item = &data->items.item[i];
++        if (item->dimgForID == gridItem->id) {
++            if (memcmp(item->type, ""av01"", 4)) {
++                continue;
++            }
++
++            ++tilesAvailable;
++        }
++    }
++
++  ",True,
+appneta___tcpreplay,68f67b1a3a4d319543692afb5bd5b191ec984287,1,1539889192.0,https://github.com/appneta/tcpreplay.git,ok,"Bug #484 CVE-2018-17582 Check for corrupt PCAP files
+
+* Check for packets that are larger than 262144 bytes
+* Check for capture lengths that are greater than packet length
+
+Example of a corrupt PCAP file ...
+
+sudo src/tcpreplay -i ens33 --unique-ip -t --loop 4 get_next_paket_01
+safe_pcap_next ERROR: Invalid packet length in send_packets.c:get_next_packet() line 1054: 8388670 is greater than maximum 262144
+
+","diff --git a/configure.ac b/configure.ac
+index bd5d4bf..3987fc7 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -4,7 +4,7 @@ dnl $Id$
+ AC_PREREQ([2.69])
+ 
+ dnl Set version info here!
+-AC_INIT([tcpreplay],[4.3.0-beta1],
++AC_INIT([tcpreplay],[4.3.0-beta2],
+     [https://github.com/appneta/tcpreplay/issues],
+     [tcpreplay],
+     [http://tcpreplay.sourceforge.net/])
+diff --git a/docs/CHANGELOG b/docs/CHANGELOG
+index d9dc5a9..e1e577e 100644
+--- a/docs/CHANGELOG
++++ b/docs/CHANGELOG
+@@ -1,3 +1,6 @@
++10/18/2018 Version 4.3.0 beta2
++    - CVE-2018-17582 heap-buffer-overflow in get_next_packet (#484)
++
+ 01/18/2018 Version 4.3.0 beta1
+     - Travis CI build fails due to new build images (#432)
+     - Unable to build with libpcap 1.8.1 (#430)
+diff --git a/src/common/utils.c b/src/common/utils.c
+index d7eccbe..6100997 100644
+--- a/src/common/utils.c
++++ b/src/common/utils.c
+@@ -48,7 +48,8 @@ _our_safe_malloc(size_t len, const char *funcname, const int line, const char *f
+     u_char *ptr;
+ 
+     if ((ptr = malloc(len)) == NULL) {
+-        fprintf(stderr, ""ERROR in %s:%s() line %d: Unable to malloc() %zu bytes"", file, funcname, line, len);
++        fprintf(stderr, ""ERROR in %s:%s() line %d: Unable to malloc() %zu bytes/n"",
++                file, funcname, line, len);
+         exit(-1);
+     }
+ 
+@@ -119,6 +120,58 @@ _our_safe_free(void *ptr, const char *funcname, const int line, const char *file
+     ptr = NULL;
+ }
+ 
++/**
++ * get next packet in pcap file
++ */
++#define MAX_PCAP_PACKET_LEN (262144) /* this matches Wireshark maximum size */
++u_char *_our_safe_pcap_next(pcap_t *pcap,  struct pcap_pkthdr *pkthdr,
++        const char *funcname, const int line, const char *file)
++{
++    u_char *pktdata = (u_char *)pcap_next(pcap, pkthdr);
++
++    if (pktdata) {
++        if (pkthdr->len > MAX_PCAP_PACKET_LEN) {
++            fprintf(stderr, ""safe_pcap_next ERROR: Invalid packet length in %s:%s() line %d: %u is greater than maximum %u\n"",
++                    file, funcname, line, pkthdr->len, MAX_PCAP_PACKET_LEN);
++            exit(-1);
++        }
++
++        if (pkthdr->len < pkthdr->caplen) {
++            fprintf(stderr, ""safe_pcap_next ERROR: Invalid packet length in %s:%s() line %d: packet length %u is less than capture length %u\n"",
++                    file, funcname, line, pkthdr->len, pkthdr->caplen);
++            exit(-1);
++        }
++    }
++
++    return pktdata;
++}
++
++/**
++ * get next packet in pcap file (extended)
++ */
++int _our_safe_pcap_next_ex(pcap_t *pcap, struct pcap_pkthdr **pkthdr,
++        const u_char **pktdata, const char *funcname,
++        const int line, const char *file)
++{
++    int res = pcap_next_ex(pcap, pkthdr, pktdata);
++
++    if (*pktdata && *pkthdr) {
++        if ((*pkthdr)->len > MAX_PCAP_PACKET_LEN) {
++            fprintf(stderr, ""safe_pcap_next_ex ERROR: Invalid packet length in %s:%s() line %d: %u is greater than maximum %u\n"",
++                    file, funcname, line, (*pkthdr)->len, MAX_PCAP_PACKET_LEN);
++            exit(-1);
++        }
++
++        if ((*pkthdr)->len < (*pkthdr)->caplen) {
++            fprintf(stderr, ""safe_pcap_next_ex ERROR: Invalid packet length in %s:%s() line %d: packet length %u is less than capture length %u\n"",
++                    file, funcname, line, (*pkthdr)->len, (*pkthdr)->caplen);
++            exit(-1);
++        }
++    }
++
++    return res;
++}
++
+ /**
+  * Print various packet statistics
+  */
+diff --git a/src/common/utils.h b/src/common/utils.h
+index db066c3..98c3175 100644
+--- a/src/common/utils.h
++++ b/src/common/utils.h
+@@ -63,6 +63,15 @@ char *_our_safe_strdup(const char *str, const char *, const int, const char *);
+ #define safe_free(x) _our_safe_free(x, __FUNCTION__, __LINE__, __FILE__)
+ void _our_safe_free(void *ptr, const char *, const int, const char *);
+ 
++#define safe_pcap_next(x, y) _our_safe_pcap_next(x, y, __FUNCTION__, __LINE__, __FILE__)
++u_char *_our_safe_pcap_next(pcap_t *pcap,  struct pcap_pkthdr *pkthdr,
++        const char *funcname, const int line, const char *file);
++
++#define safe_pcap_next_ex(x, y, z) _our_safe_pcap_next_ex(x, y, z, __FUNCTION__, __LINE__, __FILE__)
++int _our_safe_pcap_next_ex(pcap_t *pcap, struct pcap_pkthdr **pkthdr,
++        const u_char **pktdata, const char *funcname,
++        const int line, const char *file);
++
+ #define MAX_ARGS 128
+ 
+ #ifndef HAVE_INET_ATON
+diff --git a/src/config.h.in b/src/config.h.in
+index a845089..d5277e4 100644
+--- a/src/config.h.in
++++ b/src/config.h.in
+@@ -594,8 +594,7 @@
+    slash. */
+ #undef LSTAT_FOLLOWS_SLASHED_SYMLINK
+ 
+-/* Define to the sub-directory in which libtool stores uninstalled libraries.
+-   */
++/* Define to the sub-directory where libtool stores uninstalled libraries. */
+ #undef LT_OBJDIR
+ 
+ /* Define to 1 if `major', `minor', and `makedev' are declared in <mkdev.h>.
+diff --git a/src/send_packets.c b/src/send_packets.c
+index bcc55cd..fa1f396 100644
+--- a/src/send_packets.c
++++ b/src/send_packets.c
+@@ -1021,7 +1021,7 @@ get_next_packet(tcpreplay_t *ctx, pcap_t *pcap, struct pcap_pkthdr *pkthdr, int
+             /*
+              * We should read the pcap file, and cache the results
+              */
+-            pktdata = (u_char *)pcap_next(pcap, pkthdr);
++            pktdata = safe_pcap_next(pcap, pkthdr);
+             if (pktdata != NULL) {
+                 if (*prev_packet == NULL) {
+                     /*
+@@ -1051,7 +1051,7 @@ get_next_packet(tcpreplay_t *ctx, pcap_t *pcap, struct pcap_pkthdr *pkthdr, int
+         /*
+          * Read pcap file as normal
+          */
+-        pktdata = (u_char *)pcap_next(pcap, pkthdr);
++        pktdata = safe_pcap_next(pcap, pkthdr);
+     }
+ 
+     /* this get's casted to a const on the way out */
+diff --git a/src/tcpliveplay.c b/src/tcpliveplay.c
+index 93e9373..e60c210 100644
+--- a/src/tcpliveplay.c
++++ b/src/tcpliveplay.c
+@@ -505,7 +505,7 @@ setup_sched(struct tcp_sched* sched){
+     }
+ 
+     /*Before sending any packet, setup the schedule with the proper parameters*/
+-    while((packet = pcap_next(local_handle,&header))) {
++    while((packet = safe_pcap_next(local_handle,&header))) {
+         pkt_counter++; /*increment number of packets seen*/
+ 
+         memcpy(&sched[i].pkthdr, &header, sizeof(struct pcap_pkthdr));
+@@ -985,7 +985,7 @@ rewrite(input_addr* new_remoteip, struct mac_addr* new_remotemac, input_addr* my
+     }
+ 
+     /*Modify each packet's IP & MAC based on the passed args then do a checksum of each packet*/
+-    for (pkt_counter = 0; pcap_next_ex(pcap, &header, &packet) > 0; pkt_counter++){
++    for (pkt_counter = 0; safe_pcap_next_ex(pcap, &header, &packet) > 0; pkt_counter++){
+ 
+         if (!warned && header->len > header->caplen) {
+             fprintf(stderr, ""warning: packet capture truncated to %d byte packets\n"",
+diff --git a/src/tcpprep.c b/src/tcpprep.c
+index 7213327..fd18579 100644
+--- a/src/tcpprep.c
++++ b/src/tcpprep.c
+@@ -331,7 +331,7 @@ process_raw_packets(pcap_t * pcap)
+ 
+     assert(pcap);
+     
+-    while ((pktdata = pcap_next(pcap, &pkthdr)) != NULL) {
++    while ((pktdata = safe_pcap_next(pcap, &pkthdr)) != NULL) {
+         packetnum++;
+ 
+         dbgx(1, ""Packet "" COUNTER_SPEC, packetnum);
+diff --git a/src/tcprewrite.c b/src/tcprewrite.c
+index 1494d65..2adfcc4 100644
+--- a/src/tcprewrite.c
++++ b/src/tcprewrite.c
+@@ -258,7 +258,7 @@ rewrite_packets(tcpedit_t *tcpedit, pcap_t *pin, pcap_dumper_t *pout)
+      * Keep sending while we have packets or until
+      * we've sent enough packets
+      */
+-    while ((pktconst = pcap_next(pin, pkthdr_ptr)) != NULL) {
++    while ((pktconst = safe_pcap_next(pin, pkthdr_ptr)) != NULL) {
+         packetnum++;
+         dbgx(2, ""packet "" COUNTER_SPEC "" caplen %d"", packetnum, pkthdr.caplen);
+ 
+",False,
+ardour___ardour,96daa4036a425ff3f23a7dfcba57bfb0f942bec6,0,1583938229.0,https://github.com/ardour/ardour.git,ok,"fix apparent free-ordering issue reported in #7926
+
+","diff --git a/libs/pbd/xml++.cc b/libs/pbd/xml++.cc
+index 598a768..e09af76 100644
+--- a/libs/pbd/xml++.cc
++++ b/libs/pbd/xml++.cc
+@@ -770,16 +770,16 @@ static XMLSharedNodeList* find_impl(xmlXPathContext* ctxt, const string& xpath)
+ 	xmlXPathObject* result = xmlXPathEval((const xmlChar*)xpath.c_str(), ctxt);
+ 
+ 	if (!result) {
+-		xmlXPathFreeContext(ctxt);
+ 		xmlFreeDoc(ctxt->doc);
++		xmlXPathFreeContext(ctxt);
+ 
+ 		throw XMLException(""Invalid XPath: "" + xpath);
+ 	}
+ 
+ 	if (result->type != XPATH_NODESET) {
+ 		xmlXPathFreeObject(result);
+-		xmlXPathFreeContext(ctxt);
+ 		xmlFreeDoc(ctxt->doc);
++		xmlXPathFreeContext(ctxt);
+ 
+ 		throw XMLException(""Only nodeset result types are supported."");
+ 	}
+",False,
+att___ast,15b061e757e32c55b1f4bae90d841c0c64779b8d,1,1541384106.0,https://github.com/att/ast.git,ok,"Remove legacy, pre 2012, APIs
+
+We cannot reasonably support binary plugins built for ksh93u+ or earlier
+releases. This is due to a variety of factors such as removing the AST
+vmalloc subsystem. Consequently there is no need to retain the pre 2012
+APIs. So eliminate them and rename the post 2012 APIs.
+
+Resolves #983
+
+","diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 49fb4a7..77022d6 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -19,6 +19,8 @@ None at this time.
+ 
+ ## Notable non-backward compatible changes
+ 
++- Support for binary plugins written for ksh93u+ or earlier releases has been
++  dropped (issue #983).
+ - Support for coshell has been removed (issue #619).
+ - Support for the `universe` command has been removed (issue #793).
+ - Support for building on systems using EBCDIC has been removed (issue #742).
+diff --git a/src/cmd/ksh93/bltins/cflow.c b/src/cmd/ksh93/bltins/cflow.c
+index 394f99e..4686efc 100644
+--- a/src/cmd/ksh93/bltins/cflow.c
++++ b/src/cmd/ksh93/bltins/cflow.c
+@@ -37,7 +37,6 @@
+ #include ""error.h""
+ #include ""fault.h""
+ #include ""option.h""
+-#include ""shellapi.h""
+ 
+ //
+ // Builtins `return` and `exit`.
+diff --git a/src/cmd/ksh93/bltins/enum.c b/src/cmd/ksh93/bltins/enum.c
+index 64b016b..ce9bca6 100644
+--- a/src/cmd/ksh93/bltins/enum.c
++++ b/src/cmd/ksh93/bltins/enum.c
+@@ -31,7 +31,6 @@
+ #include ""error.h""
+ #include ""fault.h""
+ #include ""name.h""
+-#include ""nvapi.h""
+ #include ""option.h""
+ #include ""sfio.h""
+ #include ""shcmd.h""  // IWYU pragma: keep
+diff --git a/src/cmd/ksh93/bltins/getopts.c b/src/cmd/ksh93/bltins/getopts.c
+index ffbe880..211406f 100644
+--- a/src/cmd/ksh93/bltins/getopts.c
++++ b/src/cmd/ksh93/bltins/getopts.c
+@@ -39,7 +39,6 @@
+ #include ""name.h""
+ #include ""option.h""
+ #include ""sfio.h""
+-#include ""shellapi.h""
+ #include ""stk.h""
+ #include ""variables.h""
+ 
+diff --git a/src/cmd/ksh93/bltins/hist.c b/src/cmd/ksh93/bltins/hist.c
+index 84101a0..e361393 100644
+--- a/src/cmd/ksh93/bltins/hist.c
++++ b/src/cmd/ksh93/bltins/hist.c
+@@ -38,7 +38,6 @@
+ #include ""name.h""
+ #include ""option.h""
+ #include ""sfio.h""
+-#include ""shellapi.h""
+ #include ""stak.h""
+ #include ""variables.h""
+ 
+diff --git a/src/cmd/ksh93/bltins/misc.c b/src/cmd/ksh93/bltins/misc.c
+index 97c4a33..b72d573 100644
+--- a/src/cmd/ksh93/bltins/misc.c
++++ b/src/cmd/ksh93/bltins/misc.c
+@@ -53,7 +53,6 @@
+ #include ""option.h""
+ #include ""path.h""
+ #include ""sfio.h""
+-#include ""shellapi.h""
+ #include ""shnodes.h""
+ #include ""stk.h""
+ #include ""variables.h""
+diff --git a/src/cmd/ksh93/bltins/print.c b/src/cmd/ksh93/bltins/print.c
+index d2049c6..c25213a 100644
+--- a/src/cmd/ksh93/bltins/print.c
++++ b/src/cmd/ksh93/bltins/print.c
+@@ -45,7 +45,6 @@
+ #include ""name.h""
+ #include ""option.h""
+ #include ""sfio.h""
+-#include ""shellapi.h""
+ #include ""stk.h""
+ #include ""streval.h""
+ #include ""tmx.h""
+diff --git a/src/cmd/ksh93/bltins/read.c b/src/cmd/ksh93/bltins/read.c
+index d8deb26..094a1bb 100644
+--- a/src/cmd/ksh93/bltins/read.c
++++ b/src/cmd/ksh93/bltins/read.c
+@@ -47,10 +47,8 @@
+ #include ""io.h""
+ #include ""lexstates.h""
+ #include ""name.h""
+-#include ""nvapi.h""
+ #include ""option.h""
+ #include ""sfio.h""
+-#include ""shellapi.h""
+ #include ""stk.h""
+ #include ""terminal.h""
+ #include ""variables.h""
+diff --git a/src/cmd/ksh93/bltins/typeset.c b/src/cmd/ksh93/bltins/typeset.c
+index bc5d6a5..48e63ad 100644
+--- a/src/cmd/ksh93/bltins/typeset.c
++++ b/src/cmd/ksh93/bltins/typeset.c
+@@ -53,11 +53,9 @@
+ #include ""fault.h""
+ #include ""history.h""
+ #include ""name.h""
+-#include ""nvapi.h""
+ #include ""option.h""
+ #include ""path.h""
+ #include ""sfio.h""
+-#include ""shellapi.h""
+ #include ""stk.h""
+ #include ""variables.h""
+ 
+diff --git a/src/cmd/ksh93/bltins/ulimit.c b/src/cmd/ksh93/bltins/ulimit.c
+index 045eb71..48fc20d 100644
+--- a/src/cmd/ksh93/bltins/ulimit.c
++++ b/src/cmd/ksh93/bltins/ulimit.c
+@@ -38,7 +38,6 @@
+ #include ""name.h""
+ #include ""option.h""
+ #include ""sfio.h""
+-#include ""shellapi.h""
+ #include ""ulimit.h""
+ 
+ #ifndef SH_DICT
+diff --git a/src/cmd/ksh93/edit/completion.c b/src/cmd/ksh93/edit/completion.c
+index 0448781..23efa1c 100644
+--- a/src/cmd/ksh93/edit/completion.c
++++ b/src/cmd/ksh93/edit/completion.c
+@@ -38,7 +38,6 @@
+ #include ""name.h""
+ #include ""path.h""
+ #include ""sfio.h""
+-#include ""shellapi.h""
+ #include ""stk.h""
+ 
+ static char *fmtx(Shell_t *shp, const char *string) {
+diff --git a/src/cmd/ksh93/edit/edit.c b/src/cmd/ksh93/edit/edit.c
+index 9e4e408..89ba117 100644
+--- a/src/cmd/ksh93/edit/edit.c
++++ b/src/cmd/ksh93/edit/edit.c
+@@ -48,7 +48,6 @@
+ #include ""io.h""
+ #include ""name.h""
+ #include ""sfio.h""
+-#include ""shellapi.h""
+ #include ""stk.h""
+ #include ""terminal.h""
+ #include ""variables.h""
+diff --git a/src/cmd/ksh93/edit/emacs.c b/src/cmd/ksh93/edit/emacs.c
+index f6a0be1..f886b72 100644
+--- a/src/cmd/ksh93/edit/emacs.c
++++ b/src/cmd/ksh93/edit/emacs.c
+@@ -67,7 +67,6 @@
+ #include ""fault.h""
+ #include ""history.h""
+ #include ""io.h""
+-#include ""shellapi.h""
+ #include ""stak.h""
+ #include ""terminal.h""
+ 
+diff --git a/src/cmd/ksh93/edit/pcomplete.c b/src/cmd/ksh93/edit/pcomplete.c
+index 55cf253..3ee9d01 100644
+--- a/src/cmd/ksh93/edit/pcomplete.c
++++ b/src/cmd/ksh93/edit/pcomplete.c
+@@ -33,10 +33,8 @@
+ #include ""error.h""
+ #include ""fault.h""
+ #include ""name.h""
+-#include ""nvapi.h""
+ #include ""option.h""
+ #include ""sfio.h""
+-#include ""shellapi.h""
+ #include ""shtable.h""
+ #include ""stk.h""
+ #include ""variables.h""
+diff --git a/src/cmd/ksh93/include/nval.h b/src/cmd/ksh93/include/nval.h
+index ced2c43..94c8232 100644
+--- a/src/cmd/ksh93/include/nval.h
++++ b/src/cmd/ksh93/include/nval.h
+@@ -234,8 +234,7 @@ extern void *nv_associative(Namval_t *, const char *, int);
+ extern int nv_aindex(Namval_t *);
+ extern bool nv_nextsub(Namval_t *);
+ extern char *nv_getsub(Namval_t *);
+-extern Namval_t *nv_putsub(Namval_t *, char *, long);
+-extern Namval_t *nv_putsub_20120720(Namval_t *, char *, long, int);
++extern Namval_t *nv_putsub(Namval_t *, char *, long, int);
+ extern Namval_t *nv_opensub(Namval_t *);
+ 
+ // Name-value pair function prototypes.
+@@ -253,8 +252,7 @@ extern char *nv_getval(Namval_t *);
+ extern Namfun_t *nv_hasdisc(Namval_t *, const Namdisc_t *);
+ extern int nv_isnull(Namval_t *);
+ extern Namfun_t *nv_isvtree(Namval_t *);
+-extern Namval_t *nv_lastdict(void);
+-extern Namval_t *nv_lastdict_20120720(void *);
++extern Namval_t *nv_lastdict(void *);
+ extern Namval_t *nv_mkinttype(char *, size_t, int, const char *, Namdisc_t *);
+ extern void nv_newattr(Namval_t *, unsigned, int);
+ extern void nv_newtype(Namval_t *);
+diff --git a/src/cmd/ksh93/include/nvapi.h b/src/cmd/ksh93/include/nvapi.h
+deleted file mode 100644
+index 962b87c..0000000
+--- a/src/cmd/ksh93/include/nvapi.h
++++ /dev/null
+@@ -1,30 +0,0 @@
+-/* : : generated from nvapi by iffe version 2013-11-14 : : */
+-#ifndef _NV_API_H
+-#define _NV_API_H 1
+-#ifndef _API_nv
+-#define _API_nv _API_shell
+-#endif
+-#define NVAPI(rel) (_BLD_nv || !_API_nv || _API_nv >= rel)
+-
+-#ifndef _NV_API_IMPLEMENT
+-#define _NV_API_IMPLEMENT 1
+-
+-#if !defined(_API_nv) && defined(_API_DEFAULT)
+-#define _API_nv _API_DEFAULT
+-#endif
+-
+-#if NVAPI(20120720)
+-#undef nv_lastdict
+-#define nv_lastdict nv_lastdict_20120720
+-#endif
+-
+-#if NVAPI(20120720)
+-#undef nv_putsub
+-#define nv_putsub nv_putsub_20120720
+-#endif
+-
+-#define _API_nv_MAP ""nv_lastdict_20120720 nv_putsub_20120720""
+-
+-#endif
+-
+-#endif
+diff --git a/src/cmd/ksh93/include/shell.h b/src/cmd/ksh93/include/shell.h
+index c149ad5..c6cd6a8 100644
+--- a/src/cmd/ksh93/include/shell.h
++++ b/src/cmd/ksh93/include/shell.h
+@@ -302,70 +302,50 @@ struct Shell_s {
+ #define SH_FDCLOSE (-1)
+ 
+ extern int sh_access(const char *, int);
+-extern Namval_t *sh_addbuiltin(const char *, int (*)(int, char *[], Shbltin_t *), void *);
+-extern Dt_t *sh_bltin_tree(void);
+ extern int sh_chdir(const char *);
+ extern int sh_close(int);
+ extern void sh_delay(double);
+ extern int sh_dup(int);
+-extern int sh_eval(Sfio_t *, int);
+ extern int sh_exec(Shell_t *, const Shnode_t *, int);
+-extern void sh_exit(int);
+ extern int sh_fchdir(int);
+ extern int sh_fcntl(int, int, ...);
+-extern Sfio_t *sh_fd2sfio(int);
+ extern int (*sh_fdnotify(int (*)(int, int)))(int, int);
+ extern char *sh_fmtq(const char *);
+ extern char *sh_fmtqf(const char *, int, int);
+-extern int sh_fun(Namval_t *, Namval_t *, char *[]);
+-extern int sh_funscope(int, char *[], int (*)(void *), void *, int);
+ extern Shell_t *sh_getinterp(void);
+-extern Shscope_t *sh_getscope(int, int);
+ extern Shell_t *sh_init(int, char *[], Shinit_f);
+ extern Sfio_t *sh_iogetiop(int, int);
+ extern int sh_main(int, char *[], Shinit_f);
+-extern void sh_menu(Sfio_t *, int, char *[]);
+-extern void sh_offoption(int);
+-extern bool sh_isoption(int);
+-extern void sh_onoption(int);
+ extern int sh_open(const char *, int, ...);
+ extern int sh_openmax(void);
+ extern void *sh_parse(Shell_t *, Sfio_t *, int);
+-extern Sfio_t *sh_pathopen(const char *);
+ extern int sh_pipe(int[]);
+ extern ssize_t sh_read(int, void *, size_t);
+-extern int sh_reinit(char *[]);
+-extern int sh_run(int, char *[]);
+ extern off_t sh_seek(int, off_t, int);
+-extern Shscope_t *sh_setscope(Shscope_t *);
+ extern void sh_sigcheck(Shell_t *);
+ extern int sh_stat(const char *, struct stat *);
+-extern Sfdouble_t sh_strnum(const char *, char **, int);
+ extern void sh_subfork(void);
+-extern int sh_trap(const char *, int);
+ extern mode_t sh_umask(mode_t);
+ extern int sh_waitsafe(void);
+ extern ssize_t sh_write(int, const void *, size_t);
+ 
+-extern Namval_t *sh_addbuiltin_20120720(Shell_t *, const char *,
+-                                        int (*)(int, char *[], Shbltin_t *), void *);
+-extern Dt_t *sh_bltin_tree_20120720(Shell_t *);
+-extern int sh_eval_20120720(Shell_t *, Sfio_t *, int);
+-extern void sh_exit_20120720(Shell_t *, int);
+-extern Sfio_t *sh_fd2sfio_20120720(Shell_t *, int);
+-extern int sh_fun_20120720(Shell_t *, Namval_t *, Namval_t *, char *[]);
+-extern int sh_funscope_20120720(Shell_t *, int, char *[], int (*)(void *), void *, int);
+-extern Shscope_t *sh_getscope_20120720(Shell_t *, int, int);
+-extern void sh_offoption_20120720(Shell_t *, int);
+-extern bool sh_isoption_20120720(Shell_t *, int);
+-extern void sh_onoption_20120720(Shell_t *, int);
+-extern void sh_menu_20120720(Shell_t *, Sfio_t *, int, char *[]);
+-extern Sfio_t *sh_pathopen_20120720(Shell_t *, const char *);
+-extern int sh_reinit_20120720(Shell_t *, char *[]);
+-extern int sh_run_20120720(Shell_t *, int, char *[]);
+-extern Shscope_t *sh_setscope_20120720(Shell_t *, Shscope_t *);
+-extern Sfdouble_t sh_strnum_20120720(Shell_t *, const char *, char **, int);
+-extern int sh_trap_20120720(Shell_t *, const char *, int);
++extern Namval_t *sh_addbuiltin(Shell_t *, const char *, int (*)(int, char *[], Shbltin_t *), void *);
++extern int sh_eval(Shell_t *, Sfio_t *, int);
++extern void sh_exit(Shell_t *, int);
++extern Sfio_t *sh_fd2sfio(Shell_t *, int);
++extern int sh_fun(Shell_t *, Namval_t *, Namval_t *, char *[]);
++extern int sh_funscope(Shell_t *, int, char *[], int (*)(void *), void *, int);
++extern Shscope_t *sh_getscope(Shell_t *, int, int);
++extern void sh_offoption(Shell_t *, int);
++extern bool sh_isoption(Shell_t *, int);
++extern void sh_onoption(Shell_t *, int);
++extern void sh_menu(Shell_t *, Sfio_t *, int, char *[]);
++extern Sfio_t *sh_pathopen(Shell_t *, const char *);
++extern int sh_reinit(Shell_t *, char *[]);
++extern int sh_run(Shell_t *, int, char *[]);
++extern Shscope_t *sh_setscope(Shell_t *, Shscope_t *);
++extern Sfdouble_t sh_strnum(Shell_t *, const char *, char **, int);
++extern int sh_trap(Shell_t *, const char *, int);
+ 
+ #define sh_ptr(np) ((np)->nvshell)
+ 
+@@ -374,8 +354,6 @@ extern int sh_trap_20120720(Shell_t *, const char *, int);
+ //
+ extern Shell_t sh;
+ 
+-#include ""shellapi.h""
+-
+ #if _lib_lseek64
+ #undef stat64
+ #define stat64(a, b) sh_stat(a, b)
+@@ -404,13 +382,8 @@ extern Shell_t sh;
+ #ifndef _SH_PRIVATE
+ #undef close
+ #define close(a) sh_close(a)
+-#if SHELLAPI(20120720)
+ #undef exit
+ #define exit(a) sh_exit(sh_getinterp(), a)
+-#else
+-#undef exit
+-#define exit(a) sh_exit(a)
+-#endif
+ #undef fcntl
+ #define fcntl(a, b, c) sh_fcntl(a, b, c)
+ #undef pipe
+diff --git a/src/cmd/ksh93/include/shellapi.h b/src/cmd/ksh93/include/shellapi.h
+deleted file mode 100644
+index 588b6ea..0000000
+--- a/src/cmd/ksh93/include/shellapi.h
++++ /dev/null
+@@ -1,112 +0,0 @@
+-/* : : generated from shellapi by iffe version 2013-11-14 : : */
+-#ifndef _SHELL_API_H
+-#define _SHELL_API_H 1
+-#define SHELLAPI(rel) (_BLD_shell || !_API_shell || _API_shell >= rel)
+-
+-#ifndef _SHELL_API_IMPLEMENT
+-#define _SHELL_API_IMPLEMENT 1
+-
+-#if !defined(_API_shell) && defined(_API_DEFAULT)
+-#define _API_shell _API_DEFAULT
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_addbuiltin
+-#define sh_addbuiltin sh_addbuiltin_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_bltin_tree
+-#define sh_bltin_tree sh_bltin_tree_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_eval
+-#define sh_eval sh_eval_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_exit
+-#define sh_exit sh_exit_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_fd2sfio
+-#define sh_fd2sfio sh_fd2sfio_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_fun
+-#define sh_fun sh_fun_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_funscope
+-#define sh_funscope sh_funscope_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_getscope
+-#define sh_getscope sh_getscope_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_isoption
+-#define sh_isoption sh_isoption_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_menu
+-#define sh_menu sh_menu_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_offoption
+-#define sh_offoption sh_offoption_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_onoption
+-#define sh_onoption sh_onoption_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_pathopen
+-#define sh_pathopen sh_pathopen_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_reinit
+-#define sh_reinit sh_reinit_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_run
+-#define sh_run sh_run_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_setscope
+-#define sh_setscope sh_setscope_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_strnum
+-#define sh_strnum sh_strnum_20120720
+-#endif
+-
+-#if SHELLAPI(20120720)
+-#undef sh_trap
+-#define sh_trap sh_trap_20120720
+-#endif
+-
+-#define _API_shell_MAP                                                                  \
+-    ""sh_addbuiltin_20120720 sh_bltin_tree_20120720 sh_eval_20120720 sh_exit_20120720 ""  \
+-    ""sh_fd2sfio_20120720 sh_fun_20120720 sh_funscope_20120720 sh_getscope_20120720 ""    \
+-    ""sh_isoption_20120720 sh_menu_20120720 sh_offoption_20120720 sh_onoption_20120720 "" \
+-    ""sh_pathopen_20120720 sh_reinit_20120720 sh_run_20120720 sh_setscope_20120720 ""     \
+-    ""sh_strnum_20120720 sh_trap_20120720""
+-
+-#endif
+-
+-#endif
+diff --git a/src/cmd/ksh93/sh/args.c b/src/cmd/ksh93/sh/args.c
+index 6f107ba..efbb8a9 100644
+--- a/src/cmd/ksh93/sh/args.c
++++ b/src/cmd/ksh93/sh/args.c
+@@ -41,7 +41,6 @@
+ #include ""io.h""
+ #include ""jobs.h""
+ #include ""name.h""
+-#include ""nvapi.h""
+ #include ""option.h""
+ #include ""sfio.h""
+ #include ""shlex.h""
+@@ -49,7 +48,6 @@
+ #include ""stk.h""
+ 
+ #if SHOPT_BASH
+-#include ""shellapi.h""
+ 
+ #define BASHOPT ""\374""
+ #else
+diff --git a/src/cmd/ksh93/sh/arith.c b/src/cmd/ksh93/sh/arith.c
+index 4ac9b0d..3272447 100644
+--- a/src/cmd/ksh93/sh/arith.c
++++ b/src/cmd/ksh93/sh/arith.c
+@@ -43,9 +43,7 @@
+ #include ""fault.h""
+ #include ""lexstates.h""
+ #include ""name.h""
+-#include ""nvapi.h""
+ #include ""sfio.h""
+-#include ""shellapi.h""
+ #include ""stk.h""
+ #include ""streval.h""
+ #include ""variables.h""
+@@ -842,7 +840,7 @@ void *sh_arithcomp(Shell_t *shp, char *str) {
+ // Convert number defined by string to a Sfdouble_t.
+ // Ptr is set to the last character processed.
+ // If mode>0, an error will be fatal with value <mode>.
+-Sfdouble_t sh_strnum_20120720(Shell_t *shp, const char *str, char **ptr, int mode) {
++Sfdouble_t sh_strnum(Shell_t *shp, const char *str, char **ptr, int mode) {
+     Sfdouble_t d;
+     char *last;
+ 
+@@ -864,8 +862,3 @@ Sfdouble_t sh_strnum_20120720(Shell_t *shp, const char *str, char **ptr, int mod
+     if (ptr) *ptr = last;
+     return d;
+ }
+-
+-#undef sh_strnum
+-Sfdouble_t sh_strnum(const char *str, char **ptr, int mode) {
+-    return sh_strnum_20120720(sh_getinterp(), str, ptr, mode);
+-}
+diff --git a/src/cmd/ksh93/sh/array.c b/src/cmd/ksh93/sh/array.c
+index a0af11b..99c6b88 100644
+--- a/src/c",True,
+attorneyonline___akashi,5566cdfedddef1f219aee33477d9c9690bf2f78b,0,1627444649.0,https://github.com/attorneyonline/akashi.git,ok,"Fix out of bounds crash on evidence
+","diff --git a/core/src/packets.cpp b/core/src/packets.cpp
+index 9fdb5e2..5e16d4f 100644
+--- a/core/src/packets.cpp
++++ b/core/src/packets.cpp
+@@ -378,7 +378,7 @@ void AOClient::pktRemoveEvidence(AreaData* area, int argc, QStringList argv, AOP
+         return;
+     bool is_int = false;
+     int idx = argv[0].toInt(&is_int);
+-    if (is_int && idx <= area->evidence().size() && idx >= 0) {
++    if (is_int && idx < area->evidence().size() && idx >= 0) {
+         area->deleteEvidence(idx);
+     }
+     sendEvidenceList(area);
+@@ -391,7 +391,7 @@ void AOClient::pktEditEvidence(AreaData* area, int argc, QStringList argv, AOPac
+     bool is_int = false;
+     int idx = argv[0].toInt(&is_int);
+     AreaData::Evidence evi = {argv[1], argv[2], argv[3]};
+-    if (is_int && idx <= area->evidence().size() && idx >= 0) {
++    if (is_int && idx < area->evidence().size() && idx >= 0) {
+         area->replaceEvidence(idx, evi);
+     }
+     sendEvidenceList(area);
+",False,
+babelouest___ulfius,1dc9ca32822325a6a78d31b390bd45c518dbb41c,1,1589505537.0,https://github.com/babelouest/ulfius.git,ok,"Add ulfius_start_framework_with_mhd_options, fix #131
+
+","diff --git a/include/ulfius.h b/include/ulfius.h
+index 3b8601b..ae9c303 100644
+--- a/include/ulfius.h
++++ b/include/ulfius.h
+@@ -450,6 +450,30 @@ int ulfius_start_secure_framework(struct _u_instance * u_instance, const char *
+ int ulfius_start_secure_ca_trust_framework(struct _u_instance * u_instance, const char * key_pem, const char * cert_pem, const char * root_ca_pem);
+ #endif
+ 
++/**
++ * ulfius_start_framework_with_mhd_options
++ * Initializes the framework and run the webservice based on the specified MHD options table given in parameter
++ * Read https://www.gnu.org/software/libmicrohttpd/tutorial.html for more information
++ * This is for user who know what they do, Ulfius' options used in other `ulfius_start_framework_*`
++ * are good for most use cases where you need a multi-threaded HTTP webservice
++ * Some struct MHD_OptionItem may cause unexpected problems with Ulfius API
++ * If you find an unresolved issue with this function you can open an issue in GitHub
++ * But some issues may not be solvable if fixing them would break Ulfius API or philosophy
++ * i.e.: you're on your own
++ * @param u_instance pointer to a struct _u_instance that describe its port and bind address
++ * @param mhd_flags OR-ed combination of MHD_FLAG values
++ * @param mhd_ops struct MHD_OptionItem * options table, 
++ * - MUST contain an option with the fllowing value: {.option = MHD_OPTION_NOTIFY_COMPLETED; .value = (intptr_t)mhd_request_completed; .ptr_value = NULL;}
++ * - MUST contain an option with the fllowing value: {.option = MHD_OPTION_URI_LOG_CALLBACK; .value = (intptr_t)ulfius_uri_logger; .ptr_value = NULL;}
++ * - MUST end with a terminal struct MHD_OptionItem: {.option = MHD_OPTION_END; .value = 0; .ptr_value = NULL;}
++ * @return U_OK on success
++ */
++int ulfius_start_framework_with_mhd_options(struct _u_instance * u_instance, unsigned int mhd_flags, struct MHD_OptionItem * options);
++
++void mhd_request_completed (void *cls, struct MHD_Connection *connection, void **con_cls, enum MHD_RequestTerminationCode toe);
++
++void * ulfius_uri_logger (void * cls, const char * uri);
++
+ /**
+  * ulfius_stop_framework
+  * 
+diff --git a/src/ulfius.c b/src/ulfius.c
+index 0f144f5..d0d097e 100644
+--- a/src/ulfius.c
++++ b/src/ulfius.c
+@@ -186,7 +186,7 @@ static int ulfius_validate_instance(const struct _u_instance * u_instance) {
+ /**
+  * Internal method used to duplicate the full url before it's manipulated and modified by MHD
+  */
+-static void * ulfius_uri_logger (void * cls, const char * uri) {
++void * ulfius_uri_logger (void * cls, const char * uri) {
+   struct connection_info_struct * con_info = o_malloc (sizeof (struct connection_info_struct));
+   UNUSED(cls);
+   
+@@ -263,7 +263,7 @@ static int ulfius_get_body_from_response(struct _u_response * response, void **
+  * mhd_request_completed
+  * function used to clean data allocated after a web call is complete
+  */
+-static void mhd_request_completed (void *cls, struct MHD_Connection *connection,
++void mhd_request_completed (void *cls, struct MHD_Connection *connection,
+                         void **con_cls, enum MHD_RequestTerminationCode toe) {
+   struct connection_info_struct *con_info = *con_cls;
+   UNUSED(toe);
+@@ -1046,6 +1046,44 @@ int ulfius_start_secure_ca_trust_framework(struct _u_instance * u_instance, cons
+ }
+ #endif
+ 
++/**
++ * ulfius_start_framework_with_mhd_options
++ * Initializes the framework and run the webservice based on the specified MHD options table given in parameter
++ * Read https://www.gnu.org/software/libmicrohttpd/tutorial.html for more information
++ * This is for user who know what they do, Ulfius' options used in other `ulfius_start_framework_*`
++ * are good for most use cases where you need a multi-threaded HTTP webservice
++ * Some struct MHD_OptionItem may cause unexpected problems with Ulfius API
++ * If you find an unresolved issue with this function you can open an issue in GitHub
++ * But some issues may not be solvable if fixing them would break Ulfius API or philosophy
++ * i.e.: you're on your own
++ * @param u_instance pointer to a struct _u_instance that describe its port and bind address
++ * @param mhd_flags OR-ed combination of MHD_FLAG values
++ * @param mhd_ops struct MHD_OptionItem * options table
++ * - MUST contain an option with the fllowing value: {.option = MHD_OPTION_NOTIFY_COMPLETED; .value = (intptr_t)mhd_request_completed; .ptr_value = NULL;}
++ * - MUST contain an option with the fllowing value: {.option = MHD_OPTION_URI_LOG_CALLBACK; .value = (intptr_t)ulfius_uri_logger; .ptr_value = NULL;}
++ * - MUST end with a terminal struct MHD_OptionItem: {.option = MHD_OPTION_END; .value = 0; .ptr_value = NULL;}
++ * @return U_OK on success
++ */
++int ulfius_start_framework_with_mhd_options(struct _u_instance * u_instance, unsigned int mhd_flags, struct MHD_OptionItem * mhd_ops) {
++  if (u_instance == NULL) {
++    y_log_message(Y_LOG_LEVEL_ERROR, ""Ulfius - ulfius_start_framework_with_mhd_options - Error, u_instance is NULL"");
++    return U_ERROR_PARAMS;
++  } else if (mhd_ops == NULL) {
++    y_log_message(Y_LOG_LEVEL_ERROR, ""Ulfius - ulfius_start_framework_with_mhd_options - Error, mhd_ops is NULL"");
++    return U_ERROR_PARAMS;
++  } else {
++    u_instance->mhd_daemon = MHD_start_daemon (mhd_flags, u_instance->port, NULL, NULL, &ulfius_webservice_dispatcher, (void *)u_instance, MHD_OPTION_ARRAY, mhd_ops, MHD_OPTION_END);
++    if (u_instance->mhd_daemon != NULL) {
++      u_instance->status = U_STATUS_RUNNING;
++      return U_OK;
++    } else {
++      y_log_message(Y_LOG_LEVEL_ERROR, ""Ulfius - ulfius_start_framework_with_mhd_options - Error MHD_start_daemon, aborting"");
++      u_instance->status = U_STATUS_ERROR;
++      return U_ERROR_LIBMHD;
++    }
++  }
++}
++
+ /**
+  * ulfius_stop_framework
+  * 
+",False,
+bblanchon___arduinojson,1ce6d663af0ddd744effa7d98b528e182cfc1e52,1,1415030635.0,https://github.com/bblanchon/arduinojson.git,ok,"Replaced 0 literals by more explicit '\0' and NULL
+
+","diff --git a/include/ArduinoJson/Internals/StringBuilder.hpp b/include/ArduinoJson/Internals/StringBuilder.hpp
+index 31a978a..ed72059 100644
+--- a/include/ArduinoJson/Internals/StringBuilder.hpp
++++ b/include/ArduinoJson/Internals/StringBuilder.hpp
+@@ -14,7 +14,7 @@ class StringBuilder : public Print {
+  public:
+   StringBuilder(char *buf, int size)
+       : buffer(buf), capacity(size - 1), length(0) {
+-    buffer[0] = 0;
++    buffer[0] = '\0';
+   }
+ 
+   virtual size_t write(uint8_t c);
+diff --git a/include/ArduinoJson/JsonArray.hpp b/include/ArduinoJson/JsonArray.hpp
+index 1d6fb52..8c94f13 100644
+--- a/include/ArduinoJson/JsonArray.hpp
++++ b/include/ArduinoJson/JsonArray.hpp
+@@ -49,10 +49,10 @@ class JsonArray : public JsonPrintable<JsonArray>,
+   JsonObject &createNestedObject();
+ 
+   iterator begin() { return iterator(_firstNode); }
+-  iterator end() { return iterator(0); }
++  iterator end() { return iterator(NULL); }
+ 
+   const_iterator begin() const { return const_iterator(_firstNode); }
+-  const_iterator end() const { return const_iterator(0); }
++  const_iterator end() const { return const_iterator(NULL); }
+ 
+   static JsonArray &invalid() { return _invalid; }
+ 
+diff --git a/include/ArduinoJson/JsonObject.hpp b/include/ArduinoJson/JsonObject.hpp
+index c4f9a4f..af75a04 100644
+--- a/include/ArduinoJson/JsonObject.hpp
++++ b/include/ArduinoJson/JsonObject.hpp
+@@ -51,10 +51,10 @@ class JsonObject : public JsonPrintable<JsonObject>,
+   JsonObject &createNestedObject(key_type key);
+ 
+   iterator begin() { return iterator(_firstNode); }
+-  iterator end() { return iterator(0); }
++  iterator end() { return iterator(NULL); }
+ 
+   const_iterator begin() const { return const_iterator(_firstNode); }
+-  const_iterator end() const { return const_iterator(0); }
++  const_iterator end() const { return const_iterator(NULL); }
+ 
+   static JsonObject &invalid() { return _invalid; }
+ 
+diff --git a/src/Internals/QuotedString.cpp b/src/Internals/QuotedString.cpp
+index 0f9a835..193af00 100644
+--- a/src/Internals/QuotedString.cpp
++++ b/src/Internals/QuotedString.cpp
+@@ -23,8 +23,7 @@ static inline char getSpecialChar(char c) {
+ static inline size_t printCharTo(char c, Print *p) {
+   char specialChar = getSpecialChar(c);
+ 
+-  return specialChar != 0 ? p->write('\\') + p->write(specialChar)
+-                          : p->write(c);
++  return specialChar ? p->write('\\') + p->write(specialChar) : p->write(c);
+ }
+ 
+ size_t QuotedString::printTo(const char *s, Print *p) {
+@@ -45,7 +44,7 @@ static char unescapeChar(char c) {
+   const char *p = ""b\bf\fn\nr\rt\t"";
+ 
+   for (;;) {
+-    if (p[0] == 0) return c;
++    if (p[0] == '\0') return c;
+     if (p[0] == c) return p[1];
+     p += 2;
+   }
+@@ -58,7 +57,7 @@ char *QuotedString::extractFrom(char *input, char **endPtr) {
+ 
+   if (!isQuote(firstChar)) {
+     // must start with a quote
+-    return 0;
++    return NULL;
+   }
+ 
+   char stopChar = firstChar;  // closing quote is the same as opening quote
+@@ -71,9 +70,9 @@ char *QuotedString::extractFrom(char *input, char **endPtr) {
+   for (;;) {
+     c = *readPtr++;
+ 
+-    if (c == 0) {
++    if (c == '\0') {
+       // premature ending
+-      return 0;
++      return NULL;
+     }
+ 
+     if (c == stopChar) {
+@@ -90,7 +89,7 @@ char *QuotedString::extractFrom(char *input, char **endPtr) {
+   }
+ 
+   // end the string here
+-  *writePtr = 0;
++  *writePtr = '\0';
+ 
+   // update end ptr
+   *endPtr = readPtr;
+diff --git a/src/Internals/StringBuilder.cpp b/src/Internals/StringBuilder.cpp
+index e35e569..f38c38f 100644
+--- a/src/Internals/StringBuilder.cpp
++++ b/src/Internals/StringBuilder.cpp
+@@ -12,6 +12,6 @@ size_t StringBuilder::write(uint8_t c) {
+   if (length >= capacity) return 0;
+ 
+   buffer[length++] = c;
+-  buffer[length] = 0;
++  buffer[length] = '\0';
+   return 1;
+ }
+",False,
+behdad___harfbuzz,63ef0b41dc48d6112d1918c1b1de9de8ea90adb5,0,1444924468.0,https://github.com/behdad/harfbuzz.git,ok,"[ot-font] Fix hmtx wrong table length check
+
+Discovered by libFuzzer.  Ouch!
+
+https://github.com/behdad/harfbuzz/issues/139#issuecomment-148289957
+
+","diff --git a/src/hb-ot-font.cc b/src/hb-ot-font.cc
+index 3102784..69d2503 100644
+--- a/src/hb-ot-font.cc
++++ b/src/hb-ot-font.cc
+@@ -59,7 +59,7 @@ struct hb_ot_face_metrics_accelerator_t
+ 
+     this->blob = OT::Sanitizer<OT::_mtx>::sanitize (face->reference_table (_mtx_tag));
+     if (unlikely (!this->num_advances ||
+-		  2 * (this->num_advances + this->num_metrics) < hb_blob_get_length (this->blob)))
++		  2 * (this->num_advances + this->num_metrics) > hb_blob_get_length (this->blob)))
+     {
+       this->num_metrics = this->num_advances = 0;
+       hb_blob_destroy (this->blob);
+",False,
+belledonnecommunications___bzrtp,acf9c0099ee0e39cacb4eb25e1101fc57043d8d2,1,1455567016.0,https://github.com/belledonnecommunications/bzrtp.git,ok,"Switch to bctoolbox instead of direct usage of crypto library
+
+","diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 47a3f60..4e2efdc 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -67,17 +67,11 @@ find_package(CUnit)
+ 	endif()
+ endif()
+ 
+-find_package(MbedTLS)
+-	if (MBEDTLS_FOUND)
+-		message(""Use mbedTLS"")
+-	else()
+-		find_package(PolarSSL)
+-		if (POLARSSL_FOUND)
+-			message(""Use polarSSL"")
+-		else()
+-			message(FATAL_ERROR "" No polarSSL or mbedTLS found"")
+-		endif()
+-	endif()
++if(LINPHONE_BUILDER_GROUP_EXTERNAL_SOURCE_PATH_BUILDERS)
++	include(""${EP_bctoolbox_CONFIG_DIR}/BcToolboxConfig.cmake"")
++else()
++	find_package(BcToolBox REQUIRED)
++endif()
+ 
+ find_package(XML2)
+ 
+@@ -104,21 +98,13 @@ if(STRICT_OPTIONS_CPP)
+ 	string(REPLACE "";"" "" "" STRICT_OPTIONS_CPP ""${STRICT_OPTIONS_CPP}"")
+ endif()
+ 
+-if (MBEDTLS_FOUND)
+-	include_directories(
+-		include
+-		${CMAKE_CURRENT_BINARY_DIR}
+-		${MBEDTLS_INCLUDE_DIRS}
+-	)
+-	set(LIBS ${MBEDTLS_LIBRARIES})
+-else ()
+-	include_directories(
+-		include
+-		${CMAKE_CURRENT_BINARY_DIR}
+-		${POLARSSL_INCLUDE_DIRS}
+-	)
+-	set(LIBS ${POLARSSL_LIBRARIES})
+-endif()
++include_directories(
++	include
++	${CMAKE_CURRENT_BINARY_DIR}
++	${BCTOOLBOX_INCLUDE_DIRS}
++)
++
++set(LIBS ${BCTOOLBOX_LIBRARIES})
+ 
+ if(CUNIT_FOUND)
+ 	include_directories(${CUNIT_INCLUDE_DIRS})
+diff --git a/cmake/FindBcToolBox.cmake b/cmake/FindBcToolBox.cmake
+new file mode 100755
+index 0000000..5bfa2eb
+--- /dev/null
++++ b/cmake/FindBcToolBox.cmake
+@@ -0,0 +1,56 @@
++############################################################################
++# FindiBcToolBox.cmake
++# Copyright (C) 2016  Belledonne Communications, Grenoble France
++#
++############################################################################
++#
++# This program is free software; you can redistribute it and/or
++# modify it under the terms of the GNU General Public License
++# as published by the Free Software Foundation; either version 2
++# of the License, or (at your option) any later version.
++#
++# This program is distributed in the hope that it will be useful,
++# but WITHOUT ANY WARRANTY; without even the implied warranty of
++# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++# GNU General Public License for more details.
++#
++# You should have received a copy of the GNU General Public License
++# along with this program; if not, write to the Free Software
++# Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
++#
++############################################################################
++#
++# - Find the bctoolbox include file and library
++#
++#  BCTOOLBOX_FOUND - system has BC Toolbox
++#  BCTOOLBOX_INCLUDE_DIRS - the BC Toolbox include directory
++#  BCTOOLBOX_LIBRARIES - The libraries needed to use BC Toolbox
++
++include(CMakePushCheckState)
++include(CheckIncludeFile)
++include(CheckCSourceCompiles)
++include(CheckSymbolExists)
++
++set(_BCTOOLBOX_ROOT_PATHS
++	${CMAKE_INSTALL_PREFIX}
++)
++
++find_path(BCTOOLBOX_INCLUDE_DIRS
++	NAMES bctoolbox/crypto.h
++	HINTS _BCTOOLBOX_ROOT_PATHS
++	PATH_SUFFIXES include
++)
++
++find_library(BCTOOLBOX_LIBRARIES
++	NAMES bctoolbox
++	HINTS _BCTOOLBOX_ROOT_PATHS
++	PATH_SUFFIXES bin lib
++)
++
++include(FindPackageHandleStandardArgs)
++find_package_handle_standard_args(BcToolBox
++	DEFAULT_MSG
++	BCTOOLBOX_INCLUDE_DIRS BCTOOLBOX_LIBRARIES
++)
++
++mark_as_advanced(BCTOOLBOX_INCLUDE_DIRS BCTOOLBOX_LIBRARIES)
+diff --git a/cmake/FindMbedTLS.cmake b/cmake/FindMbedTLS.cmake
+deleted file mode 100644
+index 363a6e3..0000000
+--- a/cmake/FindMbedTLS.cmake
++++ /dev/null
+@@ -1,90 +0,0 @@
+-############################################################################
+-# FindMdebTLS.txt
+-# Copyright (C) 2015  Belledonne Communications, Grenoble France
+-#
+-############################################################################
+-#
+-# This program is free software; you can redistribute it and/or
+-# modify it under the terms of the GNU General Public License
+-# as published by the Free Software Foundation; either version 2
+-# of the License, or (at your option) any later version.
+-#
+-# This program is distributed in the hope that it will be useful,
+-# but WITHOUT ANY WARRANTY; without even the implied warranty of
+-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-# GNU General Public License for more details.
+-#
+-# You should have received a copy of the GNU General Public License
+-# along with this program; if not, write to the Free Software
+-# Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-#
+-############################################################################
+-#
+-# - Find the mbedTLS include file and library
+-#
+-#  MBEDTLS_FOUND - system has mbedTLS
+-#  MBEDTLS_INCLUDE_DIRS - the mbedTLS include directory
+-#  MBEDTLS_LIBRARIES - The libraries needed to use mbedTLS
+-
+-include(CMakePushCheckState)
+-include(CheckIncludeFile)
+-include(CheckCSourceCompiles)
+-include(CheckSymbolExists)
+-
+-set(_MBEDTLS_ROOT_PATHS
+-	${CMAKE_INSTALL_PREFIX}
+-)
+-
+-find_path(MBEDTLS_INCLUDE_DIRS
+-	NAMES mbedtls/ssl.h
+-	HINTS _MBEDTLS_ROOT_PATHS
+-	PATH_SUFFIXES include
+-)
+-
+-# find the three mbedtls library
+-find_library(MBEDTLS_LIBRARY
+-	NAMES mbedtls
+-	HINTS _MBEDTLS_ROOT_PATHS
+-	PATH_SUFFIXES bin lib
+-)
+-
+-if (MBEDTLS_LIBRARY)
+-	find_library(MBEDX509_LIBRARY
+-		NAMES mbedx509
+-		HINTS _MBEDTLS_ROOT_PATHS
+-		PATH_SUFFIXES bin lib
+-	)
+-endif()
+-
+-if (MBEDX509_LIBRARY)
+-	find_library(MBEDCRYPTO_LIBRARY
+-		NAMES mbedcrypto
+-		HINTS _MBEDTLS_ROOT_PATHS
+-		PATH_SUFFIXES bin lib
+-	)
+-endif()
+-
+-# check we have a mbedTLS version 2 or above(all functions are prefixed mbedtls_)
+-if (MBEDCRYPTO_LIBRARY)
+-	cmake_push_check_state(RESET)
+-	set(CMAKE_REQUIRED_INCLUDES ${MBEDTLS_INCLUDE_DIRS})
+-	set(CMAKE_REQUIRED_LIBRARIES ${MBEDTLS_LIBRARY} ${MBEDX509_LIBRARY} ${MBEDCRYPTO_LIBRARY})
+-	check_symbol_exists(mbedtls_ssl_init ""mbedtls/ssl.h"" MBEDTLS_V2)
+-	cmake_pop_check_state()
+-endif()
+-
+-if (MBEDTLS_V2)
+-	set (MBEDTLS_LIBRARIES
+-		${MBEDTLS_LIBRARY}
+-		${MBEDX509_LIBRARY}
+-		${MBEDCRYPTO_LIBRARY}
+-	)
+-endif()
+-
+-include(FindPackageHandleStandardArgs)
+-find_package_handle_standard_args(MbedTLS
+-	DEFAULT_MSG
+-	MBEDTLS_INCLUDE_DIRS MBEDTLS_LIBRARIES
+-)
+-
+-mark_as_advanced(MBEDTLS_INCLUDE_DIRS MBEDTLS_LIBRARIES)
+diff --git a/cmake/FindPolarSSL.cmake b/cmake/FindPolarSSL.cmake
+deleted file mode 100644
+index 5de765a..0000000
+--- a/cmake/FindPolarSSL.cmake
++++ /dev/null
+@@ -1,77 +0,0 @@
+-############################################################################
+-# FindPolarSSL.txt
+-# Copyright (C) 2015  Belledonne Communications, Grenoble France
+-#
+-############################################################################
+-#
+-# This program is free software; you can redistribute it and/or
+-# modify it under the terms of the GNU General Public License
+-# as published by the Free Software Foundation; either version 2
+-# of the License, or (at your option) any later version.
+-#
+-# This program is distributed in the hope that it will be useful,
+-# but WITHOUT ANY WARRANTY; without even the implied warranty of
+-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+-# GNU General Public License for more details.
+-#
+-# You should have received a copy of the GNU General Public License
+-# along with this program; if not, write to the Free Software
+-# Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+-#
+-############################################################################
+-#
+-# - Find the polarssl include file and library
+-#
+-#  POLARSSL_FOUND - system has polarssl
+-#  POLARSSL_INCLUDE_DIRS - the polarssl include directory
+-#  POLARSSL_LIBRARIES - The libraries needed to use polarssl
+-
+-include(CMakePushCheckState)
+-include(CheckIncludeFile)
+-include(CheckCSourceCompiles)
+-include(CheckSymbolExists)
+-
+-set(_POLARSSL_ROOT_PATHS
+-	${CMAKE_INSTALL_PREFIX}
+-)
+-
+-find_path(POLARSSL_INCLUDE_DIRS
+-	NAMES polarssl/ssl.h
+-	HINTS _POLARSSL_ROOT_PATHS
+-	PATH_SUFFIXES include
+-)
+-if(POLARSSL_INCLUDE_DIRS)
+-	set(HAVE_POLARSSL_SSL_H 1)
+-endif()
+-
+-find_library(POLARSSL_LIBRARIES
+-	NAMES polarssl mbedtls
+-	HINTS _POLARSSL_ROOT_PATHS
+-	PATH_SUFFIXES bin lib
+-)
+-
+-if(POLARSSL_LIBRARIES)
+-	cmake_push_check_state(RESET)
+-	set(CMAKE_REQUIRED_INCLUDES ${POLARSSL_INCLUDE_DIRS})
+-	set(CMAKE_REQUIRED_LIBRARIES ${POLARSSL_LIBRARIES})
+-	check_c_source_compiles(""#include <polarssl/version.h>
+-#include <polarssl/x509.h>
+-#if POLARSSL_VERSION_NUMBER >= 0x01030000
+-#include <polarssl/compat-1.2.h>
+-#endif
+-int main(int argc, char *argv[]) {
+-x509parse_crtpath(0,0);
+-return 0;
+-}""
+-		X509PARSE_CRTPATH_OK)
+-	check_symbol_exists(ssl_get_dtls_srtp_protection_profile ""polarssl/ssl.h"" HAVE_SSL_GET_DTLS_SRTP_PROTECTION_PROFILE)
+-	cmake_pop_check_state()
+-endif()
+-
+-include(FindPackageHandleStandardArgs)
+-find_package_handle_standard_args(PolarSSL
+-	DEFAULT_MSG
+-	POLARSSL_INCLUDE_DIRS POLARSSL_LIBRARIES HAVE_POLARSSL_SSL_H
+-)
+-
+-mark_as_advanced(POLARSSL_INCLUDE_DIRS POLARSSL_LIBRARIES HAVE_POLARSSL_SSL_H X509PARSE_CRTPATH_OK HAVE_SSL_GET_DTLS_SRTP_PROTECTION_PROFILE)
+diff --git a/include/cryptoUtils.h b/include/cryptoUtils.h
+index a1bea0e..680a5eb 100644
+--- a/include/cryptoUtils.h
++++ b/include/cryptoUtils.h
+@@ -31,6 +31,16 @@
+ #include ""typedef.h""
+ #include ""packetParser.h""
+ 
++/** Return available crypto functions. For now we have
++ *
++ * - Hash: HMAC-SHA256(Mandatory)
++ * - CipherBlock: AES128(Mandatory)
++ * - Auth Tag: HMAC-SHA132 and HMAC-SHA180 (These are mandatory for SRTP and depends on the SRTP implementation thus we can just suppose they are both available)
++ * - Key Agreement: DHM3k(Mandatory), DHM2k(optional and shall not be used except on low power devices)
++ * - Sas: base32(Mandatory), b256(pgp words)
++ */
++uint8_t bzrtpUtils_getAvailableCryptoTypes(uint8_t algoType, uint8_t availableTypes[7]);
++
+ /**
+  *
+  * @brief ZRTP Key Derivation Function as in rfc 4.5.1
+diff --git a/include/cryptoWrapper.h b/include/cryptoWrapper.h
+deleted file mode 100644
+index 819a7c6..0000000
+--- a/include/cryptoWrapper.h
++++ /dev/null
+@@ -1,288 +0,0 @@
+-/**
+- @file cryptoWrapper.h
+-
+- @brief This file contains all functions prototypes to the needed cryptographic operations:
+- - SHA256
+- - HMAC-SHA256
+- - AES128-CFB128
+- - Diffie-Hellman-Merkle 2048 and 3072 bits
+- - Random number generator
+-
+- This functions are implemented by an external lib(polarssl but it can be other) and the functions
+- wrapper depends on the external lib API.
+-
+- @author Johan Pascal
+-
+- @copyright Copyright (C) 2014 Belledonne Communications, Grenoble, France
+- 
+- This program is free software; you can redistribute it and/or
+- modify it under the terms of the GNU General Public License
+- as published by the Free Software Foundation; either version 2
+- of the License, or (at your option) any later version.
+- 
+- This program is distributed in the hope that it will be useful,
+- but WITHOUT ANY WARRANTY; without even the implied warranty of
+- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- GNU General Public License for more details.
+- 
+- You should have received a copy of the GNU General Public License
+- along with this program; if not, write to the Free Software
+- Foundation, Inc., 59 Temple Place - Suite 330, Boston, MA  02111-1307, USA.
+- */
+-#ifndef CRYPTOWRAPPER_H
+-#define CRYPTOWRAPPER_H
+-
+-#include <stdint.h>
+-#include ""bzrtp/bzrtp.h""
+-
+-/**
+- * @brief Get the available crypto functions
+- * - Hash function
+- * - Cipher Block
+- * - Auth Tag (this depends on SRTP implementation, thus returns only mandatory types: ""HS32"" and ""HS80"" HMAC-SHA1)
+- * - Key agreement
+- * - SAS
+- *
+- * @param[in]	algoType		mapped to defines, must be in [ZRTP_HASH_TYPE, ZRTP_CIPHERBLOCK_TYPE, ZRTP_AUTHTAG_TYPE, ZRTP_KEYAGREEMENT_TYPE or ZRTP_SAS_TYPE]
+- * @param[out]	availableTypes	mapped to uint8_t value of the 4 char strings giving the available types as string according to rfc section 5.1.2 to 5.1.6
+- *
+- * @return		number of available types, 0 on error
+- */
+-uint8_t bzrtpCrypto_getAvailableCryptoTypes(uint8_t algoType, uint8_t availableTypes[7]);
+-
+-/**
+- * @brief Get the mandatory crypto functions
+- * - Hash function
+- * - Cipher Block
+- * - Auth Tag
+- * - Key agreement
+- * - SAS
+- *
+- * @param[in]	algoType		mapped to defines, must be in [ZRTP_HASH_TYPE, ZRTP_CIPHERBLOCK_TYPE, ZRTP_AUTHTAG_TYPE, ZRTP_KEYAGREEMENT_TYPE or ZRTP_SAS_TYPE]
+- * @param[out]	mandatoryTypes	mapped to uint8_t value of the 4 char strings giving the available types as string according to rfc section 5.1.2 to 5.1.6
+- *
+- * @return		number of mandatory types, 0 on error
+- */
+-uint8_t bzrtpCrypto_getMandatoryCryptoTypes(uint8_t algoType, uint8_t mandatoryTypes[7]);
+-
+-/**
+- *
+- * @brief The context structure to the Random Number Generator
+- * actually just holds a pointer to the crypto module implementation context
+- *
+- */
+-typedef struct bzrtpRNGContext_struct {
+-	void *cryptoModuleData; /**< a context needed by the actual implementation */
+-} bzrtpRNGContext_t;
+-
+-/**
+- * 
+- * @brief Initialise the random number generator
+- *
+- * @param[in] 	entropyString			Any string providing more entropy to the RNG
+- * @param[in] 	entropyStringLength	Length of previous parameter
+- * @return		The context initialised. NULL on error
+- *
+- */
+-bzrtpRNGContext_t *bzrtpCrypto_startRNG(const uint8_t *entropyString, uint16_t entropyStringLength);
+-
+-/**
+- *
+- * @brief Generate a random number
+- * @param[in]	context			The RNG context
+- * @param[out]	output			The random generated
+- * @param[in]	outputLength	The length(in bytes) of random number to be generated
+- * @return		0 on success.
+- *
+- */
+-int bzrtpCrypto_getRandom(bzrtpRNGContext_t *context, uint8_t *output, size_t outputLength);
+-
+-
+-/**
+- *
+- * @brief Destroy the RNG context
+- *
+- * @param[in]	context	The context to be destroyed
+- * @return		0 on success.	
+- *
+- */
+-int bzrtpCrypto_destroyRNG(bzrtpRNGContext_t *context);
+-
+-/**
+- * @brief HMAC-SHA256 wrapper
+- * @param[in] 	key			HMAC secret key
+- * @param[in] 	keyLength	HMAC key length in bytes
+- * @param[in]	input 		Input data buffer
+- * @param[in]   inputLength	Input data length in bytes
+- * @param[in]	hmacLength	Length of output required in bytes, HMAC output is truncated to the hmacLength left bytes. 32 bytes maximum
+- * @param[out]	output		Output data buffer.
+- *
+- */
+-void bzrtpCrypto_hmacSha256(const uint8_t *key,
+-		size_t keyLength,
+-		const uint8_t *input,
+-		size_t inputLength,
+-		uint8_t hmacLength,
+-		uint8_t *output);
+-
+-/**
+- * @brief SHA256 wrapper
+- * @param[in]	input 		Input data buffer
+- * @param[in]   inputLength	Input data length in bytes
+- * @param[in]	hmacLength	Length of output required in bytes, SHA256 output is truncated to the hashLength left bytes. 32 bytes maximum
+- * @param[out]	output		Output data buffer.
+- *
+- */
+-void bzrtpCrypto_sha256(const uint8_t *input,
+-		size_t inputLength,
+-		uint8_t hashLength,
+-		uint8_t *output);
+-
+-/**
+- * @brief HMAC-SHA1 wrapper
+- * @param[in] 	key			HMAC secret key
+- * @param[in] 	keyLength	HMAC key length
+- * @param[in]	input 		Input data buffer
+- * @param[in]   inputLength	Input data length
+- * @param[in]	hmacLength	Length of output required in bytes, HMAC output is truncated to the hmacLength left bytes. 32 bytes maximum
+- * @param[out]	output		Output data buffer
+- *
+- */
+-void bzrtpCrypto_hmacSha1(const uint8_t *key,
+-		size_t keyLength,
+-		const uint8_t *input,
+-		size_t inputLength,
+-		uint8_t hmacLength,
+-		uint8_t *output);
+-
+-/**
+- * @brief Wrapper for AES-128 in CFB128 mode encryption
+- * Both key and IV must be 16 bytes long
+- *
+- * @param[in]	key			encryption key, 128 bits long
+- * @param[in]	IV			Initialisation vector, 128 bits long, is not modified by this function.
+- * @param[in]	input		Input data buffer
+- * @param[in]	inputLength	Input data length
+- * @param[out]	output		Output data buffer
+- *
+- */
+-void bzrtpCrypto_aes128CfbEncrypt(const uint8_t *key,
+-		const uint8_t *IV,
+-		const uint8_t *input,
+-		size_t inputLength,
+-		uint8_t *output);
+-
+-/**
+- * @brief Wrapper for AES-128 in CFB128 mode decryption
+- * Both key and IV must be 16 bytes long
+- *
+- * @param[in",True,
+blosc___c-blosc2,2d328439f9ea58b7516bc2a8fa37892fd28fed14,1,1595838213.0,https://github.com/blosc/c-blosc2.git,ok,"Update code variables and documentation to use compressed data streams terminology where appropriate.
+
+","diff --git a/README_CHUNK_FORMAT.rst b/README_CHUNK_FORMAT.rst
+index c818dd6..15bd2b4 100644
+--- a/README_CHUNK_FORMAT.rst
++++ b/README_CHUNK_FORMAT.rst
+@@ -50,7 +50,7 @@ for encoding blocks with a filter pipeline::
+     :bit 3 (``0x08``):
+         Whether the delta codec has been applied or not.
+     :bit 4 (``0x10``):
+-        If set, blocks are *not* split among multiple data streams.
++        If set, blocks are *not* split into multiple compressed data streams.
+     :bit 5 (``0x20``):
+         Part of the enumeration for compressors.
+     :bit 6 (``0x40``):
+diff --git a/blosc/blosc2.c b/blosc/blosc2.c
+index bc8640a..77070f8 100644
+--- a/blosc/blosc2.c
++++ b/blosc/blosc2.c
+@@ -712,7 +712,7 @@ static int blosc_c(struct thread_context* thread_context, int32_t bsize,
+   blosc2_context* context = thread_context->parent_context;
+   int dont_split = (context->header_flags & 0x10) >> 4;
+   int dict_training = context->use_dict && context->dict_cdict == NULL;
+-  int32_t j, neblock, nsplits;
++  int32_t j, neblock, nstreams;
+   int32_t cbytes;                   /* number of compressed bytes in split */
+   int32_t ctbytes = 0;              /* number of compressed bytes in block */
+   int64_t maxout;
+@@ -751,15 +751,15 @@ static int blosc_c(struct thread_context* thread_context, int32_t bsize,
+   /* Calculate acceleration for different compressors */
+   accel = get_accel(context);
+ 
+-  /* The number of splits for this block */
++  /* The number of compressed data streams for this block */
+   if (!dont_split && !leftoverblock && !dict_training) {
+-    nsplits = (int32_t)typesize;
++    nstreams = (int32_t)typesize;
+   }
+   else {
+-    nsplits = 1;
++    nstreams = 1;
+   }
+-  neblock = bsize / nsplits;
+-  for (j = 0; j < nsplits; j++) {
++  neblock = bsize / nstreams;
++  for (j = 0; j < nstreams; j++) {
+     if (!dict_training) {
+       dest += sizeof(int32_t);
+       ntbytes += sizeof(int32_t);
+@@ -870,7 +870,7 @@ static int blosc_c(struct thread_context* thread_context, int32_t bsize,
+     dest += cbytes;
+     ntbytes += cbytes;
+     ctbytes += cbytes;
+-  }  /* Closes j < nsplits */
++  }  /* Closes j < nstreams */
+ 
+   //printf(""c%d"", ctbytes);
+   return ctbytes;
+@@ -972,7 +972,7 @@ static int blosc_d(
+   int32_t compformat = (context->header_flags & 0xe0) >> 5;
+   int dont_split = (context->header_flags & 0x10) >> 4;
+   //uint8_t blosc_version_format = src[0];
+-  int nsplits;
++  int nstreams;
+   int32_t neblock;
+   int32_t nbytes;                /* number of decompressed bytes in split */
+   int32_t cbytes;                /* number of compressed bytes in split */
+@@ -999,17 +999,17 @@ static int blosc_d(
+    _dest = dest + offset;
+   }
+ 
+-  /* The number of splits for this block */
++  /* The number of compressed data streams for this block */
+   if (!dont_split && !leftoverblock && !context->use_dict) {
+     // We don't want to split when in a training dict state
+-    nsplits = (int32_t)typesize;
++    nstreams = (int32_t)typesize;
+   }
+   else {
+-    nsplits = 1;
++    nstreams = 1;
+   }
+ 
+-  neblock = bsize / nsplits;
+-  for (int j = 0; j < nsplits; j++) {
++  neblock = bsize / nstreams;
++  for (int j = 0; j < nstreams; j++) {
+     cbytes = sw32_(src);      /* amount of compressed bytes */
+     src += sizeof(int32_t);
+     ctbytes += (int32_t)sizeof(int32_t);
+@@ -1084,7 +1084,7 @@ static int blosc_d(
+     ctbytes += cbytes;
+     _dest += nbytes;
+     ntbytes += nbytes;
+-  } /* Closes j < nsplits */
++  } /* Closes j < nstreams */
+ 
+   if (last_filter_index >= 0) {
+     int errcode = pipeline_d(context, bsize, dest, offset, tmp, tmp2, tmp3,
+diff --git a/blosc/btune.h b/blosc/btune.h
+index 48be990..b0324e5 100644
+--- a/blosc/btune.h
++++ b/blosc/btune.h
+@@ -17,8 +17,8 @@
+ /* The size of L2 cache.  256 KB is quite common nowadays. */
+ #define L2 (256 * 1024)
+ 
+-/* The maximum number of splits in a block for compression */
+-#define MAX_SPLITS 16            /* Cannot be larger than 128 */
++/* The maximum number of compressed data streams in a block for compression */
++#define MAX_STREAMS 16 /* Cannot be larger than 128 */
+ 
+ 
+ BLOSC_EXPORT void btune_init(void * config, blosc2_context* cctx, blosc2_context* dctx);
+@@ -46,7 +46,7 @@ static int split_block(blosc2_context* context, int32_t typesize,
+      (!extended_header && compcode == BLOSC_LZ4HC) ||
+      (!extended_header && compcode == BLOSC_ZLIB) ||
+      (compcode == BLOSC_SNAPPY)) &&
+-     (typesize <= MAX_SPLITS) &&
++     (typesize <= MAX_STREAMS) &&
+      (blocksize / typesize) >= BLOSC_MIN_BUFFERSIZE);
+ }
+ 
+",False,
+c-ares___c-ares,1cc7e83c3bdfaafbc5919c95025592d8de3a170e,0,1588849351.0,https://github.com/c-ares/c-ares.git,ok,"Prevent possible double-free in ares_getaddrinfo() if ares_destroy() is called
+
+In the event that ares_destroy() is called prior to ares_getaddrinfo() completing,
+it would result in an invalid read and double-free due to calling end_hquery() twice.
+
+Reported By: Jann Horn @ Google Project Zero
+
+","diff --git a/ares_getaddrinfo.c b/ares_getaddrinfo.c
+index 316fa5a..be16806 100644
+--- a/ares_getaddrinfo.c
++++ b/ares_getaddrinfo.c
+@@ -548,6 +548,7 @@ static void host_callback(void *arg, int status, int timeouts,
+   else if (status == ARES_EDESTRUCTION)
+     {
+       end_hquery(hquery, status);
++      return;
+     }
+ 
+   if (!hquery->remaining)
+",False,
+cisco___thor,18de8f9f0762c3a542b1122589edb8af859d9813,0,1533755045.0,https://github.com/cisco/thor.git,ok,"Fix possible stack overflows in decoder for illegal bit streams
+
+Fixes CVE-2018-0429
+A vulnerability in the Thor decoder (available at:
+https://github.com/cisco/thor) could allow an authenticated, local
+attacker to cause segmentation faults and stack overflows when using a
+non-conformant Thor bitstream as input.
+The vulnerability is due to lack of input validation when parsing the
+bitstream. A successful exploit could allow the attacker to cause a
+stack overflow and potentially inject and execute arbitrary code.
+
+","diff --git a/dec/decode_block.c b/dec/decode_block.c
+index a5cecab..85deeb5 100644
+--- a/dec/decode_block.c
++++ b/dec/decode_block.c
+@@ -650,7 +650,7 @@ void TEMPLATE(process_block_dec)(decoder_info_t *decoder_info,int size,int yposY
+ 
+   decoder_info->bit_count.super_mode[decoder_info->bit_count.stat_frame_type] += (stream->bitcnt - bit_start);
+ 
+-  if (split_flag){
++  if (split_flag && size >= MIN_BLOCK_SIZE){
+     int new_size = size/2;
+     TEMPLATE(process_block_dec)(decoder_info,new_size,yposY+0*new_size,xposY+0*new_size,sub);
+     TEMPLATE(process_block_dec)(decoder_info,new_size,yposY+1*new_size,xposY+0*new_size,sub);
+diff --git a/dec/read_bits.c b/dec/read_bits.c
+index 130b53d..6eda9be 100644
+--- a/dec/read_bits.c
++++ b/dec/read_bits.c
+@@ -50,6 +50,7 @@ void read_sequence_header(decoder_info_t *decoder_info, stream_t *stream) {
+   decoder_info->width = get_flc(16, stream);
+   decoder_info->height = get_flc(16, stream);
+   decoder_info->log2_sb_size = get_flc(3, stream);
++  decoder_info->log2_sb_size = clip(decoder_info->log2_sb_size, log2i(MIN_BLOCK_SIZE), log2i(MAX_SB_SIZE));
+   decoder_info->pb_split = get_flc(1, stream);
+   decoder_info->tb_split_enable = get_flc(1, stream);
+   decoder_info->max_num_ref = get_flc(2, stream) + 1;
+",False,
+civetweb___civetweb,8fd069f6dedb064339f1091069ac96f3f8bdb552,0,1529150034.0,https://github.com/civetweb/civetweb.git,ok,"Check length of memcmp
+
+","diff --git a/src/civetweb.c b/src/civetweb.c
+index 4c88551..f3fcb8c 100644
+--- a/src/civetweb.c
++++ b/src/civetweb.c
+@@ -11611,10 +11611,10 @@ send_ssi_file(struct mg_connection *conn,
+ 					/* Handle SSI tag */
+ 					buf[len] = 0;
+ 
+-					if (!memcmp(buf + 5, ""include"", 7)) {
++					if ((len > 12) && !memcmp(buf + 5, ""include"", 7)) {
+ 						do_ssi_include(conn, path, buf + 12, include_level + 1);
+ #if !defined(NO_POPEN)
+-					} else if (!memcmp(buf + 5, ""exec"", 4)) {
++					} else if ((len > 9) && !memcmp(buf + 5, ""exec"", 4)) {
+ 						do_ssi_exec(conn, buf + 9);
+ #endif /* !NO_POPEN */
+ 					} else {
+",False,
+ckolivas___lrzip,2f012cb3ea55fd11a7401d23af2f6f90cc978a4a,1,1560940581.0,https://github.com/ckolivas/lrzip.git,ok,"Fix to allow override of compression set in lrzip.conf
+
+","diff --git a/main.c b/main.c
+index 6466df4..f3391a8 100644
+--- a/main.c
++++ b/main.c
+@@ -308,6 +308,7 @@ static const char *coptions = ""bcCdefghHikKlLnN:o:O:p:PrS:tTUm:vVw:z?123456789"";
+ int main(int argc, char *argv[])
+ {
+ 	bool lrzcat = false, compat = false, recurse = false;
++	bool options_file = false; /* for environment and tracking of compression setting */
+ 	struct timeval start_time, end_time;
+ 	struct sigaction handler;
+ 	double seconds,total_time; // for timers
+@@ -342,19 +343,44 @@ int main(int argc, char *argv[])
+ 	/* Get Preloaded Defaults from lrzip.conf
+ 	 * Look in ., $HOME/.lrzip/, /etc/lrzip.
+ 	 * If LRZIP=NOCONFIG is set, then ignore config
++	 * If lrzip.conf sets a compression mode, options_file will be true.
++	 * This will allow for a test to permit an override of compression mode.
++	 * If there is an override, then all compression settings will be reset
++	 * and command line switches will prevail, including for --lzma.
+ 	 */
+ 	eptr = getenv(""LRZIP"");
+ 	if (eptr == NULL)
+-		read_config(control);
++		options_file = read_config(control);
+ 	else if (!strstr(eptr,""NOCONFIG""))
+-		read_config(control);
++		options_file = read_config(control);
++	if (options_file)
++		if (control->flags & FLAG_NOT_LZMA)				/* if compression set in conf file */
++			control->flags &= ~FLAG_NOT_LZMA;			/* clear compression flags (LZMA now default) */
++
+ 
+ 	while ((c = getopt_long(argc, argv, compat ? coptions : loptions, long_options, &i)) != -1) {
+ 		switch (c) {
+ 		case 'b':
++		case 'g':
++		case 'l':
++		case 'n':
++		case 'z':
+ 			if (control->flags & FLAG_NOT_LZMA)
+ 				failure(""Can only use one of -l, -b, -g, -z or -n\n"");
+-			control->flags |= FLAG_BZIP2_COMPRESS;
++			/* Select Compression Mode */
++			if (c == 'b')
++				control->flags |= FLAG_BZIP2_COMPRESS;
++			else if (c == 'g')
++				control->flags |= FLAG_ZLIB_COMPRESS;
++			else if (c == 'l')
++				control->flags |= FLAG_LZO_COMPRESS;
++			else if (c == 'n')
++				control->flags |= FLAG_NO_COMPRESS;
++			else if (c == 'z')
++				control->flags |= FLAG_ZPAQ_COMPRESS;
++			break;
++		case '/':							/* LZMA Compress selected */
++			control->flags &= ~FLAG_NOT_LZMA;			/* clear alternate compression flags */
+ 			break;
+ 		case 'c':
+ 			if (compat) {
+@@ -380,11 +406,6 @@ int main(int argc, char *argv[])
+ 		case 'f':
+ 			control->flags |= FLAG_FORCE_REPLACE;
+ 			break;
+-		case 'g':
+-			if (control->flags & FLAG_NOT_LZMA)
+-				failure(""Can only use one of -l, -b, -g, -z or -n\n"");
+-			control->flags |= FLAG_ZLIB_COMPRESS;
+-			break;
+ 		case 'h':
+ 		case '?':
+ 			usage(compat);
+@@ -405,11 +426,6 @@ int main(int argc, char *argv[])
+ 		case 'K':
+ 			control->flags |= FLAG_KEEP_BROKEN;
+ 			break;
+-		case 'l':
+-			if (control->flags & FLAG_NOT_LZMA)
+-				failure(""Can only use one of -l, -b, -g, -z or -n\n"");
+-			control->flags |= FLAG_LZO_COMPRESS;
+-			break;
+ 		case 'L':
+ 			if (compat) {
+ 				license();
+@@ -422,11 +438,6 @@ int main(int argc, char *argv[])
+ 		case 'm':
+ 			control->ramsize = atol(optarg) * 1024 * 1024 * 100;
+ 			break;
+-		case 'n':
+-			if (control->flags & FLAG_NOT_LZMA)
+-				failure(""Can only use one of -l, -b, -g, -z or -n\n"");
+-			control->flags |= FLAG_NO_COMPRESS;
+-			break;
+ 		case 'N':
+ 			control->nice_val = atoi(optarg);
+ 			if (control->nice_val < -20 || control->nice_val > 19)
+@@ -508,11 +519,6 @@ int main(int argc, char *argv[])
+ 			if (control->window < 1)
+ 				failure(""Window must be positive\n"");
+ 			break;
+-		case 'z':
+-			if (control->flags & FLAG_NOT_LZMA)
+-				failure(""Can only use one of -l, -b, -g, -z or -n\n"");
+-			control->flags |= FLAG_ZPAQ_COMPRESS;
+-			break;
+ 		case '1':
+ 		case '2':
+ 		case '3':
+diff --git a/util.c b/util.c
+index d79125b..a40de7f 100644
+--- a/util.c
++++ b/util.c
+@@ -205,7 +205,7 @@ bool read_config(rzip_control *control)
+ 			fprintf(control->msgout, ""Using configuration file /etc/lrzip/lrzip.conf\n"");
+ 	}
+ 	if (fp == NULL)
+-		return true;
++		return false;
+ 
+ 	/* if we get here, we have a file. read until no more. */
+ 
+",False,
+cloudendpoints___esp,53db633468a650aa99fe3ca0d43827e4922f67c1,1,1584985963.0,https://github.com/cloudendpoints/esp.git,ok,"Copy the origin Authorization header to X-Forwarded-Authorization for backend_auth (#772)
+
+* Copy Authorization header to X-Forwarded-Authorization
+
+* add some comment to the t test
+
+* update per comment
+","diff --git a/src/api_manager/context/request_context.cc b/src/api_manager/context/request_context.cc
+index 5de7757..1136867 100644
+--- a/src/api_manager/context/request_context.cc
++++ b/src/api_manager/context/request_context.cc
+@@ -42,6 +42,7 @@ const char kGRpcTraceContextHeader[] = ""grpc-trace-bin"";
+ 
+ // Authorization Header
+ const char kAuthorizationHeader[] = ""Authorization"";
++const char kXForwardedAuthorizationHeader[] = ""X-Forwarded-Authorization"";
+ 
+ const char kBearerPrefix[] = ""Bearer "";
+ 
+@@ -527,6 +528,15 @@ void RequestContext::AddInstanceIdentityToken() {
+                       ->GetInstanceIdentityToken(audience)
+                       ->GetAuthToken();
+     if (!token.empty()) {
++      std::string origin_auth_header;
++      if (request()->FindHeader(kAuthorizationHeader, &origin_auth_header)) {
++        Status status = request()->AddHeaderToBackend(
++            kXForwardedAuthorizationHeader, origin_auth_header);
++        if (!status.ok()) {
++          service_context()->env()->LogError(
++              ""Failed to set X-Forwarded-Authorization header to backend."");
++        }
++      }
+       Status status = request()->AddHeaderToBackend(kAuthorizationHeader,
+                                                     kBearerPrefix + token);
+       if (!status.ok()) {
+diff --git a/src/nginx/t/backend_routing_constant_address.t b/src/nginx/t/backend_routing_constant_address.t
+index 2b6f783..5a99ce3 100644
+--- a/src/nginx/t/backend_routing_constant_address.t
++++ b/src/nginx/t/backend_routing_constant_address.t
+@@ -42,7 +42,7 @@ my $BackendPort = ApiManager::pick_port();
+ my $ServiceControlPort = ApiManager::pick_port();
+ my $MetadataPort = ApiManager::pick_port();
+ 
+-my $t = Test::Nginx->new()->has(qw/http proxy/)->plan(20);
++my $t = Test::Nginx->new()->has(qw/http proxy/)->plan(25);
+ 
+ # Save service name in the service configuration protocol buffer file.
+ 
+@@ -69,19 +69,16 @@ backend {
+     selector: ""GetBookInfo""
+     address: ""http://127.0.0.1:$BackendPort/getBookInfo""
+     path_translation: CONSTANT_ADDRESS
+-    jwt_audience: ""test-audience""
+   }
+   rules {
+     selector: ""GetBookId""
+     address: ""http://127.0.0.1:$BackendPort/getBookId""
+     path_translation: CONSTANT_ADDRESS
+-    jwt_audience: ""test-audience""
+   }
+   rules {
+     selector: ""ListAllBooks""
+     address: ""http://127.0.0.1:$BackendPort""
+     path_translation: CONSTANT_ADDRESS
+-    jwt_audience: ""test-audience""
+   }
+ }
+ types {
+@@ -153,10 +150,22 @@ my $response2 = ApiManager::http_get($NginxPort,'/shelves/123/books?key=this-is-
+ 
+ # PathTranslation is set as CONSTANT_ADDRESS, with binding variables and parameters.
+ # Authorization header is added from cached token, with audience override.
+-my $response3 = ApiManager::http_get($NginxPort,'/shelves/123/books/1234?key=this-is-an-api-key&timezone=EST');
++# Original request has Authorization header too
++my $response3 = ApiManager::http($NginxPort,<<""EOF"");
++GET /shelves/123/books/1234?key=this-is-an-api-key&timezone=EST HTTP/1.0
++Authorization: Bearer origin.token
++Host: localhost
++
++EOF
+ 
+ # if the path field is snake case, need to replace with jsonName instead.
+-my $response4 = ApiManager::http_get($NginxPort,'/shelves/123/books/info/1234?key=this-is-an-api-key');
++# Original request has Authorization header too
++my $response4 = ApiManager::http($NginxPort,<<""EOF"");
++GET /shelves/123/books/info/1234?key=this-is-an-api-key HTTP/1.0
++Authorization: Bearer origin.token
++Host: localhost
++
++EOF
+ 
+ # if not found corresponding jsonName, origin snake case path is used.
+ # also, {foo.bar} style path is supported.
+@@ -214,17 +223,34 @@ EOF
+ my @bookstore_requests = ApiManager::read_http_stream($t, 'bookstore.log');
+ is(scalar @bookstore_requests, 6, 'Bookstore received 6 requests.');
+ 
+-my $request = shift @bookstore_requests;
+-is($request->{headers}->{'authorization'}, 'Bearer test_audience_override',
+-    'Authorization header is received.' );
+-
+-my $request = shift @bookstore_requests;
+-is($request->{headers}->{'authorization'}, undef);
+-
+-my $request = shift @bookstore_requests;
+-is($request->{headers}->{'authorization'}, 'Bearer test_audience_override',
+-    'Authorization header is received.' );
+-
++my $request1 = shift @bookstore_requests;
++is($request1->{headers}->{'authorization'}, 'Bearer test_audience_override',
++    'request1: Authorization header is received.');
++# Original request doesn't have Authorization header
++is($request1->{headers}->{'x-forwarded-authorization'}, undef,
++    'request1: X-Forwarded-Authorization header is not received.');
++
++my $request2 = shift @bookstore_requests;
++is($request2->{headers}->{'authorization'}, undef,
++    'request2: Authorization header is not received.');
++# Original request doesn't have Authorization header
++is($request2->{headers}->{'x-forwarded-authorization'}, undef,
++    'request2: X-Forwarded-Authorization header is not received.');
++
++my $request3 = shift @bookstore_requests;
++# Original request has Authorization header, it is overrided.
++is($request3->{headers}->{'authorization'}, 'Bearer test_audience_override',
++    'request3: Authorization header is received.');
++# Original request has Authorization header, it is copied here.
++is($request3->{headers}->{'x-forwarded-authorization'}, 'Bearer origin.token',
++    'request3: X-Forwarded-Authorization header is received.');
++
++my $request4 = shift @bookstore_requests;
++# Original request has Authorization header, it is NOT overrided
++is($request4->{headers}->{'authorization'}, 'Bearer origin.token',
++    'request4: Authorization header is received.' );
++is($request4->{headers}->{'x-forwarded-authorization'}, undef,
++    'request4: X-Forwarded-Authorization header is not received.');
+ 
+ # Check metadata server log.
+ my @metadata_requests = ApiManager::read_http_stream($t, 'metadata.log');
+@@ -338,12 +364,11 @@ Content-Type: application/json
+ }
+ EOF
+ 
+-  $server->on('GET', '/computeMetadata/v1/instance/service-accounts/default/identity?format=full&audience=test-audience',  <<""EOF"");
++  $server->on('GET', '/computeMetadata/v1/instance/service-accounts/default/identity?format=full&audience=test-audience',  <<""EOF"".""test_audience_override"");
+ HTTP/1.1 200 OK
+ Metadata-Flavor: Google
+ Content-Type: application/json
+ 
+-test_audience_override\r\n\r\n
+ EOF
+ 
+   $server->run();
+",False,

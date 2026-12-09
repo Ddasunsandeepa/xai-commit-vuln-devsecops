@@ -1,0 +1,28 @@
+{
+  "timestamp_utc": "2026-12-09T04:47:56.983135+00:00",
+  "source": "reports/codejit_pilot_200/pilot_commits.csv",
+  "original_rows": 200,
+  "rows_after_success_and_truncation_filter": 184,
+  "matched_rows": 184,
+  "label_counts": {
+    "0": 95,
+    "1": 89
+  },
+  "seed": 42,
+  "folds": 5,
+  "cv": "StratifiedKFold; identical folds for all three inputs; out-of-fold predictions",
+  "model": "TF-IDF 1-2 grams, min_df=2, max_features=5000; balanced LogisticRegression max_iter=1000",
+  "input_representation": "changed +/- lines only, excluding +++/--- file headers; commit message text; concatenation",
+  "python": "3.13.15",
+  "pandas": "2.3.3",
+  "numpy": "2.1.3",
+  "sklearn": "1.6.1",
+  "limitations": [
+    "Pilot is nonrandom and not representative of full CodeJIT dataset.",
+    "Dataset label provenance must be verified before interpreting vulnerability detection.",
+    "Truncated patches excluded; exclusion is label-imbalanced.",
+    "Only changed lines are modeled, not full patch context or graph structure.",
+    "No separate held-out external/project-scale deployment evaluation.",
+    "CV is stratified by label; not chronological or representative of project distributions."
+  ]
+}

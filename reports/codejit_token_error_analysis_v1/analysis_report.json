@@ -1,0 +1,190 @@
+{
+  "scope": "Validation-only, no held-out test accessed",
+  "train_commits": 1272,
+  "validation_commits": 314,
+  "validation_repositories": 78,
+  "train_manifest_sha256": "1ddfa6b4dd2e8dff7627ac8e725009d3a482284d9c0f1ec90915a2642d946b15",
+  "val_manifest_sha256": "b717de9ae17a1d154498a0a55a2d1c40a6f158b59bbcfdb58cc311d20762203f",
+  "token_truncation": [
+    {
+      "family": "codebert",
+      "mode": "code",
+      "representation": "prefix",
+      "field": "message_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 0,
+      "truncated_pct": 0.0
+    },
+    {
+      "family": "codebert",
+      "mode": "code",
+      "representation": "prefix",
+      "field": "code_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 299,
+      "truncated_pct": 95.22
+    },
+    {
+      "family": "codebert",
+      "mode": "code",
+      "representation": "hunk",
+      "field": "message_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 0,
+      "truncated_pct": 0.0
+    },
+    {
+      "family": "codebert",
+      "mode": "code",
+      "representation": "hunk",
+      "field": "code_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 250,
+      "truncated_pct": 79.62
+    },
+    {
+      "family": "codebert",
+      "mode": "combined",
+      "representation": "prefix",
+      "field": "message_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 109,
+      "truncated_pct": 34.71
+    },
+    {
+      "family": "codebert",
+      "mode": "combined",
+      "representation": "prefix",
+      "field": "code_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 305,
+      "truncated_pct": 97.13
+    },
+    {
+      "family": "codebert",
+      "mode": "combined",
+      "representation": "hunk",
+      "field": "message_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 102,
+      "truncated_pct": 32.48
+    },
+    {
+      "family": "codebert",
+      "mode": "combined",
+      "representation": "hunk",
+      "field": "code_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 258,
+      "truncated_pct": 82.17
+    },
+    {
+      "family": "graphcodebert",
+      "mode": "code",
+      "representation": "prefix",
+      "field": "message_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 0,
+      "truncated_pct": 0.0
+    },
+    {
+      "family": "graphcodebert",
+      "mode": "code",
+      "representation": "prefix",
+      "field": "code_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 299,
+      "truncated_pct": 95.22
+    },
+    {
+      "family": "graphcodebert",
+      "mode": "code",
+      "representation": "hunk",
+      "field": "message_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 0,
+      "truncated_pct": 0.0
+    },
+    {
+      "family": "graphcodebert",
+      "mode": "code",
+      "representation": "hunk",
+      "field": "code_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 250,
+      "truncated_pct": 79.62
+    },
+    {
+      "family": "graphcodebert",
+      "mode": "combined",
+      "representation": "prefix",
+      "field": "message_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 109,
+      "truncated_pct": 34.71
+    },
+    {
+      "family": "graphcodebert",
+      "mode": "combined",
+      "representation": "prefix",
+      "field": "code_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 305,
+      "truncated_pct": 97.13
+    },
+    {
+      "family": "graphcodebert",
+      "mode": "combined",
+      "representation": "hunk",
+      "field": "message_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 102,
+      "truncated_pct": 32.48
+    },
+    {
+      "family": "graphcodebert",
+      "mode": "combined",
+      "representation": "hunk",
+      "field": "code_tokens_truncated",
+      "validation_n": 314,
+      "truncated_n": 258,
+      "truncated_pct": 82.17
+    }
+  ],
+  "positive_error_changes": [
+    {
+      "family": "codebert",
+      "mode": "code",
+      "recovered": 10,
+      "newly_missed": 13,
+      "missed_by_both": 38
+    },
+    {
+      "family": "codebert",
+      "mode": "combined",
+      "recovered": 13,
+      "newly_missed": 11,
+      "missed_by_both": 44
+    },
+    {
+      "family": "graphcodebert",
+      "mode": "code",
+      "recovered": 22,
+      "newly_missed": 13,
+      "missed_by_both": 35
+    },
+    {
+      "family": "graphcodebert",
+      "mode": "combined",
+      "recovered": 12,
+      "newly_missed": 3,
+      "missed_by_both": 41
+    }
+  ],
+  "limitations": [
+    "Truncation comparisons are descriptive, not causal.",
+    "Hunk selection can draw from full raw patches beyond the prefix byte window.",
+    "Single seed, curated CodeJIT negatives, exploratory validation results.",
+    "No held-out test accessed."
+  ]
+}

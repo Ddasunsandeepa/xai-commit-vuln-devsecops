@@ -1,0 +1,17 @@
+family,mode,representation,field,validation_n,truncated_n,truncated_pct
+codebert,code,prefix,message_tokens_truncated,314,0,0.0
+codebert,code,prefix,code_tokens_truncated,314,299,95.22
+codebert,code,hunk,message_tokens_truncated,314,0,0.0
+codebert,code,hunk,code_tokens_truncated,314,250,79.62
+codebert,combined,prefix,message_tokens_truncated,314,109,34.71
+codebert,combined,prefix,code_tokens_truncated,314,305,97.13
+codebert,combined,hunk,message_tokens_truncated,314,102,32.48
+codebert,combined,hunk,code_tokens_truncated,314,258,82.17
+graphcodebert,code,prefix,message_tokens_truncated,314,0,0.0
+graphcodebert,code,prefix,code_tokens_truncated,314,299,95.22
+graphcodebert,code,hunk,message_tokens_truncated,314,0,0.0
+graphcodebert,code,hunk,code_tokens_truncated,314,250,79.62
+graphcodebert,combined,prefix,message_tokens_truncated,314,109,34.71
+graphcodebert,combined,prefix,code_tokens_truncated,314,305,97.13
+graphcodebert,combined,hunk,message_tokens_truncated,314,102,32.48
+graphcodebert,combined,hunk,code_tokens_truncated,314,258,82.17

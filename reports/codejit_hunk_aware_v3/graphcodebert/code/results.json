@@ -1,0 +1,246 @@
+{
+  "experiment": "CodeJIT CodeBERT repository-disjoint validation-only",
+  "input_mode": "code",
+  "model_name": "microsoft/graphcodebert-base",
+  "data_audit": {
+    "train": 1263,
+    "val": 323,
+    "train_repositories": 326,
+    "val_repositories": 63,
+    "train_label_counts": {
+      "0": 632,
+      "1": 631
+    },
+    "val_label_counts": {
+      "0": 159,
+      "1": 164
+    },
+    "train_manifest_sha256": "22fe1a4a193865c47ab1276752d82f4c4b7ca65c9128882a363df938be124981",
+    "val_manifest_sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+    "max_patch_bytes": 32768,
+    "smoke_test": false,
+    "heldout_test_accessed": false
+  },
+  "selected_epoch": 2,
+  "threshold_tuned_on_validation": 0.12,
+  "validation_default_05": {
+    "n": 323,
+    "threshold": 0.5,
+    "accuracy": 0.653250773993808,
+    "balanced_accuracy": 0.6531676637521092,
+    "precision": 0.6585365853658537,
+    "recall": 0.6585365853658537,
+    "f1": 0.6585365853658537,
+    "macro_f1": 0.6531676637521092,
+    "roc_auc": 0.7135872066267833,
+    "pr_auc": 0.727393144691395,
+    "confusion_matrix": [
+      [
+        103,
+        56
+      ],
+      [
+        56,
+        108
+      ]
+    ]
+  },
+  "validation_tuned": {
+    "n": 323,
+    "threshold": 0.12,
+    "accuracy": 0.5727554179566563,
+    "balanced_accuracy": 0.5665171038502838,
+    "precision": 0.5445205479452054,
+    "recall": 0.9695121951219512,
+    "f1": 0.6973684210526315,
+    "macro_f1": 0.4855263157894737,
+    "roc_auc": 0.7135872066267833,
+    "pr_auc": 0.727393144691395,
+    "confusion_matrix": [
+      [
+        26,
+        133
+      ],
+      [
+        5,
+        159
+      ]
+    ]
+  },
+  "training_history": [
+    {
+      "epoch": 1,
+      "loss": 0.6563675158385989,
+      "tuned_threshold": 0.4,
+      "validation_tuned": {
+        "n": 323,
+        "threshold": 0.4,
+        "accuracy": 0.5882352941176471,
+        "balanced_accuracy": 0.5832949838932352,
+        "precision": 0.5584905660377358,
+        "recall": 0.9024390243902439,
+        "f1": 0.6899766899766899,
+        "macro_f1": 0.5385367320851191,
+        "roc_auc": 0.7202983586439637,
+        "pr_auc": 0.737903683047047,
+        "confusion_matrix": [
+          [
+            42,
+            117
+          ],
+          [
+            16,
+            148
+          ]
+        ]
+      },
+      "validation_default_05": {
+        "n": 323,
+        "threshold": 0.5,
+        "accuracy": 0.6068111455108359,
+        "balanced_accuracy": 0.6032175180242368,
+        "precision": 0.5780590717299579,
+        "recall": 0.8353658536585366,
+        "f1": 0.683291770573566,
+        "macro_f1": 0.5824622118173952,
+        "roc_auc": 0.7202983586439637,
+        "pr_auc": 0.737903683047047,
+        "confusion_matrix": [
+          [
+            59,
+            100
+          ],
+          [
+            27,
+            137
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 2,
+      "loss": 0.5748005507961859,
+      "tuned_threshold": 0.12,
+      "validation_tuned": {
+        "n": 323,
+        "threshold": 0.12,
+        "accuracy": 0.5727554179566563,
+        "balanced_accuracy": 0.5665171038502838,
+        "precision": 0.5445205479452054,
+        "recall": 0.9695121951219512,
+        "f1": 0.6973684210526315,
+        "macro_f1": 0.4855263157894737,
+        "roc_auc": 0.7135872066267833,
+        "pr_auc": 0.727393144691395,
+        "confusion_matrix": [
+          [
+            26,
+            133
+          ],
+          [
+            5,
+            159
+          ]
+        ]
+      },
+      "validation_default_05": {
+        "n": 323,
+        "threshold": 0.5,
+        "accuracy": 0.653250773993808,
+        "balanced_accuracy": 0.6531676637521092,
+        "precision": 0.6585365853658537,
+        "recall": 0.6585365853658537,
+        "f1": 0.6585365853658537,
+        "macro_f1": 0.6531676637521092,
+        "roc_auc": 0.7135872066267833,
+        "pr_auc": 0.727393144691395,
+        "confusion_matrix": [
+          [
+            103,
+            56
+          ],
+          [
+            56,
+            108
+          ]
+        ]
+      }
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5052471544735039,
+      "tuned_threshold": 0.06,
+      "validation_tuned": {
+        "n": 323,
+        "threshold": 0.06,
+        "accuracy": 0.5603715170278638,
+        "balanced_accuracy": 0.5536508666973462,
+        "precision": 0.5364238410596026,
+        "recall": 0.9878048780487805,
+        "f1": 0.6952789699570815,
+        "macro_f1": 0.4531950405340963,
+        "roc_auc": 0.71638671575395,
+        "pr_auc": 0.711700799454219,
+        "confusion_matrix": [
+          [
+            19,
+            140
+          ],
+          [
+            2,
+            162
+          ]
+        ]
+      },
+      "validation_default_05": {
+        "n": 323,
+        "threshold": 0.5,
+        "accuracy": 0.6625386996904025,
+        "balanced_accuracy": 0.6633686148182236,
+        "precision": 0.6896551724137931,
+        "recall": 0.6097560975609756,
+        "f1": 0.6472491909385113,
+        "macro_f1": 0.6619035272199976,
+        "roc_auc": 0.71638671575395,
+        "pr_auc": 0.711700799454219,
+        "confusion_matrix": [
+          [
+            114,
+            45
+          ],
+          [
+            64,
+            100
+          ]
+        ]
+      }
+    }
+  ],
+  "seconds": 76.08821487426758,
+  "config": {
+    "train": "reports/codejit_train_val_v3/train_manifest.csv",
+    "val": "reports/codejit_train_val_v3/val_manifest.csv",
+    "extraction": "reports/codejit_extraction_v1",
+    "out": "reports/codejit_hunk_aware_v3/graphcodebert",
+    "input_mode": "code",
+    "model_name": "microsoft/graphcodebert-base",
+    "max_patch_bytes": 32768,
+    "max_length": 256,
+    "message_budget": 64,
+    "batch_size": 4,
+    "grad_accum": 4,
+    "epochs": 3,
+    "patience": 2,
+    "learning_rate": 2e-05,
+    "seed": 42,
+    "smoke_test": false,
+    "check_data_only": false
+  },
+  "limitations": [
+    "Curated CodeJIT negatives do not represent ordinary CI commits.",
+    "No chronological split; repositories can share code/forks.",
+    "Patch prefix and tokenizer truncation may omit evidence.",
+    "Validation-based checkpoint/threshold selection is exploratory.",
+    "Held-out test cohort never accessed."
+  ]
+}

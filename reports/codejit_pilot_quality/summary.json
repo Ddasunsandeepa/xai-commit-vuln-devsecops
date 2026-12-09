@@ -1,0 +1,38 @@
+{
+  "source": "reports/codejit_pilot_200/pilot_commits.csv",
+  "rows": 200,
+  "status_counts": {
+    "ok": 195,
+    "failed": 5
+  },
+  "successful_rows": 195,
+  "successful_label_counts": {
+    "1": 99,
+    "0": 96
+  },
+  "unique_successful_repositories": 195,
+  "duplicate_repo_commit_pairs": 0,
+  "truncated_diffs": 11,
+  "missing_diff_headers": 0,
+  "repeated_patch_rows": 0,
+  "messages_mention_fix": 79,
+  "messages_mention_security": 39,
+  "diff_length_chars": {
+    "count": 195.0,
+    "mean": 16218.138461538461,
+    "std": 26883.041981166156,
+    "min": 301.0,
+    "50%": 3880.0,
+    "90%": 54058.19999999998,
+    "95%": 100000.0,
+    "99%": 100000.0,
+    "max": 100000.0
+  },
+  "notes": [
+    "Keyword flags are heuristic, not evidence of true vulnerability labels.",
+    "Truncated patches must be recovered before final dataset construction.",
+    "Git commit parent count and true merge status cannot be inferred reliably from this CSV.",
+    "Repository URLs and original label construction remain to be verified.",
+    "The pilot selection is not representative of the full CodeJIT population."
+  ]
+}

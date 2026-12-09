@@ -1,0 +1,19 @@
+{
+  "train": 64,
+  "val": 32,
+  "train_repositories": 23,
+  "val_repositories": 12,
+  "train_label_counts": {
+    "0": 33,
+    "1": 31
+  },
+  "val_label_counts": {
+    "0": 20,
+    "1": 12
+  },
+  "train_manifest_sha256": "22fe1a4a193865c47ab1276752d82f4c4b7ca65c9128882a363df938be124981",
+  "val_manifest_sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+  "max_patch_bytes": 32768,
+  "smoke_test": true,
+  "heldout_test_accessed": false
+}

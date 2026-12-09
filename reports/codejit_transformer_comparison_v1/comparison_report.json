@@ -1,0 +1,527 @@
+{
+  "scope": "validation only; frozen test never accessed",
+  "validation_commits": 314,
+  "repositories": 78,
+  "bootstrap": 2000,
+  "seed": 42,
+  "manifest_sha256": {
+    "train_manifest_sha256": "1ddfa6b4dd2e8dff7627ac8e725009d3a482284d9c0f1ec90915a2642d946b15",
+    "val_manifest_sha256": "b717de9ae17a1d154498a0a55a2d1c40a6f158b59bbcfdb58cc311d20762203f"
+  },
+  "source_file_sha256": {
+    "CodeBERT_message": {
+      "predictions": "df1f0b8c9eebb89e4a27ec17d0a5ef17968a96af615ef4f59ff267d036499aa4",
+      "coverage": "ada856256d8b4008ce5c7d905456ce728fcb9d9d5e1a80b347439de97635c58c",
+      "results": "e96a342d321ffa86ac9cbf93e0af3fd5a84d0029da869f04cc8b587d7510aeaf"
+    },
+    "CodeBERT_code": {
+      "predictions": "092e19494cd67c06c113e900e4562315dda052dfb4e75e8a8293c58766b48a9d",
+      "coverage": "3fbb1db083263a4a282b74372fc03c1b454845811bd0901e93cfec22997e9e2d",
+      "results": "8302c89edd9cb77dbd610ef3700f32f995c8c57a6c45fe9c4875e1c81aaadb05"
+    },
+    "CodeBERT_combined": {
+      "predictions": "6a84f49839038ad7a16e5b09943c540d1c0a2a81a3b70959f0f72180be82d3ec",
+      "coverage": "9f813ea98f5437194b577f67d08f3fa63cc70410bbbb10caa8ee09c8658e5d46",
+      "results": "42fd40afee5bd931f1907897da5b7057d19ade5475007d09742f3958dc15e3b6"
+    },
+    "GraphCodeBERT_message": {
+      "predictions": "15db591bf38dd008a0dd261fda0024a1eff4370588af1e2b621a94dde550d30c",
+      "coverage": "ada856256d8b4008ce5c7d905456ce728fcb9d9d5e1a80b347439de97635c58c",
+      "results": "dcc1282f338ea60cca872eded23a45765f4423c692479a3567eb25315569750a"
+    },
+    "GraphCodeBERT_code": {
+      "predictions": "4a2852d11b277cf66978baf570d02e51ffd197c98604fbea24a71d0055e10973",
+      "coverage": "3fbb1db083263a4a282b74372fc03c1b454845811bd0901e93cfec22997e9e2d",
+      "results": "888d746e161b2c4532f5ac2cf4eb7ba0b8eb6efaeb205f5ad2108a802a1b8009"
+    },
+    "GraphCodeBERT_combined": {
+      "predictions": "13e49e09a0578e009096302bd8f0403230b89da31a9c2f1066cc80ee9da27e56",
+      "coverage": "9f813ea98f5437194b577f67d08f3fa63cc70410bbbb10caa8ee09c8658e5d46",
+      "results": "2aa9d9fdde3ef539cf5f4ddfd04ea4d1af2e1d8a2336e577439710ea807a7e9f"
+    }
+  },
+  "metrics": {
+    "CodeBERT_message": {
+      "n": 314,
+      "accuracy": 0.7579617834394905,
+      "f1": 0.7342657342657343,
+      "confusion_matrix": [
+        [
+          133,
+          25
+        ],
+        [
+          51,
+          105
+        ]
+      ],
+      "roc_auc": 0.8186465433300877,
+      "pr_auc": 0.8438336507593522
+    },
+    "CodeBERT_code": {
+      "n": 314,
+      "accuracy": 0.6178343949044586,
+      "f1": 0.6428571428571429,
+      "confusion_matrix": [
+        [
+          86,
+          72
+        ],
+        [
+          48,
+          108
+        ]
+      ],
+      "roc_auc": 0.6698515092502433,
+      "pr_auc": 0.6936481236295776
+    },
+    "CodeBERT_combined": {
+      "n": 314,
+      "accuracy": 0.7515923566878981,
+      "f1": 0.717391304347826,
+      "confusion_matrix": [
+        [
+          137,
+          21
+        ],
+        [
+          57,
+          99
+        ]
+      ],
+      "roc_auc": 0.8126014281077573,
+      "pr_auc": 0.8374550747406837
+    },
+    "GraphCodeBERT_message": {
+      "n": 314,
+      "accuracy": 0.7643312101910829,
+      "f1": 0.75,
+      "confusion_matrix": [
+        [
+          129,
+          29
+        ],
+        [
+          45,
+          111
+        ]
+      ],
+      "roc_auc": 0.8342259006815969,
+      "pr_auc": 0.8548139978587028
+    },
+    "GraphCodeBERT_code": {
+      "n": 314,
+      "accuracy": 0.6178343949044586,
+      "f1": 0.6226415094339622,
+      "confusion_matrix": [
+        [
+          95,
+          63
+        ],
+        [
+          57,
+          99
+        ]
+      ],
+      "roc_auc": 0.6585929892891919,
+      "pr_auc": 0.6721644765284214
+    },
+    "GraphCodeBERT_combined": {
+      "n": 314,
+      "accuracy": 0.7452229299363057,
+      "f1": 0.7202797202797203,
+      "confusion_matrix": [
+        [
+          131,
+          27
+        ],
+        [
+          53,
+          103
+        ]
+      ],
+      "roc_auc": 0.823271665043817,
+      "pr_auc": 0.8370651879585723
+    }
+  },
+  "coverage": [
+    {
+      "model": "CodeBERT",
+      "mode": "message",
+      "subset": "train",
+      "n": 1272,
+      "message_truncated_n": 59,
+      "message_truncated_rate": 0.046383647798742135,
+      "code_truncated_n": 0,
+      "code_truncated_rate": 0.0,
+      "at_max_length_n": 61
+    },
+    {
+      "model": "CodeBERT",
+      "mode": "message",
+      "subset": "val",
+      "n": 314,
+      "message_truncated_n": 10,
+      "message_truncated_rate": 0.03184713375796178,
+      "code_truncated_n": 0,
+      "code_truncated_rate": 0.0,
+      "at_max_length_n": 10
+    },
+    {
+      "model": "CodeBERT",
+      "mode": "code",
+      "subset": "train",
+      "n": 1272,
+      "message_truncated_n": 0,
+      "message_truncated_rate": 0.0,
+      "code_truncated_n": 1186,
+      "code_truncated_rate": 0.9323899371069182,
+      "at_max_length_n": 1186
+    },
+    {
+      "model": "CodeBERT",
+      "mode": "code",
+      "subset": "val",
+      "n": 314,
+      "message_truncated_n": 0,
+      "message_truncated_rate": 0.0,
+      "code_truncated_n": 299,
+      "code_truncated_rate": 0.9522292993630573,
+      "at_max_length_n": 300
+    },
+    {
+      "model": "CodeBERT",
+      "mode": "combined",
+      "subset": "train",
+      "n": 1272,
+      "message_truncated_n": 506,
+      "message_truncated_rate": 0.3977987421383648,
+      "code_truncated_n": 1234,
+      "code_truncated_rate": 0.970125786163522,
+      "at_max_length_n": 1241
+    },
+    {
+      "model": "CodeBERT",
+      "mode": "combined",
+      "subset": "val",
+      "n": 314,
+      "message_truncated_n": 109,
+      "message_truncated_rate": 0.3471337579617834,
+      "code_truncated_n": 305,
+      "code_truncated_rate": 0.9713375796178344,
+      "at_max_length_n": 305
+    },
+    {
+      "model": "GraphCodeBERT",
+      "mode": "message",
+      "subset": "train",
+      "n": 1272,
+      "message_truncated_n": 59,
+      "message_truncated_rate": 0.046383647798742135,
+      "code_truncated_n": 0,
+      "code_truncated_rate": 0.0,
+      "at_max_length_n": 61
+    },
+    {
+      "model": "GraphCodeBERT",
+      "mode": "message",
+      "subset": "val",
+      "n": 314,
+      "message_truncated_n": 10,
+      "message_truncated_rate": 0.03184713375796178,
+      "code_truncated_n": 0,
+      "code_truncated_rate": 0.0,
+      "at_max_length_n": 10
+    },
+    {
+      "model": "GraphCodeBERT",
+      "mode": "code",
+      "subset": "train",
+      "n": 1272,
+      "message_truncated_n": 0,
+      "message_truncated_rate": 0.0,
+      "code_truncated_n": 1186,
+      "code_truncated_rate": 0.9323899371069182,
+      "at_max_length_n": 1186
+    },
+    {
+      "model": "GraphCodeBERT",
+      "mode": "code",
+      "subset": "val",
+      "n": 314,
+      "message_truncated_n": 0,
+      "message_truncated_rate": 0.0,
+      "code_truncated_n": 299,
+      "code_truncated_rate": 0.9522292993630573,
+      "at_max_length_n": 300
+    },
+    {
+      "model": "GraphCodeBERT",
+      "mode": "combined",
+      "subset": "train",
+      "n": 1272,
+      "message_truncated_n": 506,
+      "message_truncated_rate": 0.3977987421383648,
+      "code_truncated_n": 1234,
+      "code_truncated_rate": 0.970125786163522,
+      "at_max_length_n": 1241
+    },
+    {
+      "model": "GraphCodeBERT",
+      "mode": "combined",
+      "subset": "val",
+      "n": 314,
+      "message_truncated_n": 109,
+      "message_truncated_rate": 0.3471337579617834,
+      "code_truncated_n": 305,
+      "code_truncated_rate": 0.9713375796178344,
+      "at_max_length_n": 305
+    }
+  ],
+  "pairs": {
+    "GraphCodeBERT_message_vs_CodeBERT_message": {
+      "mcnemar_exact_p": 0.8714146793645341,
+      "differences": {
+        "f1": 0.01573426573426573,
+        "roc_auc": 0.015579357351509171,
+        "pr_auc": 0.010980347099350585
+      },
+      "cluster_bootstrap_95ci": {
+        "f1": [
+          -0.0245600743469047,
+          0.052917110961117265
+        ],
+        "roc_auc": [
+          -0.008220171227792509,
+          0.03855368102581076
+        ],
+        "pr_auc": [
+          -0.012633975759668837,
+          0.034577588460235974
+        ]
+      },
+      "discordant": [
+        20,
+        18
+      ]
+    },
+    "GraphCodeBERT_code_vs_CodeBERT_code": {
+      "mcnemar_exact_p": 1.0,
+      "differences": {
+        "f1": -0.020215633423180668,
+        "roc_auc": -0.011258519961051427,
+        "pr_auc": -0.021483647101156245
+      },
+      "cluster_bootstrap_95ci": {
+        "f1": [
+          -0.06209667048152511,
+          0.016239807264640416
+        ],
+        "roc_auc": [
+          -0.057131303032893474,
+          0.02502785812122375
+        ],
+        "pr_auc": [
+          -0.08208092336437557,
+          0.031402818272784155
+        ]
+      },
+      "discordant": [
+        20,
+        20
+      ]
+    },
+    "GraphCodeBERT_combined_vs_CodeBERT_combined": {
+      "mcnemar_exact_p": 0.880395821280672,
+      "differences": {
+        "f1": 0.0028884159318942615,
+        "roc_auc": 0.01067023693605973,
+        "pr_auc": -0.0003898867821113816
+      },
+      "cluster_bootstrap_95ci": {
+        "f1": [
+          -0.044647556638487976,
+          0.0450988593635653
+        ],
+        "roc_auc": [
+          -0.012514800639239808,
+          0.03423334729868042
+        ],
+        "pr_auc": [
+          -0.024508847517664863,
+          0.026917666852038287
+        ]
+      },
+      "discordant": [
+        21,
+        23
+      ]
+    },
+    "CodeBERT_message_vs_CodeBERT_code": {
+      "mcnemar_exact_p": 5.400450526905096e-05,
+      "differences": {
+        "f1": 0.09140859140859137,
+        "roc_auc": 0.1487950340798444,
+        "pr_auc": 0.15018552712977462
+      },
+      "cluster_bootstrap_95ci": {
+        "f1": [
+          0.01955891110486524,
+          0.16965017142183825
+        ],
+        "roc_auc": [
+          0.08206678376129635,
+          0.20716855279728505
+        ],
+        "pr_auc": [
+          0.08061026057028878,
+          0.2092881064243439
+        ]
+      },
+      "discordant": [
+        80,
+        36
+      ]
+    },
+    "CodeBERT_message_vs_CodeBERT_combined": {
+      "mcnemar_exact_p": 0.8956832138895906,
+      "differences": {
+        "f1": 0.016874429917908218,
+        "roc_auc": 0.006045115222330422,
+        "pr_auc": 0.006378576018668536
+      },
+      "cluster_bootstrap_95ci": {
+        "f1": [
+          -0.04259907115661714,
+          0.07393477688646614
+        ],
+        "roc_auc": [
+          -0.029039389656255167,
+          0.03946114430201729
+        ],
+        "pr_auc": [
+          -0.024786747190475404,
+          0.038106946207275526
+        ]
+      },
+      "discordant": [
+        30,
+        28
+      ]
+    },
+    "CodeBERT_code_vs_CodeBERT_combined": {
+      "mcnemar_exact_p": 6.544227331170813e-06,
+      "differences": {
+        "f1": -0.07453416149068315,
+        "roc_auc": -0.14274991885751398,
+        "pr_auc": -0.14380695111110608
+      },
+      "cluster_bootstrap_95ci": {
+        "f1": [
+          -0.12462584209856443,
+          -0.027723716779702118
+        ],
+        "roc_auc": [
+          -0.1822854379357199,
+          -0.09746457246406236
+        ],
+        "pr_auc": [
+          -0.18698333715359414,
+          -0.08902354519626819
+        ]
+      },
+      "discordant": [
+        22,
+        64
+      ]
+    },
+    "GraphCodeBERT_message_vs_GraphCodeBERT_code": {
+      "mcnemar_exact_p": 7.366510614966003e-06,
+      "differences": {
+        "f1": 0.12735849056603776,
+        "roc_auc": 0.175632911392405,
+        "pr_auc": 0.18264952133028145
+      },
+      "cluster_bootstrap_95ci": {
+        "f1": [
+          0.05860226119964111,
+          0.2004438748828216
+        ],
+        "roc_auc": [
+          0.09706648496848713,
+          0.2481850661461593
+        ],
+        "pr_auc": [
+          0.09770523740623228,
+          0.25709691803990514
+        ]
+      },
+      "discordant": [
+        75,
+        29
+      ]
+    },
+    "GraphCodeBERT_message_vs_GraphCodeBERT_combined": {
+      "mcnemar_exact_p": 0.4050322461407632,
+      "differences": {
+        "f1": 0.029720279720279685,
+        "roc_auc": 0.010954235637779863,
+        "pr_auc": 0.017748809900130502
+      },
+      "cluster_bootstrap_95ci": {
+        "f1": [
+          -0.006385460516178515,
+          0.07069021002710026
+        ],
+        "roc_auc": [
+          -0.02204792843387294,
+          0.04079884487493185
+        ],
+        "pr_auc": [
+          -0.01805097101161194,
+          0.05096798764839648
+        ]
+      },
+      "discordant": [
+        21,
+        15
+      ]
+    },
+    "GraphCodeBERT_code_vs_GraphCodeBERT_combined": {
+      "mcnemar_exact_p": 4.496432091968554e-05,
+      "differences": {
+        "f1": -0.09763821084575808,
+        "roc_auc": -0.16467867575462514,
+        "pr_auc": -0.16490071143015095
+      },
+      "cluster_bootstrap_95ci": {
+        "f1": [
+          -0.15639667225698534,
+          -0.03959115540220276
+        ],
+        "roc_auc": [
+          -0.2232332595617711,
+          -0.10473990969136872
+        ],
+        "pr_auc": [
+          -0.23593499161174075,
+          -0.08951441854516909
+        ]
+      },
+      "discordant": [
+        27,
+        67
+      ]
+    }
+  },
+  "false_negatives_all_six": 19,
+  "limitations": [
+    "Single-seed results; checkpoint selection and tuned thresholds used validation labels.",
+    "Paired repository bootstrap intervals are exploratory, conditional on observed repositories and do not account for training variability.",
+    "Nine paired comparisons are exploratory; no multiplicity adjustment was performed.",
+    "GraphCodeBERT used as a sequence classifier without explicit data-flow graph inputs.",
+    "Heavy code truncation is descriptive; it does not establish a causal effect on predictive performance.",
+    "Curated CodeJIT negative commits are not representative of real CI/CD benign commits.",
+    "No held-out test data accessed."
+  ]
+}
