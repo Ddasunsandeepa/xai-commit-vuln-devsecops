@@ -1,6 +1,7 @@
 repo,commit_id,label,fold,message_only_prediction,message_only_probability,message_only_correct,code_only_prediction,code_only_probability,code_only_correct,message_plus_code_prediction,message_plus_code_probability,message_plus_code_correct,combined_only_correct,combined_only_wrong,mentions_fix,mentions_security,message_length,diff_length
-domoticz___domoticz,cc83cf857107adc4d3154c4537299a23277e732c,1,1,0,0.4794416881159458,False,0,0.4869966729198369,False,1,0.5196167453977212,True,True,False,False,False,41,999
-jktjkt___trojita,25fffa3e25cbad85bbca804193ad336b090a9ce1,0,3,1,0.5207460721069371,False,1,0.5049048008349989,False,0,0.4382140405626134,True,True,False,False,True,544,2913
-mariadb-corporation___mariadb-connector-c,1218ffac1a9adefd6428e68b6154bc54a04343aa,1,4,0,0.42449129406943,False,0,0.4949805354255582,False,1,0.5190451947382324,True,True,False,True,True,390,20845
-stoth68000___media-tree,065e1477d277174242e73e7334c717b840d0693f,1,2,0,0.4688262044045784,False,0,0.4914205850783806,False,1,0.5123544581285179,True,True,False,True,False,4000,14850
-torproject___tor,79b59a2dfcb68897ee89d98587d09e55f07e68d7,0,2,1,0.5033077397431548,False,1,0.5559834522937098,False,0,0.4704771749578126,True,True,False,True,False,556,3880
+domoticz___domoticz,cc83cf857107adc4d3154c4537299a23277e732c,1,1,0,0.4875680116415571,False,0,0.4585921293791938,False,1,0.5033520221455465,True,True,False,False,False,41,999
+jasper-software___jasper,41f214b121b837fa30d9ca5f2430212110f5cd9b,0,0,1,0.5840415025654822,False,1,0.5023208394854423,False,0,0.4861843800859623,True,True,False,True,True,524,2270
+jktjkt___trojita,25fffa3e25cbad85bbca804193ad336b090a9ce1,0,3,1,0.5444772180856388,False,1,0.501555413037657,False,0,0.4433656046745394,True,True,False,False,True,544,2913
+libjxl___libjxl,131592184e806fcd517a1f1395028b787c740954,1,2,0,0.417985679372274,False,0,0.4488277088569489,False,1,0.5190502701408012,True,True,False,False,False,149,7224
+lora-net___loramac-node,3e9d56f694a058d1bed9e426657114bc57de1654,1,3,0,0.4515968671548163,False,0,0.4973801097761015,False,1,0.5111794419339295,True,True,False,False,False,53,77048
+torproject___tor,79b59a2dfcb68897ee89d98587d09e55f07e68d7,0,0,1,0.5017004462115845,False,1,0.5011533487298652,False,0,0.4496683025618155,True,True,False,True,False,556,3880
