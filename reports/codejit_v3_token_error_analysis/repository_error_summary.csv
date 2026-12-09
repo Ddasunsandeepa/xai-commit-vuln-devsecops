@@ -3,7 +3,7 @@ codebert_message,aawc___unrar,2,1,1,0,0
 codebert_message,academysoftwarefoundation___openexr,7,3,2,1,0
 codebert_message,acassen___keepalived,2,0,0,0,1
 codebert_message,apache___httpd,3,0,0,0,0
-codebert_message,arangodb___arangodb,3,1,1,0,0
+codebert_message,arangodb___arangodb,3,0,0,0,0
 codebert_message,ardour___ardour,2,0,0,0,0
 codebert_message,attorneyonline___akashi,2,0,0,0,0
 codebert_message,bittorrent___bootstrap-dht,3,0,0,0,0
@@ -45,8 +45,8 @@ codebert_message,op-tee___optee_os,9,2,0,2,2
 codebert_message,opensips___opensips,2,0,0,0,0
 codebert_message,openssh___openssh-portable,1,0,0,0,0
 codebert_message,opensuse___libsolv,1,1,0,1,0
-codebert_message,platform___external___libavc,29,7,0,7,0
-codebert_message,platform___frameworks___av,30,10,0,10,0
+codebert_message,platform___external___libavc,29,8,1,7,0
+codebert_message,platform___frameworks___av,30,11,0,11,0
 codebert_message,plutinosoft___platinum,1,0,0,0,0
 codebert_message,pornel___pngquant,1,0,0,0,0
 codebert_message,postgres___postgres,4,0,0,0,1
@@ -250,7 +250,7 @@ graphcodebert_message,rsyslog___rsyslog,1,0,0,0,0
 graphcodebert_message,saschahauer___barebox,4,2,2,0,0
 graphcodebert_message,snapcore___snapd,2,1,1,0,0
 graphcodebert_message,sqlite___sqlite,19,7,1,6,0
-graphcodebert_message,tensorflow___tensorflow,27,6,4,2,1
+graphcodebert_message,tensorflow___tensorflow,27,7,5,2,1
 graphcodebert_code,aawc___unrar,2,2,1,1,2
 graphcodebert_code,academysoftwarefoundation___openexr,7,2,0,2,6
 graphcodebert_code,acassen___keepalived,2,1,1,0,2
