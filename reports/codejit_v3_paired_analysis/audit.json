@@ -12,7 +12,7 @@
   "prediction_sources": {
     "codebert_message": {
       "path": "reports/codejit_codebert_v3/message/message/validation_predictions.csv",
-      "sha256": "7a1718f6e308a081fbb5e3df8ae6483581ccbc292f2b8220228dc270d0272348"
+      "sha256": "c60f654dbe3eda78900f2e17641f018ad449a7c522d6a056c2ee5b95b8d1b2a5"
     },
     "codebert_code": {
       "path": "reports/codejit_codebert_v3/code/code/validation_predictions.csv",
@@ -20,19 +20,19 @@
     },
     "codebert_combined": {
       "path": "reports/codejit_codebert_v3/combined/combined/validation_predictions.csv",
-      "sha256": "685ad6788bc81e40e36480e967666f33d059cb233eee2852d02b8e1400eb26c9"
+      "sha256": "4ef08c34a4309585ddcc27e0a4e28c6b578e3b1b525a94bb00a5d2f2a14c5b8b"
     },
     "graphcodebert_message": {
       "path": "reports/codejit_graphcodebert_v3/message/message/validation_predictions.csv",
-      "sha256": "b59634baaafab113f648439df014cf417c0b1850bd7bb462eb8da27f86b08290"
+      "sha256": "d4a47322138febb4a60537dd96eeb5c519a22a03ec9575281a2aeb6404a57835"
     },
     "graphcodebert_code": {
       "path": "reports/codejit_graphcodebert_v3/code/code/validation_predictions.csv",
-      "sha256": "4cc0905bca894fa9f97f709d83eed9d387b8e91d02fc5947a64c0c2894430bc5"
+      "sha256": "997c2515352ceb26088a9f08c3f1d815bed678ec400586ea29f23683b94416d4"
     },
     "graphcodebert_combined": {
       "path": "reports/codejit_graphcodebert_v3/combined/combined/validation_predictions.csv",
-      "sha256": "cb8e34a86167b62a779e1728c8355b26d4917c0a7b6fb6d15e8b3a6e7f3df998"
+      "sha256": "bc72aac62b1b3b2597e1b4340b49d681e124b64fc73755692ce7bf333d22da71"
     }
   },
   "bootstrap_method": "repository cluster bootstrap; percentile 95% confidence interval",

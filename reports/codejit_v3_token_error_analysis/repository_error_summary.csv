@@ -3,7 +3,7 @@ codebert_message,aawc___unrar,2,1,1,0,0
 codebert_message,academysoftwarefoundation___openexr,7,3,2,1,0
 codebert_message,acassen___keepalived,2,0,0,0,1
 codebert_message,apache___httpd,3,0,0,0,0
-codebert_message,arangodb___arangodb,3,1,1,0,0
+codebert_message,arangodb___arangodb,3,0,0,0,0
 codebert_message,ardour___ardour,2,0,0,0,0
 codebert_message,attorneyonline___akashi,2,0,0,0,0
 codebert_message,bittorrent___bootstrap-dht,3,0,0,0,0
@@ -39,13 +39,13 @@ codebert_message,mkj___dropbear,2,0,0,0,0
 codebert_message,mumble-voip___mumble,2,1,1,0,0
 codebert_message,nanopb___nanopb,1,0,0,0,0
 codebert_message,neoraider___fastd,2,0,0,0,0
-codebert_message,ntop___ndpi,16,4,1,3,0
+codebert_message,ntop___ndpi,16,5,1,4,0
 codebert_message,oisf___suricata,11,0,0,0,2
 codebert_message,op-tee___optee_os,9,2,0,2,2
 codebert_message,opensips___opensips,2,0,0,0,0
 codebert_message,openssh___openssh-portable,1,0,0,0,0
 codebert_message,opensuse___libsolv,1,1,0,1,0
-codebert_message,platform___external___libavc,29,7,0,7,0
+codebert_message,platform___external___libavc,29,8,1,7,0
 codebert_message,platform___frameworks___av,30,10,0,10,0
 codebert_message,plutinosoft___platinum,1,0,0,0,0
 codebert_message,pornel___pngquant,1,0,0,0,0
@@ -60,7 +60,7 @@ codebert_message,relic-toolkit___relic,2,0,0,0,0
 codebert_message,rsyslog___rsyslog,1,0,0,0,0
 codebert_message,saschahauer___barebox,4,2,2,0,0
 codebert_message,snapcore___snapd,2,1,1,0,0
-codebert_message,sqlite___sqlite,19,7,0,7,0
+codebert_message,sqlite___sqlite,19,6,0,6,0
 codebert_message,tensorflow___tensorflow,27,9,2,7,1
 codebert_code,aawc___unrar,2,1,0,1,2
 codebert_code,academysoftwarefoundation___openexr,7,1,0,1,6
@@ -206,7 +206,7 @@ graphcodebert_message,freeradius___pam_radius,1,0,0,0,0
 graphcodebert_message,freifunk-gluon___ecdsautils,2,0,0,0,0
 graphcodebert_message,fuzzard___xbmc,1,1,1,0,0
 graphcodebert_message,fwdillema___totd,1,1,1,0,0
-graphcodebert_message,inspircd___inspircd,11,2,1,1,0
+graphcodebert_message,inspircd___inspircd,11,2,2,0,0
 graphcodebert_message,iortcw___iortcw,2,2,2,0,0
 graphcodebert_message,jeromerobert___k4dirstat,2,2,1,1,0
 graphcodebert_message,jmacd___xdelta-devel,2,0,0,0,0
@@ -214,9 +214,9 @@ graphcodebert_message,jpirko___libndp,4,0,0,0,0
 graphcodebert_message,jsummers___imageworsener,7,1,0,1,0
 graphcodebert_message,karelzak___util-linux,5,0,0,0,1
 graphcodebert_message,keepkey___keepkey-firmware,3,0,0,0,0
-graphcodebert_message,latchset___mod_auth_mellon,2,1,0,1,0
+graphcodebert_message,latchset___mod_auth_mellon,2,0,0,0,0
 graphcodebert_message,libgd___libgd,20,6,1,5,0
-graphcodebert_message,libimobiledevice___libusbmuxd,2,0,0,0,0
+graphcodebert_message,libimobiledevice___libusbmuxd,2,1,1,0,0
 graphcodebert_message,libjxl___libjxl,2,0,0,0,0
 graphcodebert_message,libxmljs___libxmljs,1,0,0,0,0
 graphcodebert_message,linuxdeepin___deepin-clone,1,0,0,0,0
@@ -234,8 +234,8 @@ graphcodebert_message,op-tee___optee_os,9,2,0,2,2
 graphcodebert_message,opensips___opensips,2,0,0,0,0
 graphcodebert_message,openssh___openssh-portable,1,0,0,0,0
 graphcodebert_message,opensuse___libsolv,1,0,0,0,0
-graphcodebert_message,platform___external___libavc,29,13,6,7,0
-graphcodebert_message,platform___frameworks___av,30,8,1,7,0
+graphcodebert_message,platform___external___libavc,29,12,5,7,0
+graphcodebert_message,platform___frameworks___av,30,7,0,7,0
 graphcodebert_message,plutinosoft___platinum,1,0,0,0,0
 graphcodebert_message,pornel___pngquant,1,0,0,0,0
 graphcodebert_message,postgres___postgres,4,0,0,0,1
@@ -250,7 +250,7 @@ graphcodebert_message,rsyslog___rsyslog,1,0,0,0,0
 graphcodebert_message,saschahauer___barebox,4,2,2,0,0
 graphcodebert_message,snapcore___snapd,2,1,1,0,0
 graphcodebert_message,sqlite___sqlite,19,7,1,6,0
-graphcodebert_message,tensorflow___tensorflow,27,6,4,2,1
+graphcodebert_message,tensorflow___tensorflow,27,7,5,2,1
 graphcodebert_code,aawc___unrar,2,2,1,1,2
 graphcodebert_code,academysoftwarefoundation___openexr,7,2,0,2,6
 graphcodebert_code,acassen___keepalived,2,1,1,0,2
