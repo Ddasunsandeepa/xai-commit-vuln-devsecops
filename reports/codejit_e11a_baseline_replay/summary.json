@@ -1,0 +1,77 @@
+{
+  "experiment": "E11-A",
+  "created_at": "2026-12-09T06:52:23.596517+00:00",
+  "git_head": "cb86c5e7ca9bee0d4c964146d85c29ae049b657b",
+  "cohort": "development_validation",
+  "validation_rows": 323,
+  "validation_repositories": 63,
+  "configuration": {
+    "model": "GraphCodeBERT-v3-code",
+    "max_length": 256,
+    "message_budget": 64,
+    "max_patch_bytes": 32768,
+    "batch_size": 4,
+    "threshold": 0.5,
+    "precision": "float32",
+    "training": false,
+    "probability_tolerance": 0.0001
+  },
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "gpu": "Tesla T4",
+    "cuda": "12.8"
+  },
+  "provenance": {
+    "val_manifest_sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+    "frozen_predictions_sha256": "4cc0905bca894fa9f97f709d83eed9d387b8e91d02fc5947a64c0c2894430bc5",
+    "checkpoint_config_sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+    "checkpoint_weights_sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7"
+  },
+  "implementation_hashes": {
+    "experiment_script": "3d0385297761075c8f00efcc26dd0813d5a3518fd3e3a657188ce47b7d5622c1",
+    "original_token_builder": "ed48b8c4341f5c7dd43fdfe489995a6842e7a34f5cdadde0bd6e3a5b7c1d6b8e",
+    "original_patch_loader": "d19c5a05b0927298c08d82c05ea7259bcd29a30996c8b4970bc0af72d7b4a3f7",
+    "tokenizer_json": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+    "tokenizer_config": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+  },
+  "historical_metrics": {
+    "accuracy": 0.6718266253869969,
+    "precision": 0.7265625,
+    "recall": 0.5670731707317073,
+    "f1": 0.636986301369863,
+    "mcc": 0.3546188471730845,
+    "roc_auc": 0.7207202024850439,
+    "pr_auc_average_precision": 0.7398613568089939,
+    "tn": 124,
+    "fp": 35,
+    "fn": 71,
+    "tp": 93
+  },
+  "replay_metrics": {
+    "accuracy": 0.6718266253869969,
+    "precision": 0.7265625,
+    "recall": 0.5670731707317073,
+    "f1": 0.636986301369863,
+    "mcc": 0.3546188471730845,
+    "roc_auc": 0.7207393772050928,
+    "pr_auc_average_precision": 0.7399407953322126,
+    "tn": 124,
+    "fp": 35,
+    "fn": 71,
+    "tp": 93
+  },
+  "replay_comparison": {
+    "prediction_agreement": 1.0,
+    "prediction_disagreements": 0,
+    "mean_absolute_difference": 9.622316426905444e-05,
+    "max_absolute_difference": 0.0006083846092224121,
+    "replay_pass": false
+  },
+  "runtime": {
+    "inference_seconds": 4.448301188000187,
+    "mean_ms_per_commit": 13.771830303406151,
+    "peak_gpu_allocated_mb": 519.75048828125
+  },
+  "heldout_test_accessed": false
+}
