@@ -1,0 +1,95 @@
+{
+  "input": "/kaggle/working/xai-commit-vuln-devsecops/data/raw/jit_candidate/CodeJIT/Data/CodeJIT_Dataset_Commit_Hash.csv",
+  "source_url": "https://github.com/ttrangnguyen/CodeJIT",
+  "sha256": "d5b07fac7399dce2aba10406c3033cb9bd004e5c3d32c4f5d3f1f6626712fa1f",
+  "rows": 20274,
+  "columns": [
+    "commit_id",
+    "commit_date",
+    "repo",
+    "label"
+  ],
+  "candidate_columns": {
+    "commit": "commit_id",
+    "project": "repo",
+    "label": "label",
+    "diff": null,
+    "message": null,
+    "time": "commit_date",
+    "before_code": null,
+    "after_code": null,
+    "cve": null,
+    "cwe": null
+  },
+  "missing_fraction": {
+    "commit_id": 0.0,
+    "commit_date": 0.0,
+    "repo": 0.0,
+    "label": 0.0
+  },
+  "unique_counts": {
+    "commit_id": 20274,
+    "commit_date": 17607,
+    "repo": 506,
+    "label": 2
+  },
+  "label_distribution": {
+    "0": 11299,
+    "1": 8975
+  },
+  "warnings": [
+    "Repeated commits may be legitimate file/function records; inspect unit of analysis.",
+    "No obvious diff/patch column: transformer commit-input construction may require git extraction.",
+    "Column names cannot establish label semantics. Read the original dataset paper and construction code.",
+    "Do not train or merge datasets until prediction unit, label meaning, and feature availability are verified."
+  ],
+  "label_top_values": {
+    "0": 11299,
+    "1": 8975
+  },
+  "project_top_values": {
+    "ffmpeg___ffmpeg": 7911,
+    "qemu___qemu": 6723,
+    "torvalds___linux": 1563,
+    "chromium___chromium": 811,
+    "tensorflow___tensorflow": 413,
+    "platform___frameworks___av": 184,
+    "imagemagick___imagemagick": 147,
+    "gpac___gpac": 126,
+    "radareorg___radare2": 75,
+    "radare___radare2": 62,
+    "facebook___hhvm": 59,
+    "php___php-src": 56,
+    "freerdp___freerdp": 44,
+    "openssl___openssl": 35,
+    "uclouvain___openjpeg": 32,
+    "platform___external___libavc": 31,
+    "mdadams___jasper": 30,
+    "sqlite___sqlite": 29,
+    "platform___frameworks___native": 29,
+    "google___asylo": 28
+  },
+  "commit_top_values": {
+    "cdd5cc12ba8cf0c068da319370bdd3ba45eaf7ac": 1,
+    "c5759e7b76f5bf844be6c6641cc1b356bbc83869": 1,
+    "a351091921c8b7d73a7193eaa56933f16c5dfb7f": 1,
+    "c5d72beaab1cbbbe68271f4bc4b6670d69985157": 1,
+    "3a849c0c4e42a613f12485a7c5572cea89ab5e19": 1,
+    "1a1f5e26a4309480d88598913f9eebf9e9cba8ca": 1,
+    "0ff832d31470471803b175cfff4e40c1b08ee779": 1,
+    "6c573e7f33380e60b583294e9ec5d68ae351c3cf": 1,
+    "dec3089ff88fe7ada77058dca6ed3ad88c18ee16": 1,
+    "50ee8130fb4cd4ef1af7682a2c85dd99cb99424e": 1,
+    "1d66c8a345b7650ce9994efe6bf07e53000442b0": 1,
+    "96b638672430b84b0739028c84aa233768fc4b28": 1,
+    "8939398b82006ba1fec4ed491339fc075f43fc7c": 1,
+    "2f948bdc09aa346616852a421ce1af2e03b39997": 1,
+    "4f2c1ddd3e3b81d2d5146b883115371f1cada9f9": 1,
+    "d6e2f6f128cef4c21cb80941ae674c9842681aa7": 1,
+    "da7e73871082aa09d2fcddb8c87a432a31003302": 1,
+    "3c1b60cfa62d39e5fff5a53a5bc53dae189e740e": 1,
+    "09aaa1602f9381c0e0fb539390b1793e51bdfc7b": 1,
+    "1e53537fdaa4657d11f130a0f2673fcfb1956381": 1
+  },
+  "duplicate_commit_rows": 0
+}

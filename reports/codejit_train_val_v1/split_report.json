@@ -1,0 +1,55 @@
+{
+  "status": "validated",
+  "seed": 42,
+  "algorithm": "GroupShuffleSplit, best of candidate splits by size and label prevalence",
+  "candidates_evaluated": 3000,
+  "requested_val_fraction": 0.2,
+  "actual_val_fraction": 0.19987468671679198,
+  "max_size_deviation": 0.05,
+  "source": {
+    "manifest": "reports/codejit_cohort_v1/cohort_manifest.csv",
+    "manifest_sha256": "bbc366fe19aa1311f382b68a0378c6500f66ff6c7baf819f54c6c60e64cd87f3",
+    "verified_manifest": "reports/codejit_training_audit_v3/verified_training_manifest.csv",
+    "verified_manifest_sha256": "0ff0f39852a6a791038312e38f7bd9c5d714f20505342d8c78412c7924b59adb",
+    "audit_summary": "reports/codejit_training_audit_v3/audit_summary.json",
+    "audit_summary_sha256": "75a7b245f332d9df770d0ed6ac6d23e718ef66e89002dd5c5b05f26513025764"
+  },
+  "verified_records": 1596,
+  "verified_repositories": 389,
+  "train": {
+    "commits": 1277,
+    "repositories": 311,
+    "label0": 634,
+    "label1": 643,
+    "positive_fraction": 0.5035238841033672
+  },
+  "val": {
+    "commits": 319,
+    "repositories": 78,
+    "label0": 158,
+    "label1": 161,
+    "positive_fraction": 0.5047021943573667
+  },
+  "frozen_test": {
+    "commits_in_cohort_manifest": 385,
+    "repositories": 100,
+    "patches_not_read": true
+  },
+  "checks": {
+    "train_val_repo_overlap": 0,
+    "train_test_repo_overlap": 0,
+    "val_test_repo_overlap": 0,
+    "integrity_issues_in_verified_input": 0
+  },
+  "outputs": {
+    "assignments_sha256": "c36913160c8efa54c26ac3474893b22605b7fab84d0815a5c7a0b79afceeef4e",
+    "train_sha256": "b6b1743ef2ce8ad000ae49395edf67b4828e5afb423037786c911d7b88ad1802",
+    "val_sha256": "96d94bb4e77ee3cb7fbab8616da4a169680699aab3f784b19dbdf973a307594b"
+  },
+  "limitations": [
+    "Group-disjoint split is not chronological and does not guarantee independence across forks or shared code.",
+    "CodeJIT negative examples are curated from vulnerability-fixing commits; do not interpret validation scores as deployment performance.",
+    "The 18 missing records are excluded; extraction selection bias remains possible.",
+    "Do not tune on the frozen test cohort."
+  ]
+}

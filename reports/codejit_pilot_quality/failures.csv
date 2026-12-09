@@ -1,0 +1,10 @@
+repo,commit_id,label,status,error
+federicomenaquintero___bzip2,74de1e2e6ffc9d51ef9824db71a8ffee5962cdbc,0,failed,"fetch: remote: Repository not found.
+fatal: repository 'https://github.com/federicomenaquintero/bzip2.git/' not found"
+kernel___common,69bfe2d957d903521d32324190c2754cb073be15,0,failed,"fetch: remote: Repository not found.
+fatal: repository 'https://github.com/kernel/common.git/' not found"
+naviserver___naviserver,a5c3079f1d8996d5f34c9384a440acf3519ca3bb,0,failed,"fetch: remote: Repository not found.
+fatal: repository 'https://github.com/naviserver/naviserver.git/' not found"
+paulej___aescrypt,68761851b595e96c68c3f46bfc21167e72c6a22c,0,failed,fetch: fatal: remote error: upload-pack: not our ref 68761851b595e96c68c3f46bfc21167e72c6a22c
+sroracle___abuild,440bb02fd771bad7389599d4c256e3f531f7b545,1,failed,"fetch: remote: Repository not found.
+fatal: repository 'https://github.com/sroracle/abuild.git/' not found"

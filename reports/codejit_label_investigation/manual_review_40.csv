@@ -1,0 +1,306 @@
+repo,commit_id,label,commit_message,mentions_fix,mentions_security,diff_truncated
+wireapp___wire-avs,40d373ede795443ae6f2f756e9fb1f4f4ae90bbe,0,"Import latest release-7.1 files from old repo
+
+",False,False,True
+torproject___tor,79b59a2dfcb68897ee89d98587d09e55f07e68d7,0,"TROVE-2017-004: Fix assertion failure in relay_send_end_cell_from_edge_
+
+This fixes an assertion failure in relay_send_end_cell_from_edge_() when an
+origin circuit and a cpath_layer = NULL were passed.
+
+A service rendezvous circuit could do such a thing when a malformed BEGIN cell
+is received but shouldn't in the first place because the service needs to send
+an END cell on the circuit for which it can not do without a cpath_layer.
+
+Fixes #22493
+
+Reported-by: Roger Dingledine <arma@torproject.org>
+Signed-off-by: David Goulet <dgoulet@torproject.org>
+
+",True,False,False
+tbeu___matio,5fa49ef9fc4368fe3d19b5fdaa36d8fa5e7f4606,0,"Fix integer addition overflow
+
+As reported by https://github.com/tbeu/matio/issues/121
+
+",True,True,False
+mysql___mysql-server,0dbd5a8797ed4bd18e8b883988fb62177eb0f73f,0,"Bug#21973610: BUFFER OVERFLOW ISSUES
+
+Description : Incorrect usage of sprintf/strcpy caused
+              possible buffer overflow issues at various
+              places.
+
+Solution : - Fixed mysql_plugin and mysqlshow
+           - Fixed regex library issues
+
+Reviewed-By : Georgi Kodinov <georgi.kodinov@oracle.com>
+Reviewed-By : Venkata S Murthy Sidagam <venkata.sidagam@oracle.com>
+
+",True,True,False
+kmatheussen___das_watchdog,bd20bb02e75e2c0483832b52f2577253febfb690,0,"Fix memory overflow if the name of an environment is larger than 500 characters. Bug found by Adam Sampson.
+
+",True,True,False
+tryghost___node-sqlite3,593c9d498be2510d286349134537e3bf89401c4a,0,"bug: fix segfault of invalid toString() object (#1450)
+
+* bug: verify toString() returns valid data
+* test: faulty toString test
+",True,False,False
+stachenov___quazip,5d2fc16a1976e5bf78d2927b012f67a2ae047a98,0,"Fixed the Zip Slip vulnerability in JlCompress
+
+When extracting a file with a dangerous path like ""../evil.exe""
+from a ZIP archive with JlCompress::extractDir(), the target
+file would be created outside of the target directory, potentially
+even overwriting an existing file there.
+
+",True,True,False
+matroska-org___libmatroska,0a2d3e3644a7453b6513db2f9bc270f77943573f,0,"KaxBlockInternal: check EBML lace sizes against available buffer space
+
+",False,False,False
+10gen-archive___mongo-c-driver-legacy,1a1f5e26a4309480d88598913f9eebf9e9cba8ca,0,"don't mix up int and size_t (first pass to fix that)
+
+",True,False,False
+civetweb___civetweb,8fd069f6dedb064339f1091069ac96f3f8bdb552,0,"Check length of memcmp
+
+",False,False,False
+redis___hiredis,76a7b10005c70babee357a7d0f2becf28ec7ed1e,0,"Fix for integer/buffer overflow CVE-2021-32765
+
+This fix prevents hiredis from trying to allocate more than `SIZE_MAX`
+bytes, which would result in a buffer overrun.
+
+[Full Details](https://github.com/redis/hiredis/security/advisories/GHSA-hfm9-39pp-55p2)
+
+",True,True,False
+jeromerobert___k4dirstat,1ad2e96d73fa06cd9be0f3749b337c03575016aa,0,"Properly escape %p and %n in cleaning actions
+
+",False,False,False
+freertos___freertos-kernel,c7a9a01c94987082b223d3e59969ede64363da63,0,"Improve heap2 bounds checking (#224)
+
+* Improve heap bounds checking in pvPortMalloc
+",False,False,False
+adrienverge___openfortivpn,6328a070ddaab16faaf008cb9a8a62439c30f2a8,0,"fix TLS Certificate CommonName NULL Byte Vulnerability
+
+CVE-2020-7043 TLS Certificate CommonName NULL Byte Vulnerability is fixed
+with this commit
+
+with #8 hostname validation for the certificate was introduced
+but unfortunately strncasecmp() was used to compare the byte array
+against the expected hostname. This does not correctly treat a CN
+which contains a NULL byte. In order to fix this vulnerability
+the reference implementation from iSECPartners has been included
+into the code.
+
+",True,True,False
+jktjkt___trojita,25fffa3e25cbad85bbca804193ad336b090a9ce1,0,"IMAP: refuse to work when STARTTLS is required but server sends PREAUTH
+
+Oops, we cannot send STARTTLS when the connection is already authenticated.
+This is serious enough to warrant an error; an attacker might be going after a
+plaintext of a message we're going to APPEND, etc.
+
+Thanks to Arnt Gulbrandsen on the imap-protocol ML for asking what happens when
+we're configured to request STARTTLS and a PREAUTH is received, and to Michael M
+Slusarz for starting that discussion.
+
+Hope the error message is readable enough.
+
+CVE: CVE-2014-2567
+
+",False,True,False
+hfp___libxsmm,151481489192e6d1997f8bde52c5c425ea41741d,0,"Issue #287: made CSR/CSC readers more robust against invalid input (case #1).
+
+",False,False,False
+darold___squidclamav,80f74451f628264d1d9a1f1c0bbcebc932ba5e00,0,"Add a workaround for a squidGuard bug that unescape the URL and send it back unescaped. This could conduct in wrong result and ssquidclamav crash especially with URL containing the %0D or %0A character. John Xue
+
+",False,False,False
+gnuaspell___aspell,0718b375425aad8e54e1150313b862e4c6fd324a,0,"objstack: assert that the alloc size will fit within a chunk
+to prevent a buffer overflow
+
+Bug found using OSS-Fuze.
+
+",False,True,False
+ocaml___ocaml,659615c7b100a89eafe6253e7a5b9d84d0e8df74,0,"fix PR#7003 and a few other bugs caused by misuse of Int_val
+
+git-svn-id: http://caml.inria.fr/svn/ocaml/trunk@16525 f963ae5c-01c2-4b8c-9fe0-0dff7051ff02
+
+",True,False,False
+collectd___collectd,b589096f907052b3a4da2b9ccc9b0e2e888dfc18,0,"network plugin: Fix heap overflow in parse_packet().
+
+Emilien Gaspar has identified a heap overflow in parse_packet(), the
+function used by the network plugin to parse incoming network packets.
+
+This is a vulnerability in collectd, though the scope is not clear at
+this point. At the very least specially crafted network packets can be
+used to crash the daemon. We can't rule out a potential remote code
+execution though.
+
+Fixes: CVE-2016-6254
+
+",True,True,False
+relic-toolkit___relic,365744449ba99ee66de2880902d774ec0da5ed20,1,"updates
+
+",False,False,False
+liyansong2018___elfspirit,68c540df97c049a90b0646e7295066e2e0d18540,1,"First commit
+
+",False,False,True
+googlei18n___sfntly,53e7e87e47c9d9ce7579e53583904ce4921daead,1,"Port files under /data to Aug 11 version.
+ReadableFontData.Search*() not ported since they're already in another CL under review.
+
+
+",False,False,False
+facebook___mcrouter,26ed033d2aa2196e8a59352c259aad4cf89f3c8e,1,"Support for maps
+
+Reviewed By: jmswen
+
+Differential Revision: D4895917
+
+fbshipit-source-id: dc90dcab6352c51d32b096050c4e1f2e0b6e6bcc
+
+",False,False,False
+lxc___lxcfs,35482f9149cb4fd6810f5e896cc225e5cbd09439,1,"convert to using cgfs instead of cgmanager
+
+remove lxcfs_mkdir - it is not needed since we don't need a clean dbus connection
+
+Signed-off-by: Serge Hallyn <serge.hallyn@ubuntu.com>
+
+",False,False,False
+vslavik___winsparkle,07fe601a231a58a940c73aa1308deaa60855021a,1,"Fix CleanLeftovers can't handle unicode path
+
+",True,False,False
+samtools___htslib,29c294e6842a56ba3b9a24a24a5f6de1575b0961,1,"Fixed a raft of integer overflows in VCF land.
+
+- Cast data into size_t before multiplication to avoid wrapping around
+  int32.
+
+- Added checks for return values to align_mem and ks_resize
+
+- Simplified the byzantine calculation in align_mem
+
+- Fixed kroundup_size_t and kroundup32 so they cannot wrap around to
+  zero and turn the realloc into a free.
+
+- Also added a check for ~2Gb on total length of FORMAT fields, which
+  nullifies the need for some of the above.  We may wish to remove
+  this at some point if we want to cope with truely mammoth
+  multi-sample data, and the above fixes means doing so will not
+  expose bugs.
+
+  However for now this check adds protection against malformed data
+  creating excessive memory usage and CPU requirements.
+
+Credit to OSS-Fuzz
+Fixes oss-fuzz 21139
+Fixes oss-fuzz 20881
+
+",True,False,False
+lora-net___loramac-node,3e9d56f694a058d1bed9e426657114bc57de1654,1,"Updated the way secure-element identity is handled.
+
+",False,False,False
+blosc___c-blosc2,2d328439f9ea58b7516bc2a8fa37892fd28fed14,1,"Update code variables and documentation to use compressed data streams terminology where appropriate.
+
+",False,False,False
+01org___tpm2.0-tools,a351091921c8b7d73a7193eaa56933f16c5dfb7f,1,"fix build warning
+
+Fixes #184
+
+Signed-off-by: William Roberts <william.c.roberts@intel.com>
+
+",True,False,False
+koral--___android-gif-drawable,8e0f7ef1085ec8bf1dde7b144ccc0b95cb7f49fd,1,"native code reformat
+
+",False,False,False
+tillkamppeter___ippusbxd,05b615ae49f41e3fbf387a0d92faa3cbd84ac776,1,"Add no-printer debug/development mode
+
+This new mode allows to run the daemon and to open the port on
+localhost without having an IPP-over-USB printer. It simply ignores
+the content of any request from a client and answers the request with
+a short message in HTML, which especially means that if one accesses
+with a browser, the message gets displayed.
+
+This mode is for testing and debugging the TCP interface if one has no
+IPP-over-USB printer handy, for example for security-auditing or for
+regression testing during package build on a distribution's build
+servers.
+
+The mode is activated by the ""-N"" command line option and makes the
+options for identifying a USB printer ignored. It does not make sense
+for production use.
+
+",False,True,False
+mongodb___mongo-python-driver,638bb7fbdc6b565f857462b5533340a8f65af6e7,1,"Support Java and C# UUID byte order PYTHON-387
+
+",False,False,False
+jacoders___openjk,55d9184d89f7a5d260af5a486f02fe1afd3f6c16,1,"MP: Add WIP support for CVar and Cmd Descriptions.
+
+Also adds the following commands: `help`, `cvarAdd`, `cvarSub`, `cvarMult`, `cvarDiv`, and `cvarMod`.
+
+Refs #747
+
+",False,False,True
+maekitalo___tntnet,3b2543ece9baa0437d3262ee191db1d4b22dcb0c,1,"optimization: use fixed size buffer of 4k for message header to reduce allocations
+add some unit tests
+
+
+git-svn-id: svn://svn.code.sf.net/p/tntnet/code/trunk@1147 8dd45c8f-be11-0410-86c3-e0da43b70fc1
+
+",True,False,False
+aomediacodec___libavif,060d534faddcdff0442fd5fd83fba41ee9b9655b,1,"Image grid support (Summer_in_Tomsk_720p_5x4_grid)
+
+",False,False,False
+freeradius___freeradius-server,176f2796c5537bc922131488ada12637aa2b9360,1,"EAP-PWD Implementation
+
+http://ietf.org/rfc/rfc5931.txt
+
+",False,False,False
+cloudendpoints___esp,53db633468a650aa99fe3ca0d43827e4922f67c1,1,"Copy the origin Authorization header to X-Forwarded-Authorization for backend_auth (#772)
+
+* Copy Authorization header to X-Forwarded-Authorization
+
+* add some comment to the t test
+
+* update per comment
+",False,False,False
+zcash___zcash,69c4391b0f5ff225bf063df6dc5ceff4549191c1,1,"Check commitment validity within the decryption API for Sapling note plaintexts.
+
+",False,False,False
+stoth68000___media-tree,065e1477d277174242e73e7334c717b840d0693f,1,"[media] saa7164: fix sparse warnings
+
+Fix many sparse warnings:
+
+drivers/media/pci/saa7164/saa7164-core.c:97:18: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-core.c:122:31: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-core.c:122:31: warning: incorrect type in initializer (different address spaces)
+drivers/media/pci/saa7164/saa7164-core.c:122:31:    expected unsigned char [noderef] [usertype] <asn:2>*bufcpu
+drivers/media/pci/saa7164/saa7164-core.c:122:31:    got unsigned char [usertype] *<noident>
+drivers/media/pci/saa7164/saa7164-core.c:282:44: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-core.c:286:38: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-core.c:286:35: warning: incorrect type in assignment (different address spaces)
+drivers/media/pci/saa7164/saa7164-core.c:286:35:    expected unsigned char [noderef] [usertype] <asn:2>*p
+drivers/media/pci/saa7164/saa7164-core.c:286:35:    got unsigned char [usertype] *<noident>
+drivers/media/pci/saa7164/saa7164-core.c:352:44: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-core.c:527:53: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-core.c:129:30: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:133:38: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:133:72: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:134:35: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:287:61: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:288:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:289:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:290:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:291:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:292:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:293:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-core.c:294:65: warning: dereference of noderef expression
+drivers/media/pci/saa7164/saa7164-fw.c:548:52: warning: incorrect type in argument 5 (different address spaces)
+drivers/media/pci/saa7164/saa7164-fw.c:548:52:    expected unsigned char [usertype] *dst
+drivers/media/pci/saa7164/saa7164-fw.c:548:52:    got unsigned char [noderef] [usertype] <asn:2>*
+drivers/media/pci/saa7164/saa7164-fw.c:579:44: warning: incorrect type in argument 5 (different address spaces)
+drivers/media/pci/saa7164/saa7164-fw.c:579:44:    expected unsigned char [usertype] *dst
+drivers/media/pci/saa7164/saa7164-fw.c:579:44:    got unsigned char [noderef] [usertype] <asn:2>*
+drivers/media/pci/saa7164/saa7164-fw.c:597:44: warning: incorrect type in argument 5 (different address spaces)
+drivers/media/pci/saa7164/saa7164-fw.c:597:44:    expected unsigned char [usertype] *dst
+drivers/media/pci/saa7164/saa7164-fw.c:597:44:    got unsigned char [noderef] [usertype] <asn:2>*
+drivers/media/pci/saa7164/saa7164-bus.c:36:36: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-bus.c:41:36: warning: cast removes address space of expression
+drivers/media/pci/saa7164/saa7164-bus.c:151:19: warning: incorrect type in assignment (different base types)
+drivers/media/pci/saa7164/saa7164-bus.c:151:19:    expected unsigned short [unsigned] [usertype] size
+drivers/media/pci/saa7164/saa7164-bus.c:151:19:    got restricted __le16 [usertype] <noident>
+drivers/media/pci/saa7164/saa7164-bus.c:152:22: warning: incorrect type in assignment (different base types)
+drivers/media/pci/saa7164/saa7164-bus.c:152:22:    expected unsigned int [unsigned] [usertype] command
+",True,False,False
