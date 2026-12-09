@@ -11,7 +11,7 @@ from app.api import system, tenants
 def create_app():
     settings = get_settings()
     logging.basicConfig(level=settings.logging_level)
-    application = FastAPI(title=settings.app_name, version=settings.version, description="Research-grade vulnerability intelligence platform; inference is not integrated.")
+    application = FastAPI(swagger_ui_init_oauth={"clientId": settings.oidc_client_id, "usePkceWithAuthorizationCodeGrant": True, "scopes": "openid profile email"}, title=settings.app_name, version=settings.version, description="Research-grade vulnerability intelligence platform; inference is not integrated.")
     application.add_middleware(CORSMiddleware, allow_origins=settings.cors_allowlist, allow_methods=["GET", "POST"], allow_headers=["Authorization", "Content-Type"])
     @application.get("/")
     def root():

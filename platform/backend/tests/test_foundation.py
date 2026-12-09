@@ -140,7 +140,7 @@ def test_jwt_signature_issuer_audience_expiration(client,monkeypatch):
     settings=get_settings().model_copy(update={"oidc_issuer":"https://issuer.invalid","oidc_audience":"api","oidc_jwks_url":"https://issuer.invalid/keys"})
     monkeypatch.setattr(auth,"get_settings",lambda:settings)
     monkeypatch.setattr(auth,"jwks_client",lambda url:Mock(get_signing_key_from_jwt=lambda token:Mock(key=key.public_key())))
-    claims={"iss":"https://issuer.invalid","aud":"api","sub":"test","iat":datetime.now(timezone.utc),"exp":datetime.now(timezone.utc)+timedelta(minutes=5)}
+    claims={"typ":"Bearer","iss":"https://issuer.invalid","aud":"api","sub":"test","iat":datetime.now(timezone.utc),"exp":datetime.now(timezone.utc)+timedelta(minutes=5)}
     credentials=lambda token:auth.HTTPAuthorizationCredentials(scheme="Bearer",credentials=token)
     assert auth.get_principal(credentials(jwt.encode(claims,key,algorithm="RS256"))).subject=="test"
     for change in ({"iss":"https://evil.invalid"},{"aud":"wrong"},{"exp":datetime.now(timezone.utc)-timedelta(seconds=5)}):

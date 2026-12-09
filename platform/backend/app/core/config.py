@@ -1,5 +1,6 @@
 from functools import lru_cache
 from typing import Literal
+from urllib.parse import urlsplit
 from pydantic import SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -16,6 +17,8 @@ class Settings(BaseSettings):
     oidc_issuer: str | None = None
     oidc_audience: str | None = None
     oidc_jwks_url: str | None = None
+    oidc_allow_loopback_http: bool = False
+    oidc_client_id: str = "vulnintel-web"
     auth_algorithms: list[str] = ["RS256"]
 
     @model_validator(mode="after")
@@ -31,8 +34,20 @@ class Settings(BaseSettings):
         configured = [self.oidc_issuer, self.oidc_audience, self.oidc_jwks_url]
         if any(configured) and not all(configured):
             raise ValueError("Configure issuer, audience and trusted JWKS URL together")
-        if all(configured) and (not self.oidc_issuer.startswith("https://") or not self.oidc_jwks_url.startswith("https://")):
-            raise ValueError("OIDC issuer and JWKS must use HTTPS")
+        if self.oidc_allow_loopback_http and self.environment == "production":
+            raise ValueError("Loopback HTTP is forbidden in production")
+        if all(configured):
+            issuer, jwks = urlsplit(self.oidc_issuer), urlsplit(self.oidc_jwks_url)
+            for url in (issuer, jwks):
+                if not url.hostname or url.username or url.password or url.query or url.fragment:
+                    raise ValueError("Invalid trusted OIDC URL")
+                local_http = self.oidc_allow_loopback_http and self.environment in {"development", "test"} and url.scheme == "http" and url.hostname in {"127.0.0.1", "localhost", "::1"}
+                if url.scheme != "https" and not local_http:
+                    raise ValueError("OIDC requires HTTPS or explicit development loopback HTTP")
+            if (issuer.scheme, issuer.hostname, issuer.port) != (jwks.scheme, jwks.hostname, jwks.port):
+                raise ValueError("Issuer and trusted JWKS must share an origin")
+            if self.oidc_issuer.endswith("/") or jwks.path != issuer.path + "/protocol/openid-connect/certs":
+                raise ValueError("Use the exact Keycloak realm issuer and certificate endpoint")
         if "*" in self.cors_allowlist:
             raise ValueError("Explicit CORS origins are required")
         if self.environment == "production" and (not all(configured) or not self.redis_url.get_secret_value().startswith("rediss://") or "sslmode=verify-full" not in self.database_url.get_secret_value()):

@@ -1,5 +1,7 @@
 # Local development and verification
 
+Phase 3 identity setup below supersedes the Phase 2 statements about an unprovisioned IdP.
+
 Run commands from the repository root unless stated otherwise. Existing research Docker files are unchanged. Phase 2 uses ports 55432 and 56379, separate from the existing API at 8001. For an additional API instance use 8002.
 
 ## Infrastructure
@@ -60,3 +62,47 @@ cd platform/backend
 Integration tests require migrated PostgreSQL and running Redis; connection failures fail rather than silently skip. Tests verify restricted roles, migration revision, RLS, composite foreign keys, API authorization, pending/cancel lifecycle and context reset after commit/rollback on a one-connection pool. Test-only dependency overrides create synthetic principals. Separate JWT tests use generated RSA keys to exercise the real validation function with a mocked trusted-key fetch. External IdP network/login integration remains unverified.
 
 For additional schema revisions use Alembic reviewable migrations. `alembic downgrade base` destroys the foundation tables and is appropriate only on a disposable database. Do not run it on retained development/customer data.
+
+
+## Phase 3: real Keycloak identity
+
+The workspace already has ignored local secrets. Do not overwrite `.env` files. For a fresh workstation, first follow Phase 2 PostgreSQL/runtime-role setup above, then run from repository root:
+
+```powershell
+platform/backend/.venv/Scripts/python.exe platform/backend/scripts/provision_identity.py
+docker compose -f platform/infrastructure/docker/compose.yaml config --quiet
+docker compose -f platform/infrastructure/docker/compose.yaml up -d --no-recreate --wait keycloak
+platform/backend/.venv/Scripts/python.exe platform/backend/scripts/identity_client.py
+```
+
+Provisioning creates the identity database/role using the separate migration identity, generates missing random local secrets, and appends the exact development OIDC settings without overwriting conflicting settings. It is safe to repeat. Startup import handles a new realm; the user script reconciles managed clients/default scopes for an existing realm and creates missing synthetic users. It does not reset the realm or database. Keep the existing project name/volumes. Do not run `down -v`.
+
+Admin console: `http://127.0.0.1:8180/admin/`. Use the admin identity in the ignored infrastructure `.env`; do not print secrets in shared output. Realm is `vulnintel`, client is `vulnintel-web`, audience is `vulnintel-api`. Start a fresh API process to load the newly added settings:
+
+```powershell
+cd platform/backend
+.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8002
+```
+
+Visit `http://127.0.0.1:8002/docs`, Authorize via PKCE and sign in as alice or bob using the ignored local synthetic credentials. The existing port-8001 process must be restarted by its owner to load new settings; this implementation did not interrupt it. Use 127.0.0.1 consistently, not localhost.
+
+From a second terminal at repository root:
+
+```powershell
+platform/backend/.venv/Scripts/python.exe platform/backend/scripts/verify_identity.py --api-url http://127.0.0.1:8002
+platform/backend/.venv/Scripts/python.exe -m pytest platform/backend/tests -m identity -q --tb=short
+platform/backend/.venv/Scripts/python.exe -m pytest platform/backend/tests -m "not identity" -q --tb=short
+platform/backend/.venv/Scripts/python.exe -m pytest platform/backend/tests -q --tb=short
+```
+
+Identity tests fail when Keycloak is unavailable; they are not silently skipped. Ordinary tests still include PostgreSQL integration. Use `-m "not identity and not integration"` for dependency-independent cases. Tests retain synthetic application records with unique slugs; no research data is used. Do not use `--showlocals` with real credentials/tokens.
+
+Optional explicit synthetic-password rotation:
+
+```powershell
+platform/backend/.venv/Scripts/python.exe platform/backend/scripts/identity_client.py --rotate-dev-passwords
+```
+
+Stop only identity service with `docker compose -f platform/infrastructure/docker/compose.yaml stop keycloak`; restart it using the startup command above. All identity state remains in the dedicated database on the existing PostgreSQL volume. For recovery inspect service health/logs without dumping environment variables, verify dedicated DB ownership, and restore from managed backups if necessary. Never delete existing application volumes to fix identity startup. Password environment edits alone do not rotate existing database/admin passwords; perform deliberate administrative rotation.
+
+See [Phase 3 identity architecture](phase-3-identity-architecture.md) for trust boundaries, cookie behavior, production TLS, rotation and logout limitations.
