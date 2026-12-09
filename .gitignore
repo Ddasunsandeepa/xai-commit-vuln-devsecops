@@ -1,14 +1,22 @@
-/data
-models/codebert
-# literature/
-*.pdf
-
+# Python virtual environments
 .venv/
-__pycache__/
-*.pyc
-# Trained model checkpoints - too large for normal GitHub
-models/codebert/best_model/
-models/codebert_previous/best_model/
+venv/
 
-# Hugging Face model weights
-*.safetensors
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Testing cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Frontend dependencies and builds
+node_modules/
+.next/
+dist/

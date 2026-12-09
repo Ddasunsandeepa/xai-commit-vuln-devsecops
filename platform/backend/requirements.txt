@@ -1,0 +1,13 @@
+﻿fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+sqlalchemy
+alembic
+psycopg[binary]
+redis
+celery
+httpx
+pytest
+
+PyJWT[crypto]>=2.10,<3
