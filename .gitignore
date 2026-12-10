@@ -20,3 +20,22 @@ htmlcov/
 node_modules/
 .next/
 dist/
+
+# Local research datasets
+/data/
+
+# Local trained models and checkpoints
+/models/
+
+# Local research literature
+/literature/
+
+# Large model weights
+*.safetensors
+pytorch_model*.bin
+*.ckpt
+*.pt
+*.pth
+
+# Local research archives
+*.zip.part*
