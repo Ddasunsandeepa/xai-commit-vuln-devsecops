@@ -20,3 +20,7 @@ htmlcov/
 node_modules/
 .next/
 dist/
+
+data/
+literature
+models/
