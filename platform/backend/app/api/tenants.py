@@ -17,6 +17,11 @@ def page(limit: int = Query(50, ge=1, le=100), offset: int = Query(0, ge=0)):
 def me(principal=Depends(get_principal), db=Depends(get_db)):
     return current_user(db, principal)
 
+@router.get("/me/memberships", response_model=list[MembershipOut])
+def my_memberships(principal=Depends(get_principal), db=Depends(get_db), pagination=Depends(page)):
+    user = current_user(db, principal)
+    return list(db.scalars(select(OrganizationMembership).where(OrganizationMembership.user_id == user.id).order_by(OrganizationMembership.id).limit(pagination[0]).offset(pagination[1])))
+
 @router.post("/organizations", response_model=OrganizationOut, status_code=201)
 def create_org(body: OrganizationCreate, principal=Depends(get_principal), db=Depends(get_db)):
     user = current_user(db, principal)
