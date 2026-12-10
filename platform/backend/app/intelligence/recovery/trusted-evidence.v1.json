@@ -1,0 +1,35 @@
+{
+  "schema_version": "1",
+  "model_id": "codejit-graphcodebert-code",
+  "registry_model_version": "research-v3-29d1307",
+  "evidence_commit": "d5026083bc4869c7cb9e1117de96c9f004252b8b",
+  "evidence_path": "reports/codejit_explainability_v1/code_pilot/summary.json",
+  "expected_weights_sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+  "expected_config_sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+  "training_script": "src/train_codejit_codebert.py",
+  "loader_script": "src/run_codejit_large_baselines.py",
+  "wrapper_script": "src/train_codejit_graphcodebert.py",
+  "training_num_labels": 2,
+  "positive_class_index": 1,
+  "max_length": 256,
+  "raw_patch_bytes": 32768,
+  "baseline_threshold": 0.5,
+  "development_tuned_threshold": 0.24,
+  "deployment_threshold": null,
+  "original_environment": {
+    "transformers_config_version": "5.16.1",
+    "torch_docker_pin": "2.14.1",
+    "python_docker_base": "3.10-slim",
+    "complete_training_environment_lock": "unavailable"
+  },
+  "source_byte_hashes": {
+    "src/train_codejit_codebert.py": "b412bde25a7a83bf6c365e350aa6dceaad4f21a395903e7e9aeaaf9815514c57",
+    "src/run_codejit_large_baselines.py": "c98abf90ebc0194cc0e55ec96e2bbf420a1a781d57ad9776633ae3956e84fe0b",
+    "src/train_codejit_graphcodebert.py": "b4e35ba02e36ef0784f533b7287434787464dbccf97e0e75b66a299f35c4bc5c"
+  },
+  "approved_local_tokenizer_fingerprints": {
+    "tokenizer.json": "bf8ba7725fa7475c46c74f23f4c4affee13314f4e8826127f5d2ecaf23c16859",
+    "tokenizer_config.json": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22"
+  },
+  "tokenizer_fingerprint_provenance": "Approved local model metadata byte snapshot; not an independently archived training digest"
+}

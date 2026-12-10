@@ -4,3 +4,9 @@ redis_data/
 *.bin
 *.pt
 *.pth
+
+# Operator-only recovery inputs, staged binaries, reports and isolated runtime
+.recovery-inputs/
+.recovery-staging/
+.recovery-reports/
+.inference-venv/
