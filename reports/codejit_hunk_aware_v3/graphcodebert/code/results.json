@@ -168,7 +168,7 @@
     },
     {
       "epoch": 3,
-      "loss": 0.5052471544735039,
+      "loss": 0.5052501558078618,
       "tuned_threshold": 0.06,
       "validation_tuned": {
         "n": 323,
@@ -179,8 +179,8 @@
         "recall": 0.9878048780487805,
         "f1": 0.6952789699570815,
         "macro_f1": 0.4531950405340963,
-        "roc_auc": 0.71638671575395,
-        "pr_auc": 0.711700799454219,
+        "roc_auc": 0.7165017640742445,
+        "pr_auc": 0.7117860315491622,
         "confusion_matrix": [
           [
             19,
@@ -201,8 +201,8 @@
         "recall": 0.6097560975609756,
         "f1": 0.6472491909385113,
         "macro_f1": 0.6619035272199976,
-        "roc_auc": 0.71638671575395,
-        "pr_auc": 0.711700799454219,
+        "roc_auc": 0.7165017640742445,
+        "pr_auc": 0.7117860315491622,
         "confusion_matrix": [
           [
             114,
@@ -216,7 +216,7 @@
       }
     }
   ],
-  "seconds": 76.08821487426758,
+  "seconds": 69.40264177322388,
   "config": {
     "train": "reports/codejit_train_val_v3/train_manifest.csv",
     "val": "reports/codejit_train_val_v3/val_manifest.csv",
