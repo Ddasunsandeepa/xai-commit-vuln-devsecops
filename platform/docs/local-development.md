@@ -106,3 +106,10 @@ platform/backend/.venv/Scripts/python.exe platform/backend/scripts/identity_clie
 Stop only identity service with `docker compose -f platform/infrastructure/docker/compose.yaml stop keycloak`; restart it using the startup command above. All identity state remains in the dedicated database on the existing PostgreSQL volume. For recovery inspect service health/logs without dumping environment variables, verify dedicated DB ownership, and restore from managed backups if necessary. Never delete existing application volumes to fix identity startup. Password environment edits alone do not rotate existing database/admin passwords; perform deliberate administrative rotation.
 
 See [Phase 3 identity architecture](phase-3-identity-architecture.md) for trust boundaries, cookie behavior, production TLS, rotation and logout limitations.
+
+
+## Phase 5A frontend
+
+See [frontend architecture and verification](phase-5a-frontend.md). Run the current backend on localhost:8002, then run `npm ci` and `npm run dev` from `platform/frontend`. The console uses localhost:3100 because an unrelated process already occupies 3000. Configure ignored .env.local from the safe example, preserve generated secrets, and apply the managed Keycloak client configuration using the existing identity_client.py script. No direct backend CORS change is needed: all browser API calls use the same-origin BFF.
+
+Frontend checks: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`. Browser check: `npm run test:browser` with both servers and the installed Chrome path configured. No model/worker execution is enabled.

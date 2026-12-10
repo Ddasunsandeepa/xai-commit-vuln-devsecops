@@ -303,3 +303,85 @@ platform/backend/.venv/Scripts/python.exe -m pytest platform/backend/tests -q --
 Paths/IDs above are operator placeholders, not existing recovered artifacts. The verify command returns exit 2 while readiness remains blocked. Operator directory staging is also documented. There is deliberately no load/replay/promote command yet.
 
 Phase 4B.2 should recover authentic bytes, resolve mapping/environment provenance and implement a separately reviewed offline CPU load/replay tool using pre-approved synthetic and development fixtures only. No final held-out evaluation or production worker enablement belongs to checkpoint recovery.
+
+
+## Phase 5A final implementation report
+
+Verified 2026-12-10 (Asia/Colombo). The enterprise frontend foundation is implemented and verified against real FastAPI and Keycloak services. Model inference, worker execution and planned intelligence features remain disabled.
+
+### Implementation and design
+
+A local Next.js App Router application under `platform/frontend/` uses TypeScript, React, Tailwind CSS, owned shadcn-style Radix primitives, Lucide, TanStack Query, React Hook Form and Zod. The visual system is dark-first charcoal/forest with olive accents, compact tables, responsive navigation, accessible dialogs and useful loading/error/empty states. A session-only light theme is optional. No external fonts, analytics, generated vulnerability data or decorative stock imagery is used.
+
+Implemented routes: login, overview, organizations, members, repositories/details, scans/details, model registry/details and settings. Findings, Explainability, AI investigation and CI/CD integrations are visibly Planned and non-interactive. Counts and model data are actual API responses; paginated overview counts use a lower-bound suffix where appropriate. Pending scans never receive fabricated outcomes.
+
+### Authentication and authorization
+
+Real Authorization Code + PKCE S256 uses the existing public `vulnintel-web` client. Tokens are server-side in Redis DB 1; the browser holds an opaque HttpOnly SameSite=Lax cookie only. Nonce/state/verifier are protected in an encrypted five-minute transaction cookie. The BFF allowlists actual routes, attaches server-held bearer tokens, limits request bodies to 64 KiB and checks Origin on POST. Session refresh uses a bounded Redis lease; expiry/logout clears cached tenant data. Backend JWT validation, RLS and role authorization remain authoritative.
+
+Added narrow backend endpoint `GET /api/v1/me/memberships` exposes only the authenticated account's existing memberships for honest role-aware UI controls. It uses current_user validation, explicit user filtering, pagination and the existing RLS; no schema/policy changes. The backend regression tests verify unauthenticated rejection and cross-account isolation.
+
+Keycloak development changes: exact callback `http://127.0.0.1:3100/api/auth/callback`, origin `http://127.0.0.1:3100`, and post-logout URI `http://127.0.0.1:3100/login`. All existing redirects are preserved; no wildcard, password grant, client secret or implicit flow was introduced. Managed client reconciliation was executed successfully against existing Keycloak without resetting users/realm.
+
+### Files created and modified
+
+New frontend project: `platform/frontend/` (exact file-by-file inventory is in `platform/docs/phase-5a-frontend.md`). This includes the reproducible package lock, safe env example, App Router pages/BFF/auth routes, generated OpenAPI response types, components/design system, security proxy and unit/browser tests. Generated .env.local, node_modules, .next and test artifacts are Git-ignored; no secrets are included in tracked files.
+
+Other files:
+- Modified `platform/backend/app/api/tenants.py`.
+- Created `platform/backend/tests/test_frontend_memberships.py`.
+- Modified `platform/infrastructure/docker/keycloak/vulnintel-realm.json`.
+- Created `platform/docs/phase-5a-frontend.md`.
+- Modified `platform/docs/local-development.md`.
+- Modified `platform/docs/implementation-status.md`.
+
+All authored changes are under platform. No research source, dataset, checkpoint, frozen manifest, experiment report or sealed test allocation was inspected/modified for frontend work. No ML dependency was installed. No commit, push or hosted Site publication occurred.
+
+An unrelated root gitlink `xai-commit-vuln-devsecops` appeared as deleted during execution (mode 160000, prior reference b88c5d7). This was not an authored change and was left untouched; it must not be included accidentally in a future platform commit.
+
+### Dependency changes
+
+New isolated npm project, exact versions and integrity/resolution metadata in package-lock.json. Key versions: Next 16.5.1, React/React DOM 19.3.1, TanStack Query 5.108.7, Tailwind 4.3.5, Radix 1.8.4, Lucide 1.89.0, RHF 7.93.0, Zod 4.6.7, openid-client 6.9.1, jose 6.3.1 and Redis client 6.4.0. Test tooling includes Vitest 5.1.2, Testing Library and Playwright 1.65.2. Prettier formats owned frontend source. No Python backend dependencies changed.
+
+### Verification results
+
+- `npm run lint`: passed with no lint findings.
+- `npm run typecheck`: passed.
+- `npm test`: **22 passed** in 2.30 seconds.
+- `npm run build`: successful production compilation, type validation and dynamic App Router output.
+- `npm audit --omit=dev`: **0 vulnerabilities reported** at verification time.
+- Backend suite: **99 passed, 1 pre-existing Starlette/httpx deprecation warning**, 10.83 seconds. All previous 97 tests remain passing.
+- Real Chrome/Playwright workflow on the final production build: **1 passed in 7.5 seconds**. Verified protected navigation, interactive Keycloak sign-in, org creation/switch, repository registration, pending scan creation/cancellation, actual model metadata, desktop/mobile navigation/layout, HttpOnly/SameSite cookie, no localStorage token storage, local logout and subsequent protected-navigation rejection.
+- Desktop overview, mobile overview and login screenshots were visually inspected; artifacts are ignored under `platform/frontend/test-results/visual/` and show only synthetic QA records.
+- `git diff --check`: clean. Env files, node_modules, build and browser artifacts confirmed ignored.
+
+Windows sandbox blocked child-process creation during the initial Vitest/build attempt (EPERM); the approved worker-enabled rerun passed. Browser QA caught a legitimate Origin failure on a no-referrer form logout. Logout was corrected to a strict same-origin fetch without weakening CSRF validation; the complete browser flow then passed. npm emits a support/deprecation notice for the installed ESLint 9 version, though lint passes with the pinned Next configuration. Playwright emits only a color-environment warning; no browser test failure remains.
+
+### Security controls and limitations
+
+Server-only tokens and env settings; bounded session lifetimes and refresh leases; PKCE/state/nonce/signature validation; explicit trusted endpoints; HTTP-only cookies; strict same-origin writes; fixed-target API allowlists; streamed request-size limits; safe error messages; nonce-based CSP, no-referrer, frame denial, nosniff and permissions restrictions. No CORS relaxation of the FastAPI API was required. DEPLOYMENT_ENV=production rejects local HTTP exceptions and requires HTTPS/rediss. Production Redis authentication/TLS, backups, rate limits and deployment review remain operator work.
+
+The browser test verifies local session invalidation and initiation of Keycloak end-session; completing Keycloak's optional SSO confirmation is not asserted. Archival/member UI actions are wired to real endpoints and backend-tested, but not separately exercised in the initial browser workflow. A larger paginated repository picker, automated API type regeneration, persisted theme, additional browser/screen-reader review and locale preferences remain follow-up work. No model readiness or calibrated probability claim is made.
+
+### Startup commands
+
+Existing PostgreSQL, Redis and Keycloak remain running. Existing unrelated services on ports 3000 and 8001 were preserved. Temporary owned frontend 3100 and updated backend 8002 verification processes are stopped at handoff.
+
+Terminal 1:
+
+```powershell
+cd platform/backend
+.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8002
+```
+
+Terminal 2:
+
+```powershell
+cd platform/frontend
+npm ci
+npm run dev
+```
+
+Use the already prepared ignored .env.local, or create it from the safe example and set a fresh random session secret. Open `http://127.0.0.1:3100`. For a fresh workstation also reconcile Keycloak using the documented identity_client.py command. Further exact setup/testing commands and all files are documented in `phase-5a-frontend.md`.
+
+Next phase: extend browser coverage for team/repository administration and large-workspace UX, then integrate only verified model providers when Phase 4B.2 is authorized and complete. No frontend work authorizes use of the sealed research allocation.

@@ -33,16 +33,18 @@
       "redirectUris": [
         "http://127.0.0.1:8001/docs/oauth2-redirect",
         "http://127.0.0.1:8002/docs/oauth2-redirect",
-        "http://127.0.0.1:8765/callback"
+        "http://127.0.0.1:8765/callback",
+        "http://127.0.0.1:3100/api/auth/callback"
       ],
       "webOrigins": [
         "http://127.0.0.1:8001",
         "http://127.0.0.1:8002",
-        "http://127.0.0.1:8765"
+        "http://127.0.0.1:8765",
+        "http://127.0.0.1:3100"
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "http://127.0.0.1:8002/docs"
+        "post.logout.redirect.uris": "http://127.0.0.1:8002/docs##http://127.0.0.1:3100/login"
       },
       "defaultClientScopes": [
         "web-origins",
