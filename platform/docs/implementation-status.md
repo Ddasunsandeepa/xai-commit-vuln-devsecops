@@ -219,3 +219,87 @@ platform/backend/.venv/Scripts/python.exe -m pytest platform/backend/tests -q --
 For Swagger start a new API process from `platform/backend` using `.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8002`, then authenticate with the existing PKCE client. Full tests require the existing PostgreSQL/Redis/Keycloak services and synthetic identities. No new infrastructure setup or migration is required.
 
 Recommended Phase 4B: verify and replay one pinned local CodeJIT candidate against approved development fixtures before enabling a local safetensors inference adapter. Measure coverage and execution costs without changing thresholds. Keep Big-Vul function evidence separate. Enable worker dispatch/persistence only after provider and tenant-worker isolation are verified. The sealed research allocation must not be used for platform integration.
+
+
+## Phase 4B.1 final implementation report
+
+Verified 2026-12-10 (Asia/Colombo). Recovery tooling is complete; authentic checkpoint recovery remains **blocked because no operator archive or recovered directory was supplied**. No authentic checkpoint was staged, loaded or replayed. No production inference or scan execution was enabled.
+
+### Files modified
+
+- `platform/.gitignore`: ignored recovery inputs/staging/reports and isolated inference environment.
+- `platform/docs/implementation-status.md`: this evidence and outcome.
+
+### Files created
+
+- `platform/backend/app/intelligence/recovery/__init__.py`
+- `platform/backend/app/intelligence/recovery/archive.py`
+- `platform/backend/app/intelligence/recovery/verification.py`
+- `platform/backend/app/intelligence/recovery/environment.py`
+- `platform/backend/app/intelligence/recovery/trusted-evidence.v1.json`
+- `platform/backend/scripts/checkpoint_recovery.py`
+- `platform/backend/tests/test_checkpoint_recovery.py`
+- `platform/inference-runtime/requirements.cpu.proposed.txt`
+- `platform/docs/phase-4b1-checkpoint-recovery.md`
+- `platform/docs/inference-runtime-setup.md`
+- `platform/docs/development-replay-protocol.md`
+
+Generated local environment/status JSON reports are under ignored `platform/.recovery-reports/`; no binary or recovery archive was added to Git. All implementation changes are inside platform. No commit/push occurred.
+
+### Actual checkpoint and trust status
+
+Selected model: `codejit-graphcodebert-code`, immutable registry model version `research-v3-29d1307`. Approved original location: `reports/codejit_graphcodebert_v3/code/code/best_model/`; metadata exists, authentic `model.safetensors` remains missing. Operator recovery input: not supplied. Observed recovered weight checksum: unavailable.
+
+Expected historical weight SHA256 from the approved E10-C development summary:
+`e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7`.
+Expected historical config SHA256:
+`a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7`.
+
+The fixed evidence document records the exact audited Git commit, evidence path, source-script hashes and separate approved-local tokenizer fingerprints. No checksum was invented. A matching historical weight/config pair can link recovered bytes to the recorded checkpoint, but does not alone prove configuration compatibility, native loadability, numerical replay or platform approval.
+
+### Verified source properties and unknowns
+
+Approved sources only: `src/train_codejit_graphcodebert.py`, `src/train_codejit_codebert.py`, `src/run_codejit_large_baselines.py`, selected development config/report and E10-C development summary. No data rows, prediction files or held-out information were opened.
+
+Original code-only pipeline: decompressed raw patch bytes, verified declared length and diff header; `raw[:32768].decode('utf-8', errors='replace')`; encode without added special tokens or tokenizer truncation; first 254 IDs plus BOS 0/EOS 2; maximum 256 model IDs. Common message budget 64 is unused by code-only mode. Dynamic batch-longest tokenizer padding supplies masks; PAD ID 1 is recorded. Padding side/mask defaults are not explicitly fixed in the source/config and need runtime parity checks. Positive score is float32 softmax column 1; historical prediction uses eval/no-gradient mode with CUDA FP16 autocast. Baseline threshold 0.50 and development-tuned threshold 0.24 remain distinct; no deployment threshold is activated.
+
+Architecture/config identifies RobertaForSequenceClassification, 12 layers/heads, hidden size 768 and vocabulary 50,265. It omits explicit num_labels/id2label/label2id; training explicitly requests two labels, but checkpoint-specific mapping remains blocked. Generic labels also require attestation. No file edits to repair the original mapping are authorized. Complete-tokenizer checks and a safetensors header/offset/classifier-shape validator do not load tensors or certify native compatibility.
+
+### Environment proposal and observations
+
+Both inspected Python environments are Python 3.12.0 and lack torch/transformers/safetensors/tokenizers/numpy/huggingface-hub. Optional bounded native probing reports no installed runtime. NVIDIA MX150, driver 582.67 and 2,048 MiB were observed; CUDA wheel compatibility/toolkit/execution remain unverified.
+
+Proposed isolated CPU pins, not installed: torch 2.14.1 (CPU index), Transformers 5.16.1, safetensors 0.8.0, tokenizers 0.23.1 and NumPy 2.2.6. Full transitive resolution/hash lock and compatibility are not verified. Saved Transformers 5.16.1 versus research requirements 5.18.0 and Docker Python 3.10 versus local Python 3.12 are provenance conflicts to resolve. No package installation, upgrade, virtual-environment creation or model download was performed. Detailed proposed commands and resource estimates are in `inference-runtime-setup.md`.
+
+### Verification results
+
+- Recovery tests plus prior suite: **97 passed, 1 warning in 12.68 seconds**; all existing 66 tests preserved and passing, 31 synthetic recovery cases added.
+- Synthetic tests cover approved ZIP metadata, original unsafe filenames including Windows separators/NUL, traversal, duplicates/case conflicts, links, executables, unapproved artifacts, size/expansion limits, bounded central-directory parsing, exclusive staging, hashes, missing weights, missing trust, incomplete tokenizer, invalid config/mapping, safetensors header rejection, registry compatibility and promotion refusal.
+- CLI `status`: explicit `blocked_no_operator_checkpoint_supplied` JSON report; no automatic source search.
+- CLI `environment --probe-torch`: generated JSON reports in default and FastAPI environments; runtime unavailable, no installs.
+- Compile checks succeeded. `git diff --check` clean. No changes to scientific src/data/reports/models, frozen manifests, research requirements, database schema, RLS or platform inference readiness.
+- Existing Starlette/httpx TestClient deprecation warning remains; no test failure.
+
+### Security and remaining blockers
+
+Metadata preflight precedes extraction; exact file/layout allowlists, original-name validation, size/entry/expansion bounds, link/reparse rejection, descriptor identity checks, streaming copies and exclusive unique staging prevent ordinary archive traversal/overwrite attacks. No `extractall`, pickle/joblib deserialization, remote model code, model download, HTTP recovery endpoint or external AI service exists. Reports omit operator filesystem paths and terminal output is fixed status/IDs/reason codes. Partial failed staging is never approved. Hostile concurrent administrator mutation of local storage is outside this operator-tool threat model.
+
+Blockers: authentic operator recovery input; matching trusted hashes; complete native-compatible tokenizer/model metadata; reviewed label attestation; complete pinned isolated dependencies; successful CPU load and exact preprocessing/numerical development replay. Inference loadability is `not_tested`, replay is false and platform approval is false even when synthetic artifact checks pass. The promotion function unconditionally refuses automatic approval.
+
+### Exact next commands
+
+From repository root, no new packages are required for the recovery CLI:
+
+```powershell
+python platform/backend/scripts/checkpoint_recovery.py status
+python platform/backend/scripts/checkpoint_recovery.py environment --probe-torch
+python platform/backend/scripts/checkpoint_recovery.py inspect-zip --archive 'C:\operator-selected\checkpoint.zip' --member-prefix best_model
+python platform/backend/scripts/checkpoint_recovery.py stage-zip --archive 'C:\operator-selected\checkpoint.zip' --member-prefix best_model
+python platform/backend/scripts/checkpoint_recovery.py hashes --stage-id recovery-REPLACE_WITH_RETURNED_32_HEX_ID
+python platform/backend/scripts/checkpoint_recovery.py verify --stage-id recovery-REPLACE_WITH_RETURNED_32_HEX_ID
+platform/backend/.venv/Scripts/python.exe -m pytest platform/backend/tests -q --tb=short
+```
+
+Paths/IDs above are operator placeholders, not existing recovered artifacts. The verify command returns exit 2 while readiness remains blocked. Operator directory staging is also documented. There is deliberately no load/replay/promote command yet.
+
+Phase 4B.2 should recover authentic bytes, resolve mapping/environment provenance and implement a separately reviewed offline CPU load/replay tool using pre-approved synthetic and development fixtures only. No final held-out evaluation or production worker enablement belongs to checkpoint recovery.

@@ -1,0 +1,6 @@
+# PROPOSAL ONLY: not installed or compatibility-certified. Torch installed separately from CPU index.
+transformers==5.16.1
+safetensors==0.8.0
+tokenizers==0.23.1
+numpy==2.2.6
+# Resolve, review and hash-lock transitive dependencies before any checkpoint load.
