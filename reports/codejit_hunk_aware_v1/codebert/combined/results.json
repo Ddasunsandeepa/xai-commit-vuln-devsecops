@@ -216,7 +216,7 @@
       }
     }
   ],
-  "seconds": 70.33029341697693,
+  "seconds": 70.37502670288086,
   "config": {
     "train": "reports/codejit_train_val_v2/train_manifest.csv",
     "val": "reports/codejit_train_val_v2/val_manifest.csv",
