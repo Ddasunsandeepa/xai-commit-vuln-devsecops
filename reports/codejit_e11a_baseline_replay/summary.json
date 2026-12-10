@@ -1,7 +1,7 @@
 {
   "experiment": "E11-A",
-  "created_at": "2026-12-09T06:52:23.596517+00:00",
-  "git_head": "cb86c5e7ca9bee0d4c964146d85c29ae049b657b",
+  "created_at": "2026-12-10T04:30:04.720249+00:00",
+  "git_head": "0061bd63d7e882e57a36c9ea836e28aa0495173a",
   "cohort": "development_validation",
   "validation_rows": 323,
   "validation_repositories": 63,
@@ -69,8 +69,8 @@
     "replay_pass": false
   },
   "runtime": {
-    "inference_seconds": 4.448301188000187,
-    "mean_ms_per_commit": 13.771830303406151,
+    "inference_seconds": 4.351284688000305,
+    "mean_ms_per_commit": 13.471469622291966,
     "peak_gpu_allocated_mb": 519.75048828125
   },
   "heldout_test_accessed": false
