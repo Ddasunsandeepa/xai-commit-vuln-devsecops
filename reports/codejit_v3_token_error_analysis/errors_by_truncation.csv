@@ -1,7 +1,7 @@
 model,true_label,label_group,relevant_truncated,n,errors,error_rate,error_kind
-codebert_message,0,negative,False,154,22,0.14285714285714285,FP
+codebert_message,0,negative,False,154,19,0.12337662337662338,FP
 codebert_message,0,negative,True,5,1,0.2,FP
-codebert_message,1,positive,False,159,58,0.36477987421383645,FN
+codebert_message,1,positive,False,159,59,0.3710691823899371,FN
 codebert_message,1,positive,True,5,1,0.2,FN
 codebert_code,0,negative,False,9,0,0.0,FP
 codebert_code,0,negative,True,150,33,0.22,FP
@@ -11,9 +11,9 @@ codebert_combined,0,negative,False,2,0,0.0,FP
 codebert_combined,0,negative,True,157,22,0.14012738853503184,FP
 codebert_combined,1,positive,False,3,3,1.0,FN
 codebert_combined,1,positive,True,161,72,0.4472049689440994,FN
-graphcodebert_message,0,negative,False,154,34,0.22077922077922077,FP
+graphcodebert_message,0,negative,False,154,35,0.22727272727272727,FP
 graphcodebert_message,0,negative,True,5,1,0.2,FP
-graphcodebert_message,1,positive,False,159,41,0.2578616352201258,FN
+graphcodebert_message,1,positive,False,159,40,0.25157232704402516,FN
 graphcodebert_message,1,positive,True,5,1,0.2,FN
 graphcodebert_code,0,negative,False,9,0,0.0,FP
 graphcodebert_code,0,negative,True,150,35,0.23333333333333334,FP
