@@ -21,6 +21,8 @@ node_modules/
 .next/
 dist/
 
-data/
 literature
+
+data/
+
 models/
