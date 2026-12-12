@@ -1,0 +1,22 @@
+{
+  "experiment": "E11-B1",
+  "attempt": 1,
+  "status": "failed_baseline_gate",
+  "original_script_sha256": "b6fab6064cddefd1b9cee05f56956bfe85de1cbf6b96c54dbbb524daaed22079",
+  "corrected_script_sha256": "8bc320c854b0b3609672d1837e0b89d1197253d8c1139959d78b86b5556e903e",
+  "failed_baseline": {
+    "max_absolute_difference": 0.5049472004175186,
+    "mean_absolute_difference": 0.23153956566617215,
+    "classification_disagreements": 176,
+    "tolerance": 0.0001
+  },
+  "correction": [
+    "Restore E11-A2 AutoTokenizer loading",
+    "Restore E11-A2 AutoModel loading",
+    "Restore original device conversion order",
+    "Restore original tokenizer padding behavior",
+    "Restore original message budget argument"
+  ],
+  "root_cause_confirmed": false,
+  "heldout_test_accessed": false
+}
