@@ -1,0 +1,53 @@
+{
+  "experiment": "E11-D2",
+  "git_head": "483016a9a57f2673420be37936935250532c7385",
+  "validation_commits": 323,
+  "validation_repositories": 63,
+  "fold_seed": 98,
+  "fold_count": 5,
+  "repository_overlap": 0,
+  "pre_fit_lock_verified": true,
+  "historical_metric_parity_passed": true,
+  "lightweight_classifier_fitting_performed": true,
+  "lightweight_model_fits": 20,
+  "transformer_retraining": false,
+  "new_transformer_inference": false,
+  "heldout_test_accessed": false,
+  "hyperparameter_search": false,
+  "output_rows": {
+    "structural_oof_predictions.csv": 1615,
+    "structural_baseline_metrics.csv": 5,
+    "structural_fold_metrics.csv": 25,
+    "logistic_coefficients.csv": 20,
+    "primary_comparison_predictions.csv": 3553,
+    "primary_comparison_metrics.csv": 55,
+    "paired_size_predictions.csv": 323,
+    "paired_size_metrics.csv": 5,
+    "aggregation_diagnostics.csv": 252,
+    "score_structure_associations.csv": 252
+  },
+  "output_fingerprints": {
+    "structural_oof_predictions.csv": "692dbc4fa2c33d487c526084182182a0850b2d116f871bd8f84a8b63716bdf76",
+    "structural_baseline_metrics.csv": "12adb78531e136127951ba7aaa191456c7b964b27e98b002667ef8261a6b1b20",
+    "structural_fold_metrics.csv": "30a58c229e9dbb4b10f3a9925391ed84796a9d59a4f9755f833632ba3d254009",
+    "logistic_coefficients.csv": "99555b1108735eabc637d84e066c6f72acbe6996be9671cb34e4701bfb2d63ae",
+    "primary_comparison_predictions.csv": "5a8c1a3587a73e9b2d77be35a0f0cc729818b830ba8ea17903e65b43b2f6928f",
+    "primary_comparison_metrics.csv": "bfd955fb847eaa752b77906c13a64ae3b1d35f66a01702f535494e4b92e29da6",
+    "paired_size_predictions.csv": "592020f01a674cd76a5adefec0686e06e5999864eacf226206925b9469977f9a",
+    "paired_size_metrics.csv": "a03338e994567cb11cfe0d89afc0c2c369d0416f89c7f2c3722df7e9a693cc0c",
+    "aggregation_diagnostics.csv": "212bff7917285ac8ec436f1c4e6c89b5cbffb262c71c50da2c407ee7bee91d5b",
+    "score_structure_associations.csv": "08f14c621d7549e1d139c84d5c9c9a21950a2fa5799df06427356bfa840b8ed9"
+  },
+  "elapsed_seconds": 5.082848445003037,
+  "limitations": [
+    "Development validation cohort only",
+    "Structural baselines are diagnostic",
+    "Out-of-fold evaluation uses frozen grouped folds",
+    "Transformer configurations previously studied on validation",
+    "Structural associations do not establish causal shortcuts",
+    "Size subgroup metrics may be unstable for rare classes",
+    "Aggregation comparisons do not isolate window count causally",
+    "Spearman associations are descriptive",
+    "No production prevalence or calibration claims"
+  ]
+}
