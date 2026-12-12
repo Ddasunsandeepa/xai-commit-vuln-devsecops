@@ -1,0 +1,56 @@
+{
+  "experiment": "E11-C3",
+  "validation_commits": 323,
+  "validation_repositories": 63,
+  "heldout_test_accessed": false,
+  "training_performed": false,
+  "model_inference_performed": false,
+  "methods": [
+    "contiguous",
+    "uniform",
+    "greedy"
+  ],
+  "budgets": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "greedy_policy": {
+    "anchor": "first_candidate",
+    "objectives_in_order": [
+      "new_changed_lines",
+      "new_hunks",
+      "new_files",
+      "new_content_tokens",
+      "lowest_candidate_index"
+    ]
+  },
+  "greedy_coverage_rows": 2261,
+  "combined_coverage_rows": 6783,
+  "aggregate_rows": 63,
+  "paired_rows": 4522,
+  "logical_window_rows": 17922,
+  "greedy_trace_rows": 6439,
+  "matched_per_commit_window_counts": true,
+  "nested_coverage_verification": true,
+  "trace_coverage_parity": true,
+  "budget_one_parity": true,
+  "exhausted_candidate_parity": true,
+  "shared_window_input_hash_parity": true,
+  "shared_unique_windows": 5563,
+  "membership_and_selection_seconds": 4.4815167149899935,
+  "elapsed_seconds": 33.39946978700027,
+  "git_head": "bba14446db97c0ca79892ef7723bfa75ddcc2792",
+  "limitations": [
+    "Greedy selection is not globally optimal.",
+    "Partial changed-line coverage is the primary objective.",
+    "Structural coverage does not establish classification improvement.",
+    "Equal window counts do not imply equal token counts or runtime.",
+    "Selection timing excludes parsing and tokenization.",
+    "Development validation findings are exploratory."
+  ]
+}

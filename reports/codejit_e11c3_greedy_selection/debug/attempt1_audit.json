@@ -1,0 +1,10 @@
+{
+  "experiment": "E11-C3",
+  "status": "implementation_corrected",
+  "original_error": "Mixed tuple and list sorting",
+  "original_sha256": "6c2f577c0fcd96fc317fe839c4eaa4379b066dbf6fe1f5c55d8b2efca72a7ec1",
+  "corrected_sha256": "bf380717fe97df45d403c3764be8457ec558e0d01c5cb832fdfc6493883c2ffa",
+  "selection_objective_changed": false,
+  "experimental_protocol_changed": false,
+  "heldout_test_accessed": false
+}
