@@ -1,0 +1,8 @@
+{
+  "experiment": "E11-D4",
+  "source_git_commit": "89644db351eb5253fd058befb5bbf4fa406c700e",
+  "protocol_sha256": "7a97c8ceafcd8b42f6d91af0abd0680b3a07196b2f0ace3033fc19fca7318a7a",
+  "script_sha256": "db99cde44df033502718344675e39f6af79bb86559195f5a25fae4f844527582",
+  "source_inventory_sha256": "fe597687a154086559e2d9eb5894958a06c46275a7206e6654a7694e7929e11c",
+  "heldout_test_accessed": false
+}

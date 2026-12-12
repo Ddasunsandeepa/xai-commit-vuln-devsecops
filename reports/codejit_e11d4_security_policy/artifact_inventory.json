@@ -1,0 +1,120 @@
+{
+  "experiment": "E11-D4",
+  "status": "development_analysis_completed",
+  "source_git_commit": "89644db351eb5253fd058befb5bbf4fa406c700e",
+  "artifact_count_excluding_inventory": 22,
+  "heldout_test_accessed": false,
+  "deployment_policy_selected": false,
+  "artifacts": [
+    {
+      "path": "src/analyze_codejit_e11d4_security_policy.py",
+      "bytes": 24005,
+      "sha256": "db99cde44df033502718344675e39f6af79bb86559195f5a25fae4f844527582"
+    },
+    {
+      "path": "src/plot_codejit_e11d4_results.py",
+      "bytes": 9204,
+      "sha256": "fb4c13e70e32620df45e0a96eeff9a0eefca8c1c21bafb167e5cc252f598560d"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/bootstrap_intervals.csv",
+      "bytes": 2866,
+      "sha256": "98049e89068804d688ef81bc2a98e53844c5006323e662a42e0aa32a136dfbcd"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/bootstrap_replicates.csv",
+      "bytes": 8146834,
+      "sha256": "1e1508afa73eb7eacd0a6f2a4020e07f0745024b67e9cf448c6ff4dc8539a0d8"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/coverage_matched_metrics.csv",
+      "bytes": 7068,
+      "sha256": "301428e033913c0c17e4a98fdd5775b1bdaacb419a0904cc766f9590a95e595e"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/execution_lock.json",
+      "bytes": 402,
+      "sha256": "416d2a68646d57378c54d2bf2dc94f21d0b5f7114748fd80d9d22bf906311450"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/figures/asymmetric_policy_workload.png",
+      "bytes": 122835,
+      "sha256": "ad76b4d725c6bb889010988aea120e1fa776dc7c663460887d617411d3f2b041"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/figures/brier_bootstrap_intervals.png",
+      "bytes": 78983,
+      "sha256": "7b2cc86b9377e91b1d0406e0648ea38f4980b2a7d65bdac243144f6be03d4c4f"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/figures/calibration_classification_tradeoffs.png",
+      "bytes": 97076,
+      "sha256": "c34861380c467293c34309bc364891943c5c315d1d4872dbe42d1a4e8c2a2092"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/figures/coverage_matched_security_errors.png",
+      "bytes": 344049,
+      "sha256": "4b3dfaa4cb3de0e5837af64616c9a8a25e93ae37a40f982a9dc12bc7f0b9aa38"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/figures/coverage_matched_selective_risk.png",
+      "bytes": 252055,
+      "sha256": "d0f4d5e2d00baef27d3eb5d0ae82c65d19162965ac514fd1c90b889656e001f1"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/figures/visibility_gate_effects.png",
+      "bytes": 355358,
+      "sha256": "74c2d521a0384db807495528721142683265214bc4c8fe7da7df80e2008fce4c"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/historical_metric_parity.csv",
+      "bytes": 1696,
+      "sha256": "ed267f0737a85fac2af95ee0ce7e1ba98162f27e5f87adcb9042518d83bcff87"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/label_structure_summary.csv",
+      "bytes": 454,
+      "sha256": "5689362d1d1e9c45afedc8a0fafdaef301d14b8f03f86a3d41b4417023b10bca"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/low_risk_visibility.csv",
+      "bytes": 1526,
+      "sha256": "08c22dd944dd0f10fade83cfdd1517f313c4c8628739587eb48faefc434ac3dd"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/protocol.json",
+      "bytes": 3862,
+      "sha256": "7a97c8ceafcd8b42f6d91af0abd0680b3a07196b2f0ace3033fc19fca7318a7a"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/research_notes.md",
+      "bytes": 8185,
+      "sha256": "0056ec734966b855ae8c7fd9cb8f3dde129b7b3c21876d290f39421eb3445c60"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/score_structure_correlations.csv",
+      "bytes": 1050,
+      "sha256": "6583ad1291d035526825aef1f523b52a4ca27fb2aa92fa63b1bb3031188b994b"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/security_policy_metrics.csv",
+      "bytes": 2547159,
+      "sha256": "5dd67a9023f60bd5fdcb1418c7ce96c1a1bad90e8d94e5ba2ea8430724a798bd"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/summary.json",
+      "bytes": 1569,
+      "sha256": "2cbc498d70b90ea9130af7010195fd9fe78337bb371335c5d9ef2f3811e3e65e"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/visibility_gate_comparison.csv",
+      "bytes": 1017294,
+      "sha256": "b64cfce5417a2db95ec3055c32d0f61ffb4b5759e4129e75f3a369caac3ab7c1"
+    },
+    {
+      "path": "reports/codejit_e11d4_security_policy/visibility_grid_summary.csv",
+      "bytes": 639,
+      "sha256": "cb749fb49243adf6cb7b205a6d2625fb2bbcdfde378b1bcefbcacd90104a40f7"
+    }
+  ]
+}
