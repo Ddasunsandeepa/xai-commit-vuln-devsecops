@@ -1,0 +1,82 @@
+{
+  "experiment": "E11-B2-controlled-fullpatch",
+  "validation_commits": 323,
+  "validation_repositories": 63,
+  "budgets": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "aggregations": [
+    "max",
+    "mean",
+    "top3_mean"
+  ],
+  "modes": [
+    "capped",
+    "full"
+  ],
+  "threshold": 0.5,
+  "batch_size": 4,
+  "maximum_sequence_length": 256,
+  "window_overlap": 32,
+  "window_stride": 222,
+  "baseline_check": {
+    "max_absolute_difference": 8.326672684688674e-17,
+    "mean_absolute_difference": 1.8732865276182982e-17,
+    "classification_disagreements": 0,
+    "tolerance": 0.0001,
+    "passed": true
+  },
+  "all_e11b1_configurations_verified": true,
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "cuda": "12.8",
+    "gpu": "Tesla T4",
+    "attention_implementation": "sdpa",
+    "float32_matmul_precision": "highest",
+    "deterministic_algorithms": false
+  },
+  "runtime": {
+    "preparation_seconds": 12.31793526599904,
+    "prefix_inference_seconds": 6.929517387001397,
+    "additional_inference_seconds": 115.85368266600017,
+    "total_inference_seconds": 122.78320005300156,
+    "unique_inference_inputs": 6446,
+    "logical_window_rows": 12816,
+    "peak_gpu_allocated_mib": 519.75048828125,
+    "elapsed_seconds": 152.18953044599948
+  },
+  "training_performed": false,
+  "heldout_test_accessed": false,
+  "limitations": [
+    "Validation analysis is exploratory.",
+    "Dataset labels are not independently verified vulnerabilities.",
+    "Byte-truncated subset contains only three negative labels.",
+    "Identical inputs share scores by design.",
+    "Cached inference is not an independent latency benchmark.",
+    "Window scores are not calibrated localization probabilities.",
+    "Extended window budgets do not guarantee full coverage."
+  ],
+  "reference_fingerprints": {
+    "reports/codejit_graphcodebert_v3/code/code/best_model/model.safetensors": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+    "reports/codejit_graphcodebert_v3/code/code/best_model/config.json": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+    "src/train_codejit_codebert.py": "ed48b8c4341f5c7dd43fdfe489995a6842e7a34f5cdadde0bd6e3a5b7c1d6b8e",
+    "src/analyze_codejit_e11b1_multiwindow.py": "8bc320c854b0b3609672d1837e0b89d1197253d8c1139959d78b86b5556e903e",
+    "reports/codejit_e11b1_multiwindow/budget_metrics.csv": "0dd0620efb7ce7b215daade398593345c287ff98ea26fcb4f7bd5a8f72f46e11",
+    "reports/codejit_e11b1_multiwindow/commit_predictions.csv": "bd63909704a4a9fafa14ded55ecada507ff41fc41405657064b75176b73a470b",
+    "reports/codejit_e11b1_multiwindow/coverage_summary.csv": "3cb935d765554bcf1be0aadd494e5b3ca0aa121f2b7ac9ec645682f42800a830",
+    "reports/codejit_e11b1_multiwindow/experiment_config.json": "1940d27247d2c0e39f38149ab4b2ba4ca5961943315da6c4196c52516711f923",
+    "reports/codejit_e11a2_numerical_stability/summary.json": "2837bd227c7dc706e1fb529d511dca6374b04a5559483f287ba58150467f184b"
+  },
+  "reachability_fingerprints": {
+    "summary.json": "ec5571da87edecf0d19155ca5fe8379a5015b09ea0184175ed4d181c3ec07c81",
+    "budget_reachability.csv": "b1600bb620740c880a0ec03208dba5d09e76f03378168a68e845f5916a44127b",
+    "commit_reachability.csv": "969a2af10e5d39023e61bf11403e3313f4fe1b4d7f039a4a4ae8c17bd362c711"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "experiment": "E11-B2-token-reachability",
+  "validation_commits": 323,
+  "validation_repositories": 63,
+  "byte_truncated_commits": 44,
+  "tokenizer_class": "RobertaTokenizer",
+  "budgets": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "original_byte_cap": 32768,
+  "capped_total_tokens": 1466143,
+  "full_total_tokens": 5675617,
+  "maximum_full_patch_tokens": 1375712,
+  "capped_tokenization_is_full_prefix_commits": 300,
+  "tokenization_and_window_analysis_seconds": 12.325564611999653,
+  "elapsed_seconds": 12.785567048000303,
+  "e11b1_window_count_parity": true,
+  "model_inference_performed": false,
+  "training_performed": false,
+  "heldout_test_accessed": false,
+  "limitations": [
+    "Token reachability is not vulnerability localization.",
+    "Byte truncation can change tokenization near the boundary.",
+    "Common-prefix divergence is not exact byte-offset mapping.",
+    "Window-count parity alone does not establish score parity.",
+    "Validation analysis is exploratory."
+  ],
+  "input_fingerprints": {
+    "reports/codejit_train_val_v3/val_manifest.csv": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+    "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer.json": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+    "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer_config.json": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+    "reports/codejit_e11b1_multiwindow/summary.json": "f93e3fee7fadddd0fd4ebc7373de9355dfc29377e7c27a1ab18ea32038bc199c",
+    "reports/codejit_e11b1_multiwindow/coverage_metrics.csv": "3793e3129eabb7d1f2c5317a8b7fb2bdab9608030a30625f1a25f70bfdca26b4",
+    "reports/codejit_e11b1_multiwindow/window_predictions.csv": "ba07a38e8b42afa18658bf5f9248eed113707c5348b3778e1fb89f4996dd96e9",
+    "src/run_codejit_large_baselines.py": "d19c5a05b0927298c08d82c05ea7259bcd29a30996c8b4970bc0af72d7b4a3f7"
+  }
+}
