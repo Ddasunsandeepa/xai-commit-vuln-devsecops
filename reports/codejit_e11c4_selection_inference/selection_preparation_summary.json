@@ -1,0 +1,27 @@
+{
+  "experiment": "E11-C4-selection-preparation",
+  "validation_commits": 323,
+  "validation_repositories": 63,
+  "heldout_test_accessed": false,
+  "training_performed": false,
+  "model_inference_performed": false,
+  "protocol_sha256": "31ba3a8e5aae2dce69a7e269bed15b1c14457249dd0e3d27c677cb9eb3b6bc57",
+  "verified_existing_window_rows": 53766,
+  "random_window_rows": 53766,
+  "random_coverage_rows": 6783,
+  "combined_logical_window_rows": 107532,
+  "combined_coverage_rows": 13566,
+  "unique_candidate_locations": 11696,
+  "unique_commit_model_inputs": 11690,
+  "matched_window_counts": true,
+  "shared_window_hash_parity": true,
+  "budget_one_parity": true,
+  "exhausted_candidate_parity": true,
+  "random_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "elapsed_seconds": 45.31132725099815,
+  "git_head": "a88235d8f95a596b680f1b3851ffea39f73ed052"
+}

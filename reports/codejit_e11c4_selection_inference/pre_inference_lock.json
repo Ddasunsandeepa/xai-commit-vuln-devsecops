@@ -1,0 +1,13 @@
+{
+  "experiment": "E11-C4-pre-inference-lock",
+  "heldout_test_accessed": false,
+  "fingerprints": {
+    "reports/codejit_e11c4_protocol.json": "31ba3a8e5aae2dce69a7e269bed15b1c14457249dd0e3d27c677cb9eb3b6bc57",
+    "src/codejit_random_window_selection.py": "d48d2e3638b2439211fb15a5560b1256fdc6c3e4f8bf529581d3543595c520cf",
+    "src/prepare_codejit_e11c4_selections.py": "d9da49a9a938bc3fe0317b296e2854ed99b380b0116cd17d4d1fd1178f1cec0c",
+    "reports/codejit_e11c4_selection_inference/random_window_selections.csv": "99ecee8492f4faaa02a1c29c7cd6c42b0d8897b03464b643f4a61e670e9b50ce",
+    "reports/codejit_e11c4_selection_inference/random_commit_coverage.csv": "8ce195071ddac460c5bca86bfc908b2a6e22a31a7a53e35a1e926cb8e864d8b9",
+    "reports/codejit_e11c4_selection_inference/selection_coverage_comparison.csv": "3dcfd47c8d60a9c9e92cd3cea92b657c0278d301be1143d879bd6d0da9fdeab5",
+    "reports/codejit_e11c4_selection_inference/selection_preparation_summary.json": "f75cd7567341a037509fbff6e275bb165e3722d5b2a57b1ccdb029762d6b8b9d"
+  }
+}
