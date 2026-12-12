@@ -1,5 +1,7 @@
 # Phase 4B.1: authentic checkpoint recovery tooling
 
+This report preserves the Phase 4B.1 audit. The subsequent checkpoint recovery, historical fingerprint correction and native diagnostics are recorded in the [Phase 4B.2 report](phase-4b2-offline-inference.md).
+
 ## Current outcome
 
 The operator has not supplied a recovery archive or directory. Authentic recovery is **blocked**, and no trained checkpoint has been recovered, staged, loaded or replayed. The existing approved directory has metadata/tokenizer files but no `model.safetensors`. No model or pretrained substitute was downloaded. Registry readiness and scan execution remain disabled.

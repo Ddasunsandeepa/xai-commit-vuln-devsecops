@@ -248,7 +248,7 @@ Generated local environment/status JSON reports are under ignored `platform/.rec
 
 ### Actual checkpoint and trust status
 
-Selected model: `codejit-graphcodebert-code`, immutable registry model version `research-v3-29d1307`. Approved original location: `reports/codejit_graphcodebert_v3/code/code/best_model/`; metadata exists, authentic `model.safetensors` remains missing. Operator recovery input: not supplied. Observed recovered weight checksum: unavailable.
+Phase 4B.1 audit snapshot. The selected model was `codejit-graphcodebert-code`, registry version `research-v3-29d1307`. At that audit, the original repository location had metadata and recovery input had yet to be supplied. Phase 4B.2 subsequently verified the staged authentic weights and ran isolated CPU and CUDA synthetic inference. Label approval, development replay and platform execution remain gated. [Phase 4B.2 report](phase-4b2-offline-inference.md)
 
 Expected historical weight SHA256 from the approved E10-C development summary:
 `e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7`.
