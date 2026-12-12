@@ -1,0 +1,6 @@
+fold,train_commits,evaluation_commits,train_repositories,evaluation_repositories,repository_overlap
+1,256,67,45,18,0
+2,251,72,55,8,0
+3,264,59,49,14,0
+4,262,61,54,9,0
+5,259,64,49,14,0

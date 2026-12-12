@@ -1,0 +1,108 @@
+{
+  "experiment": "E11-D3",
+  "title": "Reliability-aware calibration and selective prediction",
+  "source_git_commit": "c9f00af27a0d4464fe641a67a56952ea3802c0e6",
+  "source_inventory_sha256": "9ebeb959692f62ae79205968aff7415303410338a78b318b92a9db559dd86887",
+  "cohort": {
+    "commits": 323,
+    "repositories": 63,
+    "positives": 164,
+    "negatives": 159,
+    "scope": "development_validation"
+  },
+  "primary_configuration": {
+    "model": "GraphCodeBERT",
+    "selection": "greedy",
+    "window_budget": 8,
+    "aggregation": "max",
+    "classification_threshold": 0.5
+  },
+  "calibration_methods": [
+    "raw",
+    "sigmoid",
+    "isotonic",
+    "window_aware"
+  ],
+  "calibration_parameters": {
+    "epsilon": 1e-06,
+    "logistic_C": 1.0,
+    "logistic_solver": "lbfgs",
+    "logistic_max_iter": 2000,
+    "feature_scaling": "training_fold_only",
+    "isotonic_out_of_bounds": "clip",
+    "window_feature": "log1p_actual_windows"
+  },
+  "evaluation": {
+    "strategy": "repository_grouped_cross_fitting",
+    "folds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "reuse_frozen_d2_folds": true,
+    "repository_overlap_allowed": false,
+    "ece_bins": 10,
+    "ece_binning": "equal_width",
+    "primary_calibration_metric": "brier_score"
+  },
+  "metrics": [
+    "brier_score",
+    "log_loss",
+    "ece",
+    "accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "mcc",
+    "roc_auc",
+    "average_precision",
+    "false_positive_rate"
+  ],
+  "selective_prediction": {
+    "confidence_definition": "max(p, 1-p)",
+    "confidence_thresholds": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "abstention_action": "human_review",
+    "threshold_optimization": false
+  },
+  "subgroups": [
+    "all",
+    "<=8 KiB",
+    "8-32 KiB",
+    "32-128 KiB",
+    ">128 KiB"
+  ],
+  "transformer_retraining": false,
+  "new_transformer_inference": false,
+  "heldout_test_accessed": false,
+  "limitations": [
+    "Development cohort only",
+    "Transformer configuration previously selected",
+    "Calibration targets research labels",
+    "No production prevalence assumptions",
+    "Window-aware calibration may reinforce confounding",
+    "Fixed threshold comparisons are exploratory",
+    "No deployment policy selected in this experiment"
+  ],
+  "input_fingerprints": {
+    "primary_comparison_predictions.csv": "5a8c1a3587a73e9b2d77be35a0f0cc729818b830ba8ea17903e65b43b2f6928f",
+    "structural_cohort.csv": "9ea4855586348eeefa54f3a172f90ab50598ad2923e8d2fb881e45cf79b027b3",
+    "fold_assignments.csv": "839652066fffe96e7c4e89ba409a8bf2981d0617d09de288fb415c7b40d986b6",
+    "fold_inventory.csv": "beeb500960506fde1a14b6f62ad95a23c283f0cc26a24db1bb34a397f4ad87b5",
+    "paired_size_predictions.csv": "592020f01a674cd76a5adefec0686e06e5999864eacf226206925b9469977f9a",
+    "primary_comparison_metrics.csv": "bfd955fb847eaa752b77906c13a64ae3b1d35f66a01702f535494e4b92e29da6"
+  },
+  "calibration_cohort_sha256": "5b29064a7e95d306447412b5f3b37d9565da5630492e43395dbbaa18b858c883"
+}

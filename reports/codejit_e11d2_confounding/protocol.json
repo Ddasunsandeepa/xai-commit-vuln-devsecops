@@ -1,0 +1,104 @@
+{
+  "experiment": "E11-D2",
+  "title": "Patch-size, window-count and structural-coverage confounding analysis",
+  "source_git_commit": "483016a9a57f2673420be37936935250532c7385",
+  "validation_manifest_sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+  "source_predictions_sha256": "b8151cfd5323d411f7bff6104caea77f07157517b64b45f85dc41fe56cca71ed",
+  "cohort": {
+    "commits": 323,
+    "repositories": 63,
+    "positive_labels": 164,
+    "negative_labels": 159
+  },
+  "cross_validation": {
+    "method": "StratifiedGroupKFold",
+    "group": "repo",
+    "folds": 5,
+    "original_seed": 42,
+    "selected_seed": 98,
+    "candidate_seeds": [
+      42,
+      297
+    ],
+    "candidate_count": 256,
+    "selection_objective": "Mean squared relative deviation of total, positive and negative commit counts from fold targets",
+    "original_objective": 0.4564845727315852,
+    "selected_objective": 0.012112061069089625,
+    "model_performance_used_for_selection": false
+  },
+  "baseline_models": {
+    "always_positive": {},
+    "patch_size_lr": {
+      "features": [
+        "log_patch_bytes"
+      ],
+      "C": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "standardization": true
+    },
+    "window_count_lr": {
+      "features": [
+        "log_candidate_windows"
+      ],
+      "C": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "standardization": true
+    },
+    "combined_structural_lr": {
+      "features": [
+        "log_patch_bytes",
+        "log_candidate_windows"
+      ],
+      "C": 1.0,
+      "solver": "lbfgs",
+      "max_iter": 1000,
+      "standardization": true
+    },
+    "structural_random_forest": {
+      "features": [
+        "log_patch_bytes",
+        "log_candidate_windows"
+      ],
+      "n_estimators": 300,
+      "max_depth": 4,
+      "min_samples_leaf": 5,
+      "random_state": 42
+    }
+  },
+  "primary_transformer_comparison": {
+    "method": "greedy",
+    "reference": "contiguous",
+    "budget": 8,
+    "aggregation": "max",
+    "threshold": 0.5
+  },
+  "classification_threshold": 0.5,
+  "size_band_upper_bytes": [
+    8192,
+    32768,
+    131072
+  ],
+  "metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "mcc",
+    "roc_auc",
+    "average_precision"
+  ],
+  "hyperparameter_search": false,
+  "transformer_retraining": false,
+  "new_transformer_inference": false,
+  "heldout_test_accessed": false,
+  "limitations": [
+    "Development validation cohort only",
+    "Repository sizes are unequal",
+    "Cross-validation folds selected using label counts",
+    "Dataset labels are imperfect vulnerability proxies",
+    "Structural association does not establish causality",
+    "Baseline comparison is diagnostic rather than independent testing"
+  ]
+}

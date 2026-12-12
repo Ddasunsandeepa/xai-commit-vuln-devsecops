@@ -1,0 +1,49 @@
+{
+  "experiment": "E11-D3",
+  "protocol_sha256": "973e65b50147a5c2bce9942d8e38b5c7945e27567f0ce39ea047a68f9d583dde",
+  "validation_commits": 323,
+  "validation_repositories": 63,
+  "calibration_methods": [
+    "raw",
+    "sigmoid",
+    "isotonic",
+    "window_aware"
+  ],
+  "fold_count": 5,
+  "repository_overlap": 0,
+  "calibrator_fits": 15,
+  "historical_metric_parity_passed": true,
+  "input_integrity_passed": true,
+  "transformer_retraining": false,
+  "new_transformer_inference": false,
+  "threshold_optimization": false,
+  "heldout_test_accessed": false,
+  "output_rows": {
+    "oof_predictions.csv": 1292,
+    "calibration_metrics.csv": 20,
+    "fold_metrics.csv": 20,
+    "fold_audit.csv": 5,
+    "calibrator_parameters.csv": 15,
+    "reliability_bins.csv": 40,
+    "selective_prediction_metrics.csv": 200
+  },
+  "output_fingerprints": {
+    "oof_predictions.csv": "89d83cdc1d80e267f1efcd75ab9f86e56d9f95ab38a130e1651f3d020b759d43",
+    "calibration_metrics.csv": "5834285d23c6c2c36f17c31648fea4a4cc3de83cc93e40b632576ebef0a42265",
+    "fold_metrics.csv": "b4f3382e7df9fff2c84b83c60b4c137d11e56eb8bfed2be6cb334f312d8ae7da",
+    "fold_audit.csv": "07802cdec6f128048c7d2339e7d0c54c72d5f45d453b111f8b572fbfda1494d3",
+    "calibrator_parameters.csv": "bc9dddb70e0bbcc6b51ce76c0a97ee926276ad65b1b8fe804b4de32d322cbce6",
+    "reliability_bins.csv": "eee166d330933bcd7d1429ad78ea420c01b756c0e84bf42cd325d71dcc5837f9",
+    "selective_prediction_metrics.csv": "5611494cc0db093bbfea0dfe6e28450ec0f9d3b55f56084d70d5242ca7fbe00b"
+  },
+  "elapsed_seconds": 0.8017093460002798,
+  "limitations": [
+    "Development cohort only",
+    "Transformer configuration previously selected",
+    "Calibration targets research labels",
+    "No production prevalence assumptions",
+    "Window-aware calibration may reinforce confounding",
+    "Fixed threshold comparisons are exploratory",
+    "No deployment policy selected in this experiment"
+  ]
+}

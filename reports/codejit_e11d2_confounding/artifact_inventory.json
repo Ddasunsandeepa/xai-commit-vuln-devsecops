@@ -1,0 +1,157 @@
+{
+  "experiment": "E11-D2",
+  "source_git_commit": "483016a9a57f2673420be37936935250532c7385",
+  "heldout_test_accessed": false,
+  "lightweight_classifier_fitting_performed": true,
+  "lightweight_model_fits": 20,
+  "transformer_retraining": false,
+  "new_transformer_inference": false,
+  "artifact_count": 29,
+  "artifacts": [
+    {
+      "path": "reports/codejit_e11d2_confounding/aggregation_diagnostics.csv",
+      "bytes": 35117,
+      "sha256": "212bff7917285ac8ec436f1c4e6c89b5cbffb262c71c50da2c407ee7bee91d5b"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/figures/aggregation_recall_fpr_tradeoff.png",
+      "bytes": 174669,
+      "sha256": "31134eb65330b78b0222523aaddf60f4733e81a5836c92452e4ce2f15ff947aa"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/figures/coverage_vs_classification_gain.png",
+      "bytes": 116348,
+      "sha256": "478fa98f4fa0bc440d9585e3c9753d2d2735440709f2939bff1fb01d7af8e0df"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/figures/negative_score_inflation.png",
+      "bytes": 197398,
+      "sha256": "c155c06b4f69dd17509ee0ad28249f0b90373bd8c52a2d0cbe8cafaaab06c2ff"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/figures/score_structure_associations.png",
+      "bytes": 132815,
+      "sha256": "502ad3a53f406dfffb68b9ec25b17fc58dd74fdbe0e11b7301c1516b828a4992"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/figures/size_conditional_f1.png",
+      "bytes": 117164,
+      "sha256": "5b5e7d036f39e1b46dc4491778cd0d36bcd5ce5348c8fc45ba904fe8defd0cf6"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/figures/structural_baseline_comparison.png",
+      "bytes": 130700,
+      "sha256": "e59d59aaa1723865a88e23eb5484299a394205aeff0d3553d6b524a31235d41a"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/figures/structural_feature_distributions.png",
+      "bytes": 147956,
+      "sha256": "4b20707ddefe4425ac7d7fee87d6aeb226f92b63019cf978f7f3b17dd552e373"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/fold_assignments.csv",
+      "bytes": 21288,
+      "sha256": "839652066fffe96e7c4e89ba409a8bf2981d0617d09de288fb415c7b40d986b6"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/fold_balance_search.csv",
+      "bytes": 9014,
+      "sha256": "00a226dee68e81b24f3d09a115ce490a51e14c2e9df01a3ce41f9d2e7feb9a7e"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/fold_inventory.csv",
+      "bytes": 255,
+      "sha256": "beeb500960506fde1a14b6f62ad95a23c283f0cc26a24db1bb34a397f4ad87b5"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/logistic_coefficients.csv",
+      "bytes": 1222,
+      "sha256": "99555b1108735eabc637d84e066c6f72acbe6996be9671cb34e4701bfb2d63ae"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/original_fold_inventory.csv",
+      "bytes": 256,
+      "sha256": "fdc35debb6d333b867d82360c88ac01abe614ad11815d6adc2603e59c41d0b5f"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/paired_size_metrics.csv",
+      "bytes": 1186,
+      "sha256": "a03338e994567cb11cfe0d89afc0c2c369d0416f89c7f2c3722df7e9a693cc0c"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/paired_size_predictions.csv",
+      "bytes": 70084,
+      "sha256": "592020f01a674cd76a5adefec0686e06e5999864eacf226206925b9469977f9a"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/pre_fit_lock.json",
+      "bytes": 1274,
+      "sha256": "2a6d3b75cb6d15ff401b19e07561498deee7b2d862ea2448c6a91fa0b941fe1d"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/primary_comparison_metrics.csv",
+      "bytes": 8798,
+      "sha256": "bfd955fb847eaa752b77906c13a64ae3b1d35f66a01702f535494e4b92e29da6"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/primary_comparison_predictions.csv",
+      "bytes": 406645,
+      "sha256": "5a8c1a3587a73e9b2d77be35a0f0cc729818b830ba8ea17903e65b43b2f6928f"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/protocol.json",
+      "bytes": 2756,
+      "sha256": "13150f8a328b52ab6bcc1468b1763a459abeebe56f50b13e0e0e9ee56ca52774"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/research_notes.md",
+      "bytes": 5313,
+      "sha256": "bdc6a636c1f1e1d519b7222aad13130939c690d60d49a99dfff2bf171be0e03d"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/score_structure_associations.csv",
+      "bytes": 24411,
+      "sha256": "08f14c621d7549e1d139c84d5c9c9a21950a2fa5799df06427356bfa840b8ed9"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/structural_associations.csv",
+      "bytes": 424,
+      "sha256": "57b367ab985edde492a3426ea7492a899b8e6a1fa11c9c5dcb3c6b8a08138c12"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/structural_baseline_metrics.csv",
+      "bytes": 946,
+      "sha256": "12adb78531e136127951ba7aaa191456c7b964b27e98b002667ef8261a6b1b20"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/structural_cohort.csv",
+      "bytes": 40393,
+      "sha256": "9ea4855586348eeefa54f3a172f90ab50598ad2923e8d2fb881e45cf79b027b3"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/structural_fold_metrics.csv",
+      "bytes": 3963,
+      "sha256": "30a58c229e9dbb4b10f3a9925391ed84796a9d59a4f9755f833632ba3d254009"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/structural_oof_predictions.csv",
+      "bytes": 179782,
+      "sha256": "692dbc4fa2c33d487c526084182182a0850b2d116f871bd8f84a8b63716bdf76"
+    },
+    {
+      "path": "reports/codejit_e11d2_confounding/summary.json",
+      "bytes": 2590,
+      "sha256": "5bae9671c88dcad3799d0e202ac1314d740ae2275dd81bb7f9cb8abea171e983"
+    },
+    {
+      "path": "src/analyze_codejit_e11d2_confounding.py",
+      "bytes": 25610,
+      "sha256": "6a969a4c2c33172ba1b1c1734d027fb2a9fffe22421663215a0b644f637aaf32"
+    },
+    {
+      "path": "src/plot_codejit_e11d2_results.py",
+      "bytes": 10746,
+      "sha256": "1cbeb977d9a6642910c81cd4ef68ab4dbb2809998073da0eb6a300f553004fe3"
+    }
+  ]
+}
