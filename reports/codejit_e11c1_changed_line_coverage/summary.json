@@ -1,0 +1,39 @@
+{
+  "experiment": "E11-C1",
+  "validation_commits": 323,
+  "validation_repositories": 63,
+  "heldout_test_accessed": false,
+  "training_performed": false,
+  "model_inference_performed": false,
+  "parser_failures": 0,
+  "window_workload_parity": true,
+  "offset_token_id_parity": true,
+  "budgets": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "byte_cap": 32768,
+  "content_tokens": 254,
+  "overlap": 32,
+  "stride": 222,
+  "total_changed_lines": 122937,
+  "empty_changed_lines": 9444,
+  "coverage_rows": 4522,
+  "aggregate_rows": 42,
+  "git_head": "3c7d21b980f59e86d95dde87fad07bf05ce5b853",
+  "elapsed_seconds": 36.158618313998886,
+  "limitations": [
+    "Coverage measures input visibility, not vulnerability localization.",
+    "Empty and unmapped content lines are excluded from mapped-token coverage denominators.",
+    "Token offsets are tokenizer-provided character spans.",
+    "Capped token coverage uses the capped token denominator.",
+    "Changed-line, hunk and file coverage use full-patch mapped denominators.",
+    "No classification improvement is established by this experiment.",
+    "Binary changes and non-hunk metadata are not counted as changed text lines."
+  ]
+}
