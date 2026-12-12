@@ -1,0 +1,35 @@
+{
+  "experiment": "E11-D4",
+  "source_git_commit": "89644db351eb5253fd058befb5bbf4fa406c700e",
+  "validation_commits": 323,
+  "validation_repositories": 63,
+  "input_integrity_passed": true,
+  "synthetic_self_tests_passed": true,
+  "historical_metric_parity_passed": true,
+  "bootstrap_replicates": 10000,
+  "bootstrap_conditional_on_fixed_oof": true,
+  "coverage_matching_passed": true,
+  "visibility_policy_invariants_passed": true,
+  "threshold_optimization": false,
+  "deployment_policy_selected": false,
+  "new_transformer_inference": false,
+  "transformer_retraining": false,
+  "heldout_test_accessed": false,
+  "output_rows": {
+    "bootstrap_intervals.csv": 18,
+    "bootstrap_replicates.csv": 180000,
+    "historical_metric_parity.csv": 24,
+    "coverage_matched_metrics.csv": 44,
+    "security_policy_metrics.csv": 14080,
+    "visibility_gate_comparison.csv": 12800
+  },
+  "output_fingerprints": {
+    "bootstrap_intervals.csv": "98049e89068804d688ef81bc2a98e53844c5006323e662a42e0aa32a136dfbcd",
+    "bootstrap_replicates.csv": "1e1508afa73eb7eacd0a6f2a4020e07f0745024b67e9cf448c6ff4dc8539a0d8",
+    "historical_metric_parity.csv": "ed267f0737a85fac2af95ee0ce7e1ba98162f27e5f87adcb9042518d83bcff87",
+    "coverage_matched_metrics.csv": "301428e033913c0c17e4a98fdd5775b1bdaacb419a0904cc766f9590a95e595e",
+    "security_policy_metrics.csv": "5dd67a9023f60bd5fdcb1418c7ce96c1a1bad90e8d94e5ba2ea8430724a798bd",
+    "visibility_gate_comparison.csv": "b64cfce5417a2db95ec3055c32d0f61ffb4b5759e4129e75f3a369caac3ab7c1"
+  },
+  "elapsed_seconds": 2.6897075360029703
+}

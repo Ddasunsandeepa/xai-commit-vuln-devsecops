@@ -1,0 +1,9 @@
+method,visibility_feature,evaluated_policies,affected_policies,policies_preventing_positive_low_risk,maximum_additional_reviews,maximum_positive_low_risk_prevented,maximum_negative_low_risk_redirected
+isotonic,complete_line_coverage_greedy,320,160,96,12,2,10
+isotonic,partial_line_coverage_greedy,320,160,96,12,2,10
+raw,complete_line_coverage_greedy,320,80,24,5,1,4
+raw,partial_line_coverage_greedy,320,80,24,5,1,4
+sigmoid,complete_line_coverage_greedy,320,128,48,10,2,8
+sigmoid,partial_line_coverage_greedy,320,128,48,10,2,8
+window_aware,complete_line_coverage_greedy,320,0,0,0,0,0
+window_aware,partial_line_coverage_greedy,320,0,0,0,0,0
