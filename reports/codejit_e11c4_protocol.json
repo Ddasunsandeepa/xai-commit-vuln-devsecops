@@ -1,0 +1,108 @@
+{
+  "experiment": "E11-C4",
+  "research_head": "a88235d8f95a596b680f1b3851ffea39f73ed052",
+  "validation_commits": 323,
+  "validation_repositories": 63,
+  "positive_labels": 164,
+  "negative_labels": 159,
+  "model": "GraphCodeBERT-code-only-v3",
+  "training_performed": false,
+  "heldout_test_accessed": false,
+  "content_tokens": 254,
+  "maximum_sequence_length": 256,
+  "window_overlap": 32,
+  "window_stride": 222,
+  "budgets": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "methods": [
+    "contiguous",
+    "uniform",
+    "greedy",
+    "random_42",
+    "random_123",
+    "random_2026"
+  ],
+  "random_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "random_policy": "Shared prefix anchor followed by a deterministic per-commit random permutation of remaining candidate windows, nested across budgets.",
+  "aggregations": [
+    "max",
+    "mean",
+    "top3_mean"
+  ],
+  "threshold": 0.5,
+  "batch_size": 4,
+  "device": "cuda:0",
+  "precision": "float32",
+  "matmul_precision": "highest",
+  "reference_score_tolerance": 0.0001,
+  "primary_comparison": {
+    "method": "greedy",
+    "reference": "contiguous",
+    "budget": 8,
+    "aggregation": "max",
+    "metric": "f1"
+  },
+  "secondary_metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "mcc",
+    "roc_auc",
+    "average_precision",
+    "tn",
+    "fp",
+    "fn",
+    "tp"
+  ],
+  "subsets": [
+    "all",
+    "byte_truncated",
+    "not_byte_truncated"
+  ],
+  "expected_logical_window_rows": 107532,
+  "expected_commit_prediction_rows": 40698,
+  "expected_metric_rows": 378,
+  "random_reporting": "Report all seeds separately and summarize their mean, standard deviation and range.",
+  "input_fingerprints": {
+    "reports/codejit_e11c2_uniform_selection/summary.json": "4c6ee2eb7282d56895798bb1b0f795c9516be5617abe954def783b5cef7baa93",
+    "reports/codejit_e11c2_uniform_selection/window_selections.csv": "a7c67f8aa4f6c0e4ac84801eb97dc582dc2fa0117086b92305a5950c377ecd4e",
+    "reports/codejit_e11c2_uniform_selection/commit_coverage.csv": "6ec05fcd34b980df8eba67aafaffc2e1eb8fb256cc1fbf30fc4a10887a86c788",
+    "reports/codejit_e11c3_greedy_selection/summary.json": "797964ed71e3e7c6d385ad99ec72a81581316b18669de2ba90fe42d303866810",
+    "reports/codejit_e11c3_greedy_selection/window_selections.csv": "f7502b8de022655484fbffb640659f28c8d98f87c8dbd3a66e14078dd560ea66",
+    "reports/codejit_e11c3_greedy_selection/commit_coverage.csv": "8ee8280fa5a73402a80ee9a59935cf7dd369842b206665226c440e7fe375fb39",
+    "reports/codejit_e11c3_greedy_selection/greedy_selection_trace.csv": "f35879fd2e78af7d0aad481638526d95e20104dbffee9fc18b6876f8075f6655",
+    "reports/codejit_e11b2_fullpatch/summary.json": "cc5332a971492e5927541998980f01e1ef40987f7422a20b3d30eb5d147a1a79",
+    "reports/codejit_e11b2_fullpatch/window_predictions.csv": "c653fa0772bed4f1e5bf2694b4b389ae60fe2ec3298a69b876f5dc64c33d36d8",
+    "reports/codejit_e11b2_fullpatch/commit_predictions.csv": "07e413355d7a6aa8388a038e6410dcce7647f2873fcc00da2dafe873882116a5",
+    "reports/codejit_e11b2_fullpatch/budget_metrics.csv": "8b72e8b1079f082559ebcea3529bf1836838881d96acdaefc4491ed2f1b92f5d",
+    "src/analyze_codejit_e11b2_fullpatch.py": "1da990f72dbc232fe0946a608be157355ab918310eea88a396b24da06d3a097c",
+    "src/analyze_codejit_e11c2_uniform_selection.py": "bf01580346c54a42513f1b00975035a55d1782b33df4cb89d9f69d4ae230eb10",
+    "src/analyze_codejit_e11c3_greedy_selection.py": "2a100d00508e761cab1acf6581247ac81b336675abfccd6976254622cb70cd36",
+    "src/codejit_greedy_window_selection.py": "bf380717fe97df45d403c3764be8457ec558e0d01c5cb832fdfc6493883c2ffa",
+    "reports/codejit_train_val_v3/val_manifest.csv": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+    "reports/codejit_graphcodebert_v3/code/code/best_model/model.safetensors": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+    "reports/codejit_graphcodebert_v3/code/code/best_model/config.json": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+    "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer.json": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+    "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer_config.json": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+    "src/run_codejit_large_baselines.py": "d19c5a05b0927298c08d82c05ea7259bcd29a30996c8b4970bc0af72d7b4a3f7"
+  },
+  "limitations": [
+    "Exploratory development-validation evaluation.",
+    "Primary comparison specified after structural analysis.",
+    "Window scores are not calibrated vulnerability probabilities.",
+    "Matched window counts do not guarantee identical token counts.",
+    "Deduplicated inference runtime is not per-method latency.",
+    "Random seeds are not independent validation datasets."
+  ]
+}
