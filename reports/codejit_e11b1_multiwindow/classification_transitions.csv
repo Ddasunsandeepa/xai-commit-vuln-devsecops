@@ -1,0 +1,16 @@
+budget,aggregation,fn_recovered,tp_lost,fp_introduced,fp_corrected,prediction_changes
+1,max,0,0,0,0,0
+1,mean,0,0,0,0,0
+1,top3_mean,0,0,0,0,0
+2,max,11,0,12,0,23
+2,mean,7,15,6,14,42
+2,top3_mean,7,15,6,14,42
+4,max,25,0,25,0,50
+4,mean,10,21,7,16,54
+4,top3_mean,15,18,11,10,54
+8,max,36,0,31,0,67
+8,mean,13,30,9,18,70
+8,top3_mean,27,12,21,8,68
+16,max,41,0,33,0,74
+16,mean,13,36,10,19,78
+16,top3_mean,35,9,24,5,73

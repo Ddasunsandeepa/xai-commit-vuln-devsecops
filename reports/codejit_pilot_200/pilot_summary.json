@@ -1,6 +1,6 @@
 {
   "source_csv": "data/raw/jit_candidate/CodeJIT/Data/CodeJIT_Dataset_Commit_Hash.csv",
-  "utc_generated": "2026-12-10T03:19:16.752103+00:00",
+  "utc_generated": "2026-12-12T04:07:45.616195+00:00",
   "selected": 200,
   "status_counts": {
     "ok": 195,

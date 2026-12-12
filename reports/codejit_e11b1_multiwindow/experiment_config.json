@@ -1,0 +1,55 @@
+{
+  "experiment": "E11-B1",
+  "model": "frozen GraphCodeBERT code-only",
+  "validation_rows": 323,
+  "validation_repositories": 63,
+  "max_patch_bytes": 32768,
+  "max_length": 256,
+  "content_length": 254,
+  "overlap": 32,
+  "stride": 222,
+  "budgets": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "aggregation_methods": [
+    "max",
+    "mean",
+    "top3_mean"
+  ],
+  "batch_size": 4,
+  "precision": "FP32",
+  "threshold": 0.5,
+  "baseline_tolerance": 0.0001,
+  "training_performed": false,
+  "heldout_test_accessed": false,
+  "coverage_denominator": "all tokens within the selected 32768-byte prefix",
+  "changed_line_coverage_measured": false,
+  "window_scores_are_calibrated": false,
+  "environment": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "gpu": "Tesla T4",
+    "cuda": "12.8",
+    "float32_matmul_precision": "highest",
+    "deterministic_algorithms": false,
+    "attention_implementation": "sdpa"
+  },
+  "provenance": {
+    "reports/codejit_train_val_v3/val_manifest.csv": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+    "reports/codejit_graphcodebert_v3/code/code/validation_predictions.csv": "4cc0905bca894fa9f97f709d83eed9d387b8e91d02fc5947a64c0c2894430bc5",
+    "reports/codejit_graphcodebert_v3/code/code/best_model/config.json": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+    "reports/codejit_graphcodebert_v3/code/code/best_model/model.safetensors": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+    "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer.json": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+    "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer_config.json": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+    "src/train_codejit_codebert.py": "ed48b8c4341f5c7dd43fdfe489995a6842e7a34f5cdadde0bd6e3a5b7c1d6b8e",
+    "src/run_codejit_large_baselines.py": "d19c5a05b0927298c08d82c05ea7259bcd29a30996c8b4970bc0af72d7b4a3f7",
+    "reports/codejit_e11a2_numerical_stability/summary.json": "2837bd227c7dc706e1fb529d511dca6374b04a5559483f287ba58150467f184b",
+    "reports/codejit_e11a2_numerical_stability/stability_predictions.csv": "42b0641a7b95ca62e051375f94d9eae64f7f789be541df280a2d62773b32cfff"
+  },
+  "script_sha256": "8bc320c854b0b3609672d1837e0b89d1197253d8c1139959d78b86b5556e903e",
+  "git_head": "43b34f25966659589befc77d6055906f6eee6ac5"
+}
