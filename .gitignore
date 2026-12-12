@@ -39,3 +39,8 @@ pytorch_model*.bin
 
 # Local research archives
 *.zip.part*
+literature
+
+data/
+
+models/
