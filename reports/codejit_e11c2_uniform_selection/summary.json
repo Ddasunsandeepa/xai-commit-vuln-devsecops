@@ -1,0 +1,39 @@
+{
+  "experiment": "E11-C2",
+  "validation_commits": 323,
+  "validation_repositories": 63,
+  "heldout_test_accessed": false,
+  "training_performed": false,
+  "model_inference_performed": false,
+  "methods": [
+    "contiguous",
+    "uniform"
+  ],
+  "budgets": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "content_tokens": 254,
+  "stride": 222,
+  "coverage_rows": 4522,
+  "aggregate_rows": 42,
+  "paired_rows": 2261,
+  "logical_window_rows": 35844,
+  "contiguous_reference_parity": true,
+  "contiguous_reference_rows": 2261,
+  "matched_per_commit_window_counts": true,
+  "uniform_policy": "First window at budget one; otherwise integer-spaced candidate indices including first and last windows.",
+  "git_head": "00f6790c63ecee009672723d28b79fb28014a62e",
+  "elapsed_seconds": 32.502035192999756,
+  "limitations": [
+    "Window counts are matched, but actual processed token counts can differ.",
+    "Coverage does not establish vulnerability localization or classification improvement.",
+    "Uniform selections are not necessarily nested across budgets.",
+    "Development validation results are exploratory."
+  ]
+}
