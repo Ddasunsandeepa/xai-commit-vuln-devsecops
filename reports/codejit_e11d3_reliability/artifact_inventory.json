@@ -1,0 +1,115 @@
+{
+  "experiment": "E11-D3",
+  "source_git_commit": "c9f00af27a0d4464fe641a67a56952ea3802c0e6",
+  "artifact_count": 21,
+  "validation_commits": 323,
+  "validation_repositories": 63,
+  "heldout_test_accessed": false,
+  "artifacts": [
+    {
+      "path": "reports/codejit_e11d3_reliability/calibration_cohort.csv",
+      "bytes": 49592,
+      "sha256": "5b29064a7e95d306447412b5f3b37d9565da5630492e43395dbbaa18b858c883"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/calibration_metrics.csv",
+      "bytes": 4442,
+      "sha256": "5834285d23c6c2c36f17c31648fea4a4cc3de83cc93e40b632576ebef0a42265"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/calibrator_parameters.csv",
+      "bytes": 6069,
+      "sha256": "bc9dddb70e0bbcc6b51ce76c0a97ee926276ad65b1b8fe804b4de32d322cbce6"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/figures/automated_error_analysis.png",
+      "bytes": 363648,
+      "sha256": "390ba318283caeaea2672ec67e40d209bc036cef1deb60deefb8298937aeae65"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/figures/calibration_metric_comparison.png",
+      "bytes": 183960,
+      "sha256": "35fe96f3e489d7f270be483984beb8d65d2c0a5aa783662142cd6386bfe62594"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/figures/classification_tradeoffs.png",
+      "bytes": 87136,
+      "sha256": "a0accaff1ea0810415b463858e7248b41d8e904ca8297932cd451db0cd6d058c"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/figures/human_review_workload.png",
+      "bytes": 245626,
+      "sha256": "52041b721578387fd45c471905b3c412655d3ea5f622e13e20d700a47c8e6181"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/figures/reliability_diagrams.png",
+      "bytes": 481652,
+      "sha256": "b24f6c9e811c3eecd41e30b7192d8a23253112f5fbc01630e6da67f9f29e4034"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/figures/risk_coverage_curves.png",
+      "bytes": 225133,
+      "sha256": "4f977838d76e14891aeb40254c1c149354bff28ad72ceb9ba8bd42fa021ac1b8"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/figures/size_conditional_calibration.png",
+      "bytes": 117922,
+      "sha256": "23a8cbf856f14b608f4e9ea537b8ebf0d15e7280694dacb17752e7c2dff8d503"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/fold_audit.csv",
+      "bytes": 183,
+      "sha256": "07802cdec6f128048c7d2339e7d0c54c72d5f45d453b111f8b572fbfda1494d3"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/fold_metrics.csv",
+      "bytes": 4766,
+      "sha256": "b4f3382e7df9fff2c84b83c60b4c137d11e56eb8bfed2be6cb334f312d8ae7da"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/oof_predictions.csv",
+      "bytes": 227426,
+      "sha256": "89d83cdc1d80e267f1efcd75ab9f86e56d9f95ab38a130e1651f3d020b759d43"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/pre_fit_lock.json",
+      "bytes": 596,
+      "sha256": "12d1e3fe98b3ae4b46b147ac46e1ae5ab7e88f913084cd4c7d3738d9bbcb1d31"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/protocol.json",
+      "bytes": 3070,
+      "sha256": "973e65b50147a5c2bce9942d8e38b5c7945e27567f0ce39ea047a68f9d583dde"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/reliability_bins.csv",
+      "bytes": 2972,
+      "sha256": "eee166d330933bcd7d1429ad78ea420c01b756c0e84bf42cd325d71dcc5837f9"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/research_notes.md",
+      "bytes": 5026,
+      "sha256": "13af9a6d9a60c9138a2cda64426c85f1a4f3a3723b471219818a9129549629d9"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/selective_prediction_metrics.csv",
+      "bytes": 25011,
+      "sha256": "5611494cc0db093bbfea0dfe6e28450ec0f9d3b55f56084d70d5242ca7fbe00b"
+    },
+    {
+      "path": "reports/codejit_e11d3_reliability/summary.json",
+      "bytes": 1932,
+      "sha256": "2ea43d5fe97be9c8d9409e1962750b1e3aa8d809431d87edb1ceb9d0d1fde875"
+    },
+    {
+      "path": "src/analyze_codejit_e11d3_reliability.py",
+      "bytes": 18154,
+      "sha256": "1f56bdd3b64a2e480a15dc3392bee4eda603591f7e588bda7e82f7d48c04d122"
+    },
+    {
+      "path": "src/plot_codejit_e11d3_results.py",
+      "bytes": 9828,
+      "sha256": "82df406adb1caab792c5db5c43e7e1e28b05d6c7ede79d3743a10d293a5b81e7"
+    }
+  ]
+}
