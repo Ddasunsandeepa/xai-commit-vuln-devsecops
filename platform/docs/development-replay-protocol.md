@@ -2,7 +2,7 @@
 
 ## Scope and authorization
 
-This is a proposed protocol, not a completed experiment or implemented inference runner. The sealed 385-commit allocation, labels, patches, predictions and derived metrics remain out of scope. Phase 4B.1 reads no dataset rows or prediction files. It adds only recovery/metadata/environment tooling.
+Phase 4B.2 adds an isolated diagnostic runner and an operator-only replay callable. Development replay awaits authorization. The sealed 385-commit allocation, labels, patches, predictions and derived metrics are excluded. Phase 4B.2 read no dataset rows or prediction files.
 
 Before replay, the operator must explicitly provide the authentic checkpoint and approved development fixtures. Recover bytes without editing them; require the trusted historical weight/config digest and documented tokenizer provenance. Resolve checkpoint-specific label mapping via reviewed evidence/attestation rather than overwriting a research config. Establish a reviewed complete inference dependency lock. A public catalog's metadata cannot authorize replay or platform deployment.
 
@@ -54,4 +54,4 @@ python platform/backend/scripts/checkpoint_recovery.py hashes --stage-id recover
 python platform/backend/scripts/checkpoint_recovery.py verify --stage-id recovery-REPLACE_WITH_RETURNED_32_HEX_ID
 ```
 
-There is deliberately no `load`, `replay`, `promote`, HTTP upload or scan-execution command in Phase 4B.1. Phase 4B.2 must implement and review those bounded development checks after the checkpoint, label evidence and isolated runtime are supplied. Verification exits 2 while blocked; inspect the generated ignored JSON report, not a fabricated readiness flag.
+The recovery CLI above preserves its Phase 4B.1 behavior. The Phase 4B.2 report documents the synthetic and authentic tokenizer parity commands and the replay callable. Replay requires an approved label attestation, the frozen development allocation, reviewed per-patch extraction provenance and a job policy binding fixture hashes and runtime identity to the predeclared E11 tolerance of 0.0001. Per-commit score evidence stays in the operator-controlled external output. [Phase 4B.2 report](phase-4b2-offline-inference.md)

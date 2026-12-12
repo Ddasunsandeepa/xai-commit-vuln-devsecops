@@ -1,5 +1,7 @@
 # Isolated inference runtime proposal
 
+Phase 4B.2 verified synthetic diagnostic execution in an existing network-denied Docker image. The environment proposals below record the Phase 4B.1 audit. For the observed image, package inventory and current operator commands, see the [Phase 4B.2 report](phase-4b2-offline-inference.md).
+
 ## Observed environment, 2026-12-10
 
 Both the default Python and existing FastAPI virtual environment use Python 3.12.0. Neither contains PyTorch, Transformers, safetensors, tokenizers, NumPy or huggingface-hub. Optional bounded native probing reports the runtime unavailable; no model load was attempted.

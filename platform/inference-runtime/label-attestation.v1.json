@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "model_id": "codejit-graphcodebert-code",
+  "registry_model_version": "research-v3-29d1307",
+  "weights_sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+  "config_sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+  "evidence_commit": "d5026083bc4869c7cb9e1117de96c9f004252b8b",
+  "source_sha256": {
+    "src/train_codejit_graphcodebert.py": "26101976ad76079d562f6dd66f5c073c25148a89bd6b97bcf58c0c5626a83910",
+    "src/train_codejit_codebert.py": "ed48b8c4341f5c7dd43fdfe489995a6842e7a34f5cdadde0bd6e3a5b7c1d6b8e",
+    "src/run_codejit_large_baselines.py": "d19c5a05b0927298c08d82c05ea7259bcd29a30996c8b4970bc0af72d7b4a3f7",
+    "src/prepare_codejit_cohort.py": "c479ac3564e415667db06a7eed355b390605c6647c17aaff94df949a0b4af5c4"
+  },
+  "dataset_labels": {"0": "research_negative_label", "1": "research_positive_label"},
+  "status": "pending",
+  "reviewer": null,
+  "review_reference": null
+}

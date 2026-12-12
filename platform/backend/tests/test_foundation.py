@@ -10,7 +10,7 @@ from sqlalchemy.exc import IntegrityError
 from app.main import app
 from app.core.auth import Principal, get_principal, current_user
 from app.core.config import Settings
-from app.core.database import get_engine, set_context
+from app.core.database import get_db, get_engine, set_context
 from app.models.domain import Repository, ScanJob
 
 @pytest.fixture
@@ -128,9 +128,12 @@ def test_readiness_failure(client,monkeypatch):
 
 def test_invalid_request_redaction(client):
     identify("validation")
+    db = Mock(spec=Session)
+    app.dependency_overrides[get_db] = lambda: db
     response=client.post("/api/v1/organizations",json={"name":"x","slug":"INVALID","secret":"do-not-echo"})
     assert response.status_code==422
     assert "do-not-echo" not in response.text
+    assert not db.mock_calls
 
 def test_jwt_signature_issuer_audience_expiration(client,monkeypatch):
     from cryptography.hazmat.primitives.asymmetric import rsa
