@@ -1,0 +1,53 @@
+{
+  "experiment": "E11-D1",
+  "source_git_commit": "00c91cb9ef276c99360acbc424efe118143d8a4e",
+  "protocol_sha256": "ea97eefa9defbf8f84ba2e97af5be7a1aacc0522c4adb544ebb539dcba55c77d",
+  "commits": 323,
+  "repositories": 63,
+  "bootstrap_iterations": 10000,
+  "seed": 42,
+  "historical_metric_parity_passed": true,
+  "historical_metric_max_abs_difference": 2.220446049250313e-16,
+  "synthetic_metric_tests_passed": true,
+  "bootstrap_metric_reference_checks_passed": true,
+  "budget_one_equivalence_passed": true,
+  "primary_comparison": {
+    "method": "greedy",
+    "reference": "contiguous",
+    "budget": 8,
+    "aggregation": "max",
+    "metric": "f1",
+    "primary": true,
+    "observed_difference": 0.021668539066467596,
+    "bootstrap_mean": 0.021620974630055627,
+    "bootstrap_median": 0.021381859929958724,
+    "bootstrap_std": 0.007621707157767411,
+    "ci_lower": 0.007440459968245739,
+    "ci_upper": 0.037718906743007444,
+    "positive_fraction": 0.9984,
+    "zero_fraction": 0.0006,
+    "negative_fraction": 0.001,
+    "valid_replicates": 10000,
+    "invalid_replicates": 0,
+    "interval_excludes_zero": true
+  },
+  "repositories_with_prediction_changes": 9,
+  "repositories_with_corrected_errors": 8,
+  "leave_one_repository_out": {
+    "minimum_delta_f1": 0.018257999578661588,
+    "maximum_delta_f1": 0.02377405338299199,
+    "positive_delta_count": 63,
+    "most_influential_repository": "aawc___unrar"
+  },
+  "runtime_seconds": 11.867991289000202,
+  "training_performed": false,
+  "inference_performed": false,
+  "heldout_test_accessed": false,
+  "output_fingerprints": {
+    "repository_inventory.csv": "d2013c1e6f7d90e618f26a96556a62ad76b3469de1d8e20c07f833f9fbf169b3",
+    "bootstrap_replicates.csv": "b214d6f37ae70d69c999d3b861cbe6626370df4f1b1a915a5aabcbe6197d8257",
+    "confidence_intervals.csv": "63250b12a67a8f5f4320ab6cffd4de14c820f30840fef8c8a8750ee3665818ed",
+    "repository_influence.csv": "f83c090fc788d9247ad0804c06b9301afed4909a5862086731208f7e9a847a95",
+    "repository_multiplicities.csv": "27bb213253fee7f60b6c95ad6d167299bdd6b5e5036eb5d6f1916ef48fab7f68"
+  }
+}

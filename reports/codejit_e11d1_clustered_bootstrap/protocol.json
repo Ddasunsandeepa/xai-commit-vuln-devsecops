@@ -1,0 +1,80 @@
+{
+  "experiment": "E11-D1",
+  "source_experiment": "E11-C4",
+  "source_git_commit": "00c91cb9ef276c99360acbc424efe118143d8a4e",
+  "cohort": "development_validation",
+  "commits": 323,
+  "repositories": 63,
+  "positive_labels": 164,
+  "negative_labels": 159,
+  "bootstrap": {
+    "iterations": 10000,
+    "seed": 42,
+    "sampling_unit": "repository",
+    "sampling_with_replacement": true,
+    "paired_sampling": true,
+    "repositories_per_replicate": 63,
+    "confidence_level": 0.95,
+    "interval_method": "percentile",
+    "estimand": "commit_weighted_metric_difference"
+  },
+  "primary_comparison": {
+    "method": "greedy",
+    "reference": "contiguous",
+    "budget": 8,
+    "aggregation": "max",
+    "metric": "f1",
+    "threshold": 0.5
+  },
+  "secondary_metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "mcc",
+    "roc_auc",
+    "average_precision"
+  ],
+  "secondary_comparisons": {
+    "methods": [
+      "contiguous",
+      "uniform",
+      "random_42",
+      "random_123",
+      "random_2026"
+    ],
+    "budget_sensitivity": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64
+    ],
+    "aggregation": "max",
+    "interpretation": "exploratory_unadjusted"
+  },
+  "sensitivity_analysis": [
+    "leave_one_repository_out",
+    "repository_error_concentration"
+  ],
+  "undefined_metric_policy": {
+    "precision_zero_denominator": 0,
+    "recall_zero_denominator": 0,
+    "f1_zero_denominator": 0,
+    "mcc_zero_denominator": 0,
+    "single_class_ranking_metrics": "exclude_and_report"
+  },
+  "training_performed": false,
+  "inference_performed": false,
+  "heldout_test_accessed": false,
+  "fingerprints": {
+    "reports/codejit_train_val_v3/val_manifest.csv": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+    "reports/codejit_e11c4_selection_inference/commit_predictions.csv": "b8151cfd5323d411f7bff6104caea77f07157517b64b45f85dc41fe56cca71ed",
+    "reports/codejit_e11c4_selection_inference/budget_metrics.csv": "97cd31cd60cc3a2dfd9888e6d5d700dbe3c735f092991759f421ff830bb0410a",
+    "reports/codejit_e11c4_selection_inference/summary.json": "d2eb9546882efddbd0a75d0a28714fe4d0784a435bd6f23b349a4d5ce8a885e7",
+    "reports/codejit_e11c4_selection_inference/artifact_inventory.json": "b32d2d5503ac6c7481e3e3085525110f812f7cb4c085cc282c2bdfbae1d89adc",
+    "reports/codejit_e11c4_protocol.json": "31ba3a8e5aae2dce69a7e269bed15b1c14457249dd0e3d27c677cb9eb3b6bc57"
+  }
+}

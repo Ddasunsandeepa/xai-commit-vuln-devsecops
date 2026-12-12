@@ -1,0 +1,91 @@
+{
+  "experiment": "E11-D1",
+  "source_experiment": "E11-C4",
+  "source_git_commit": "00c91cb9ef276c99360acbc424efe118143d8a4e",
+  "artifact_count": 16,
+  "heldout_test_accessed": false,
+  "training_performed": false,
+  "inference_performed": false,
+  "artifacts": [
+    {
+      "path": "src/analyze_codejit_e11d1_clustered_bootstrap.py",
+      "bytes": 21856,
+      "sha256": "782bcfe6b5d7b3c3abd4f6f45ce32e74cf21d73300732a5c2f31d0ba96768772"
+    },
+    {
+      "path": "src/plot_codejit_e11d1_results.py",
+      "bytes": 7596,
+      "sha256": "d668f087b3c8339227a91159079b085a6f18a06b9e7644e7cac648a4806baeb4"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/bootstrap_replicates.csv",
+      "bytes": 1600502,
+      "sha256": "b214d6f37ae70d69c999d3b861cbe6626370df4f1b1a915a5aabcbe6197d8257"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/confidence_intervals.csv",
+      "bytes": 11018,
+      "sha256": "63250b12a67a8f5f4320ab6cffd4de14c820f30840fef8c8a8750ee3665818ed"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/figures/budget_confidence_intervals.png",
+      "bytes": 122023,
+      "sha256": "ce044ed5805a361de21f1f2ea2b20cce99704fc6b8b70f0d99a904cf148f6565"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/figures/control_confidence_intervals.png",
+      "bytes": 118087,
+      "sha256": "129cd2b6f73da69a4e94faf2703a5ae855941113f6c4b305afe770599a97f539"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/figures/leave_one_repository_out.png",
+      "bytes": 134405,
+      "sha256": "b75c991950775347d6c9276a2e052fa7a3c8077d1f34a614111851254a1b9720"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/figures/primary_bootstrap_distribution.png",
+      "bytes": 153432,
+      "sha256": "f9a9d7589bffdf99a59317baa8c5d7278a6d6782b07ec61f70a95f2f5d0fa635"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/figures/repository_influence.png",
+      "bytes": 221694,
+      "sha256": "1b53c17128ac601c1a53a028a36462c988833eecc270dd4f441d0e1fe2e2c9ed"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/figures/secondary_metric_intervals.png",
+      "bytes": 103756,
+      "sha256": "f4d967c9d6cf1c96439ae1a29e0811fc93bb0ebb2aa312dba255ae62f045cff0"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/protocol.json",
+      "bytes": 2442,
+      "sha256": "ea97eefa9defbf8f84ba2e97af5be7a1aacc0522c4adb544ebb539dcba55c77d"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/repository_influence.csv",
+      "bytes": 8983,
+      "sha256": "f83c090fc788d9247ad0804c06b9301afed4909a5862086731208f7e9a847a95"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/repository_inventory.csv",
+      "bytes": 2161,
+      "sha256": "d2013c1e6f7d90e618f26a96556a62ad76b3469de1d8e20c07f833f9fbf169b3"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/repository_multiplicities.csv",
+      "bytes": 1310199,
+      "sha256": "27bb213253fee7f60b6c95ad6d167299bdd6b5e5036eb5d6f1916ef48fab7f68"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/research_notes.md",
+      "bytes": 6405,
+      "sha256": "77ee954e579772f4269f4ea3f96a735652955103a34a4e16d9ff9fc7b85473ba"
+    },
+    {
+      "path": "reports/codejit_e11d1_clustered_bootstrap/summary.json",
+      "bytes": 2102,
+      "sha256": "d8693064043189c8707e8bb1a9b0ac64cb9cbe9040ac4d5daa628af4c3349473"
+    }
+  ]
+}
