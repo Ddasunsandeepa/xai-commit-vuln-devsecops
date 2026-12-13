@@ -3,10 +3,10 @@
   "heldout_test_accessed": false,
   "validation_rows": 323,
   "interventions": 290,
-  "replay_max_abs_error": 0.0011811256408691406,
+  "replay_max_abs_error": 0.0008290410041809082,
   "manifest_sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
-  "predictions_sha256": "3349d8b6ae640fb649e0acb0c928f3038f3b18c3e96cff33cde675469dff366c",
-  "checkpoint_sha256": "26024e64697e9d92c8fcc3c09c0b4b69908f019909a60e759a13a0c339e7c785",
+  "predictions_sha256": "a5e8d5064b83d6bec91761476bd62f63fc0e44a67e2adea1b4526f568494cab7",
+  "checkpoint_sha256": "76038953c50f686397766878d692e6a9b7bcc535d0307b1ad0e24b2c318cc3a3",
   "patterns": {
     "bug_reference": "(?im)^\\s*Bug\\s*:\\s*[^\\r\\n]*(?:\\r?\\n)?",
     "fix_word": "(?i)\\bfix(?:es|ed|ing)?\\b",
