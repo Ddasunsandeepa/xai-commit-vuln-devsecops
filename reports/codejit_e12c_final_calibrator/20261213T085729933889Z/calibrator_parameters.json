@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "method": "window_aware",
+  "fit_scope": "development_validation_only",
+  "commits": 323,
+  "repositories": 63,
+  "feature_count": 2,
+  "source": "reports/codejit_e11d3_reliability/calibration_cohort.csv",
+  "source_sha256": "5b29064a7e95d306447412b5f3b37d9565da5630492e43395dbbaa18b858c883",
+  "validation_manifest_sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+  "feature_source_sha256": "1f56bdd3b64a2e480a15dc3392bee4eda603591f7e588bda7e82f7d48c04d122",
+  "sklearn_version": "1.6.1",
+  "scaler_mean": [
+    0.36810395815194014,
+    1.8191180241729719
+  ],
+  "scaler_scale": [
+    1.214573460167864,
+    0.4811909458778917
+  ],
+  "coefficients": [
+    [
+      0.7870631227731125,
+      0.3367812852308732
+    ]
+  ],
+  "intercept": [
+    -0.002424156792515054
+  ],
+  "classes": [
+    0,
+    1
+  ],
+  "threshold": 0.5,
+  "heldout_test_accessed": false
+}
