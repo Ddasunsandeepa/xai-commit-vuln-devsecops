@@ -1,0 +1,8 @@
+{
+  "package_name": "codejit_original_checkpoint_recovery.zip",
+  "package_bytes": 2008864303,
+  "package_sha256": "8d975a8cfb434cb6dd7562df2a0822ae994b20bd65c132a05068eab2c0c6f11e",
+  "source_archive_sha256": "5af5887bc6d709e28e6e91a7e8c178a1d2f19e93b9442958341289c9760ffed5",
+  "checkpoint_count": 4,
+  "verified_checkpoint_files": 24
+}
