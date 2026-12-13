@@ -1,0 +1,82 @@
+[
+  {
+    "path": "src/extract_codejit_cohort_v2.py",
+    "bytes": 11059,
+    "sha256": "8719e6e3efde1acb666eadb67b80fc1a57f1c99ae525dde4b148f3e11d312f9a"
+  },
+  {
+    "path": "src/run_codejit_large_baselines.py",
+    "bytes": 11808,
+    "sha256": "d19c5a05b0927298c08d82c05ea7259bcd29a30996c8b4970bc0af72d7b4a3f7"
+  },
+  {
+    "path": "src/train_codejit_codebert.py",
+    "bytes": 15186,
+    "sha256": "ed48b8c4341f5c7dd43fdfe489995a6842e7a34f5cdadde0bd6e3a5b7c1d6b8e"
+  },
+  {
+    "path": "src/train_codejit_graphcodebert.py",
+    "bytes": 1305,
+    "sha256": "26101976ad76079d562f6dd66f5c073c25148a89bd6b97bcf58c0c5626a83910"
+  },
+  {
+    "path": "src/codejit_e12_baselines.py",
+    "bytes": 1835,
+    "sha256": "61c92ee1e5f22489059206d2a79a708ff654f25a9159941c7d2ec9719c86398f"
+  },
+  {
+    "path": "src/codejit_e12_transformer_replay.py",
+    "bytes": 5502,
+    "sha256": "95fb94d81a76622cb77e6a40903db4a68baa897eed1c506571c61820a0b192af"
+  },
+  {
+    "path": "src/codejit_e12_window_runner.py",
+    "bytes": 2065,
+    "sha256": "8490acc17825bec9d41b4693fdd54fa563b5071faa1cc9c9edd402db91e0eed7"
+  },
+  {
+    "path": "src/codejit_e12_structural_inference.py",
+    "bytes": 3340,
+    "sha256": "31a141973bf3eff238d87b27a860e56e03a023e0152a07727361770908b87db1"
+  },
+  {
+    "path": "src/analyze_codejit_e11b2_fullpatch.py",
+    "bytes": 24655,
+    "sha256": "1da990f72dbc232fe0946a608be157355ab918310eea88a396b24da06d3a097c"
+  },
+  {
+    "path": "src/analyze_codejit_e11c1_changed_line_coverage.py",
+    "bytes": 29253,
+    "sha256": "86558ff05d0aa3d330c8da0a9eeb9925b449b5a8e4e133281eed228acb537e96"
+  },
+  {
+    "path": "src/analyze_codejit_e11c2_uniform_selection.py",
+    "bytes": 16199,
+    "sha256": "bf01580346c54a42513f1b00975035a55d1782b33df4cb89d9f69d4ae230eb10"
+  },
+  {
+    "path": "src/codejit_greedy_window_selection.py",
+    "bytes": 5430,
+    "sha256": "bf380717fe97df45d403c3764be8457ec558e0d01c5cb832fdfc6493883c2ffa"
+  },
+  {
+    "path": "src/codejit_random_window_selection.py",
+    "bytes": 701,
+    "sha256": "d48d2e3638b2439211fb15a5560b1256fdc6c3e4f8bf529581d3543595c520cf"
+  },
+  {
+    "path": "src/analyze_codejit_e11d3_reliability.py",
+    "bytes": 18154,
+    "sha256": "1f56bdd3b64a2e480a15dc3392bee4eda603591f7e588bda7e82f7d48c04d122"
+  },
+  {
+    "path": "src/codejit_e12_evaluation_metrics.py",
+    "bytes": 4986,
+    "sha256": "3281e8c00e262d284ef1de8c709fbba793fab178797f7b988d0ef70526a9c52f"
+  },
+  {
+    "path": "src/analyze_codejit_e12_final_results.py",
+    "bytes": 6351,
+    "sha256": "6b9518bbcce64b79c7354000b57144fc7c5c3358120a111d25f3081a88dde2bc"
+  }
+]
