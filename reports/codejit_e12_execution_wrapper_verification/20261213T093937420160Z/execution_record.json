@@ -1,0 +1,19 @@
+{
+  "status": "development_verified",
+  "verification_passed": true,
+  "development_verification": true,
+  "repository_overlap": 0,
+  "manifest_commits": 323,
+  "manifest_repositories": 63,
+  "evaluated_commits": 323,
+  "evaluated_repositories": 63,
+  "failed_extractions": 0,
+  "extraction_coverage": 1.0,
+  "candidate_count": 17,
+  "prediction_count": 5491,
+  "protocol_sha256": "e1d074a6f2123209f5b4eb96024eb87824346e286bffc671a6447db139d8b16b",
+  "predictions_sha256": "4e8fb55f5f74091f01b87f14b3cd619cb82a6e11b8bac5a936402af4f9ebc9df",
+  "accounting_sha256": "d7e4a618acfe018f1b0545cf4c8c67c87f021afed70ff5cbe7f8ed95684ae033",
+  "structural_audit_sha256": "656af8a0030bbd1fd09502332bd040c8dbe44d78e3c19df2c0d8d07a6840e2a9",
+  "heldout_test_accessed": false
+}

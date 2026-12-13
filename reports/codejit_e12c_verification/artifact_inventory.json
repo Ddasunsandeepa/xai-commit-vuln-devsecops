@@ -1,0 +1,32 @@
+[
+  {
+    "path": "reports/codejit_e12b_protocol/protocol_draft.json",
+    "bytes": 8111,
+    "sha256": "c988e5fba4f3858e04b827c66fae70447a404e56f86c34547578ed987c8da164"
+  },
+  {
+    "path": "reports/codejit_e12c_verification/environment.json",
+    "bytes": 215,
+    "sha256": "d91652c8ac0b334b9e91965d870cbb89a0dae32b726b52c1869d813e9e95391f"
+  },
+  {
+    "path": "reports/codejit_e12c_verification/metric_parity.csv",
+    "bytes": 3127,
+    "sha256": "49c401c65a4c9066bc2d7f44870258895f4300b703269fe225c9f7f7da39073d"
+  },
+  {
+    "path": "reports/codejit_e12c_verification/verification.json",
+    "bytes": 665,
+    "sha256": "164c6066e5be01b934af5f396558545045f4be8fa44588d7ac06f31d62628751"
+  },
+  {
+    "path": "src/codejit_e12_evaluation_metrics.py",
+    "bytes": 4986,
+    "sha256": "3281e8c00e262d284ef1de8c709fbba793fab178797f7b988d0ef70526a9c52f"
+  },
+  {
+    "path": "src/analyze_codejit_e12_final_results.py",
+    "bytes": 6351,
+    "sha256": "6b9518bbcce64b79c7354000b57144fc7c5c3358120a111d25f3081a88dde2bc"
+  }
+]

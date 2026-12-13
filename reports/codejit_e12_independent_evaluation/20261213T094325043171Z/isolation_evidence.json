@@ -1,0 +1,10 @@
+{
+  "manifest_sha256": "bbc366fe19aa1311f382b68a0378c6500f66ff6c7baf819f54c6c60e64cd87f3",
+  "manifest_git_blob": "2c69e3ed9bcc1f8f90737e2c80ecd96a6d776db1",
+  "independent_commits": 385,
+  "independent_repositories": 100,
+  "repository_overlap": 0,
+  "repository_isolation_verified": true,
+  "heldout_test_accessed": true,
+  "inference_performed": false
+}

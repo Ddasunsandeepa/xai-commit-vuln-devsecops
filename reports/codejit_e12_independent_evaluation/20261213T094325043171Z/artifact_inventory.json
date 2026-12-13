@@ -1,0 +1,82 @@
+[
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/access_started.json",
+    "bytes": 221,
+    "sha256": "5b523b93611701202bc59306b2e0a3f6fd3c12b14aebaf0aa129fe34ca6ad22b"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/analysis/extraction_coverage_by_label.csv",
+    "bytes": 143,
+    "sha256": "1c9450e356d05bde804a6e8083db11257e569c7528a7c83160aaebc28203e591"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/analysis/extraction_failures.csv",
+    "bytes": 2340,
+    "sha256": "c6279e825be7ed727863d15d399cfb29e2eb7c2b89e78574853e259a5e29a689"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/analysis/independent_metrics.csv",
+    "bytes": 4700,
+    "sha256": "663a483d10465e910dbc63c2f435ff349c0b152509a0bdaf0303f35dd5711fd9"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/analysis/primary_bootstrap_replicates.csv",
+    "bytes": 258844,
+    "sha256": "e40d851dfb75be6b19a3b50222d78cb29360efa68eee05a51cade64fb738214c"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/analysis/summary.json",
+    "bytes": 1085,
+    "sha256": "e2b15d7855e3adc8cd1133a53660b691ec6059789b1ba3389890591ee583a260"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/completion_summary.json",
+    "bytes": 1095,
+    "sha256": "7fa692cb6857523a082f79f5d4b8cc6cf9896f00e60b7db700d26194241a9da6"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/execution/execution_record.json",
+    "bytes": 768,
+    "sha256": "60d67ee8ebf7f3e2c6c316f0a9ed7cdd5b8d3f2537cf99c3bfdf92908a0f0338"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/execution/execution_started.json",
+    "bytes": 151,
+    "sha256": "f1143b21306a184f386adf3724cec85d530112bbc14b20b9f8c94b2c1a9eca4c"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/execution/extraction_accounting.csv",
+    "bytes": 52599,
+    "sha256": "f27a3f9eb2e199d68f38566c7ee9f5a7e07e8008dba382c64838132d6ce73663"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/execution/predictions.csv",
+    "bytes": 606386,
+    "sha256": "46dd77045892fe04b43e837d296156652ccf6fc8cd9f8b6cac59d41065ae6e01"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/execution/structural_audit.csv",
+    "bytes": 428872,
+    "sha256": "239e0786668236770807106a8c3633e2f4dca239041415a604e5a1956635f437"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/extraction.log",
+    "bytes": 20445,
+    "sha256": "cca8329e029f0b0c73e0cbe4eac5c1e7c1f0fc3db07a3d68ab4f9d3b11d2d7f1"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/extraction_command.json",
+    "bytes": 463,
+    "sha256": "63e22281a44d9ba5d5ccbe85acdfd2858c44424b7bfdb849663e9ea270b15279"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/extraction_summary.json",
+    "bytes": 810,
+    "sha256": "9221b1a249e8f3e7afd52b2ba477c43a66fa9a48cfc78f3816d0835967aebad6"
+  },
+  {
+    "path": "reports/codejit_e12_independent_evaluation/20261213T094325043171Z/isolation_evidence.json",
+    "bytes": 356,
+    "sha256": "3b87edeef0c2db794816c69bab9db6907de6548326a63fed223ac69c11dd2581"
+  }
+]

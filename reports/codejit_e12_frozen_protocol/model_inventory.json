@@ -1,0 +1,164 @@
+[
+  {
+    "candidate": "codebert_message",
+    "filename": "config.json",
+    "bytes": 713,
+    "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+  },
+  {
+    "candidate": "codebert_message",
+    "filename": "model.safetensors",
+    "bytes": 498612824,
+    "sha256": "1e9f9718e0f5aca5c68f223a0e7cc0a42a3c2e4f7a61d6c5773d4a0a5bc4b82c"
+  },
+  {
+    "candidate": "codebert_message",
+    "filename": "tokenizer.json",
+    "bytes": 3558648,
+    "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+  },
+  {
+    "candidate": "codebert_message",
+    "filename": "tokenizer_config.json",
+    "bytes": 388,
+    "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+  },
+  {
+    "candidate": "codebert_code",
+    "filename": "config.json",
+    "bytes": 713,
+    "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+  },
+  {
+    "candidate": "codebert_code",
+    "filename": "model.safetensors",
+    "bytes": 498612824,
+    "sha256": "5eab7ea54c7568e87e50682cc642b066b9116b594c1f678c1a91abbd7e22ad1d"
+  },
+  {
+    "candidate": "codebert_code",
+    "filename": "tokenizer.json",
+    "bytes": 3558648,
+    "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+  },
+  {
+    "candidate": "codebert_code",
+    "filename": "tokenizer_config.json",
+    "bytes": 388,
+    "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+  },
+  {
+    "candidate": "codebert_combined",
+    "filename": "config.json",
+    "bytes": 713,
+    "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+  },
+  {
+    "candidate": "codebert_combined",
+    "filename": "model.safetensors",
+    "bytes": 498612824,
+    "sha256": "259646cd800367283dc3baef3b67b570653a27334d73f76d153e2954f64a9287"
+  },
+  {
+    "candidate": "codebert_combined",
+    "filename": "tokenizer.json",
+    "bytes": 3558648,
+    "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+  },
+  {
+    "candidate": "codebert_combined",
+    "filename": "tokenizer_config.json",
+    "bytes": 388,
+    "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+  },
+  {
+    "candidate": "graphcodebert_message",
+    "filename": "config.json",
+    "bytes": 748,
+    "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+  },
+  {
+    "candidate": "graphcodebert_message",
+    "filename": "model.safetensors",
+    "bytes": 498612824,
+    "sha256": "f11d3796530f94931d1b099ca7499009e78ffe87abcce4802fe949d1afbebcfe"
+  },
+  {
+    "candidate": "graphcodebert_message",
+    "filename": "tokenizer.json",
+    "bytes": 3558642,
+    "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+  },
+  {
+    "candidate": "graphcodebert_message",
+    "filename": "tokenizer_config.json",
+    "bytes": 388,
+    "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+  },
+  {
+    "candidate": "graphcodebert_code",
+    "filename": "config.json",
+    "bytes": 748,
+    "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+  },
+  {
+    "candidate": "graphcodebert_code",
+    "filename": "model.safetensors",
+    "bytes": 498612824,
+    "sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7"
+  },
+  {
+    "candidate": "graphcodebert_code",
+    "filename": "tokenizer.json",
+    "bytes": 3558642,
+    "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+  },
+  {
+    "candidate": "graphcodebert_code",
+    "filename": "tokenizer_config.json",
+    "bytes": 388,
+    "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+  },
+  {
+    "candidate": "graphcodebert_combined",
+    "filename": "config.json",
+    "bytes": 748,
+    "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+  },
+  {
+    "candidate": "graphcodebert_combined",
+    "filename": "model.safetensors",
+    "bytes": 498612824,
+    "sha256": "4bb45ad25818900fcbdc54ffad2f53db67e008e1ca6f1e9d1276ca93b814aff7"
+  },
+  {
+    "candidate": "graphcodebert_combined",
+    "filename": "tokenizer.json",
+    "bytes": 3558642,
+    "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+  },
+  {
+    "candidate": "graphcodebert_combined",
+    "filename": "tokenizer_config.json",
+    "bytes": 388,
+    "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+  },
+  {
+    "candidate": "tfidf_lr_message",
+    "filename": "tfidf_lr_message.joblib",
+    "bytes": 240662,
+    "sha256": "add5dd167c952601c6aabc53f983b763471db174002741e8ee543d24934e1fbf"
+  },
+  {
+    "candidate": "tfidf_lr_code",
+    "filename": "tfidf_lr_code.joblib",
+    "bytes": 274333,
+    "sha256": "7340cb1535aed2f5a80ebec71b516007381dee5732d3c2314925a6590673e5ee"
+  },
+  {
+    "candidate": "tfidf_lr_combined",
+    "filename": "tfidf_lr_combined.joblib",
+    "bytes": 275634,
+    "sha256": "02edfed2ec55b449ef7c41d23c1773e1f5dbe2fca200730024f77ca5e5b602c1"
+  }
+]

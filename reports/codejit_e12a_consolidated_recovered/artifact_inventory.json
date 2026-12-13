@@ -1,0 +1,37 @@
+[
+  {
+    "path": "reports/codejit_e12a_consolidated_recovered/figures/predictive_budget_comparison.png",
+    "bytes": 188284,
+    "sha256": "04863b35764622a4aeb6dc8fa0dd01462a9cdc87e19965d6bf72b9364f168cab"
+  },
+  {
+    "path": "reports/codejit_e12a_consolidated_recovered/figures/security_error_tradeoffs.png",
+    "bytes": 88597,
+    "sha256": "ad428b77bb2f325470860f07741628d18f0bc1ff159957fcafdaa38de0b04121"
+  },
+  {
+    "path": "reports/codejit_e12a_consolidated_recovered/figures/structural_visibility.png",
+    "bytes": 175601,
+    "sha256": "2d34a284e56df45b5eecb1e3751857dd328d9c7ba18601637cc5d10f076ba9a0"
+  },
+  {
+    "path": "reports/codejit_e12a_consolidated_recovered/pareto_configurations.csv",
+    "bytes": 18924,
+    "sha256": "2b31cdbdc5c0d83da320710003a58dba98d6fa2f1031d8d26784bdc099be3b24"
+  },
+  {
+    "path": "reports/codejit_e12a_consolidated_recovered/predictive_comparison.csv",
+    "bytes": 26377,
+    "sha256": "ff963ca2dd9b75f6b8b64874c0f2043687ff153e3434d6216df2ae3f1f67475d"
+  },
+  {
+    "path": "reports/codejit_e12a_consolidated_recovered/structural_predictive_comparison.csv",
+    "bytes": 27129,
+    "sha256": "ad892515d84b86f6a2fc5443a59d1e41f2dcec612a8fe5658c3bba9fda57535b"
+  },
+  {
+    "path": "reports/codejit_e12a_consolidated_recovered/summary.json",
+    "bytes": 773,
+    "sha256": "4350b6939ba662f0e62ff59ce6463e96377b19b62e4c765d2a76a67a4389c036"
+  }
+]

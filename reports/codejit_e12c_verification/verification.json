@@ -1,0 +1,18 @@
+{
+  "synthetic_metrics_passed": true,
+  "historical_metric_parity_passed": true,
+  "checkpoint_integrity_passed": true,
+  "runtime_verified": true,
+  "historical_checkpoint_provenance_verified": false,
+  "conventional_baseline_contract_verified": false,
+  "six_transformer_replay_verified": false,
+  "greedy_runner_replay_verified": false,
+  "calibrator_fit_verified": false,
+  "independent_extraction_contract_verified": false,
+  "cohort_failure_policy_frozen": false,
+  "repository_isolation_gate_verified": false,
+  "final_runner_verified": false,
+  "final_protocol_frozen": false,
+  "heldout_test_accessed": false,
+  "independent_evaluation_authorized": false
+}

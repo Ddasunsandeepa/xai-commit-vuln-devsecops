@@ -1,0 +1,10 @@
+{
+  "manifest_path": "reports/codejit_cohort_v1/cohort_manifest.csv",
+  "original_commit": "2ee92b85d36a9af93e3d061a9195fa261526fd1c",
+  "original_git_blob": "2c69e3ed9bcc1f8f90737e2c80ecd96a6d776db1",
+  "current_git_blob": "2c69e3ed9bcc1f8f90737e2c80ecd96a6d776db1",
+  "historical_blob_match": true,
+  "expected_independent_commits": 385,
+  "expected_independent_repositories": 100,
+  "manifest_contents_accessed": false
+}

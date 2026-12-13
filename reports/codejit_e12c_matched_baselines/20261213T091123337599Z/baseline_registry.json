@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "train_commits": 1263,
+  "validation_commits": 323,
+  "train_repositories": 326,
+  "validation_repositories": 63,
+  "repository_overlap": 0,
+  "train_manifest_sha256": "22fe1a4a193865c47ab1276752d82f4c4b7ca65c9128882a363df938be124981",
+  "validation_manifest_sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+  "implementation_sha256": "61c92ee1e5f22489059206d2a79a708ff654f25a9159941c7d2ec9719c86398f",
+  "sklearn_version": "1.6.1",
+  "configuration": {
+    "seed": 42,
+    "max_patch_bytes": 32768,
+    "max_features": 15000,
+    "threshold": 0.5
+  },
+  "models": [
+    {
+      "candidate": "tfidf_lr_message",
+      "filename": "tfidf_lr_message.joblib",
+      "bytes": 240662,
+      "sha256": "add5dd167c952601c6aabc53f983b763471db174002741e8ee543d24934e1fbf",
+      "reload_prediction_parity": true
+    },
+    {
+      "candidate": "tfidf_lr_code",
+      "filename": "tfidf_lr_code.joblib",
+      "bytes": 274333,
+      "sha256": "7340cb1535aed2f5a80ebec71b516007381dee5732d3c2314925a6590673e5ee",
+      "reload_prediction_parity": true
+    },
+    {
+      "candidate": "tfidf_lr_combined",
+      "filename": "tfidf_lr_combined.joblib",
+      "bytes": 275634,
+      "sha256": "02edfed2ec55b449ef7c41d23c1773e1f5dbe2fca200730024f77ca5e5b602c1",
+      "reload_prediction_parity": true
+    }
+  ],
+  "heldout_test_accessed": false
+}

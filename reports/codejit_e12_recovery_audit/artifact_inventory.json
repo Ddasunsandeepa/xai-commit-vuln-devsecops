@@ -1,0 +1,37 @@
+[
+  {
+    "path": "reports/codejit_e12_recovery_audit/checkpoint_hashes.csv",
+    "bytes": 4211,
+    "sha256": "6ac7775883452f752eb5f596773c960d1057a647afd6a89951fbaf721139bef3"
+  },
+  {
+    "path": "reports/codejit_e12_recovery_audit/checkpoint_verification.csv",
+    "bytes": 1357,
+    "sha256": "174332a1d4d469ff3610d7c99d2f998c6e962a55a915289a43c7efa8cd2a891f"
+  },
+  {
+    "path": "reports/codejit_e12_recovery_audit/development_record_preflight.csv",
+    "bytes": 139563,
+    "sha256": "9ceb2a47b3639b4ab41a03d808e2adc9a7144e7b289f20f04c0502a551203241"
+  },
+  {
+    "path": "reports/codejit_e12_recovery_audit/historical_csv_audit.csv",
+    "bytes": 662,
+    "sha256": "16ddc746fe5e6dba0b62af64c6bdc23f00c994924855cee7f7fc8d243ae01acc"
+  },
+  {
+    "path": "reports/codejit_e12_recovery_audit/historical_csv_differences.csv",
+    "bytes": 3161,
+    "sha256": "002498e716dc3dc81ac7a4711b1bbc2e19f7d0b565a941a779ce60352e9afa54"
+  },
+  {
+    "path": "reports/codejit_e12_recovery_audit/historical_json_differences.csv",
+    "bytes": 37597,
+    "sha256": "5b6f5fc3cca82ee0ff1cbd77b39363080fa917fc3b4df9e21e17d36b10c22f71"
+  },
+  {
+    "path": "reports/codejit_e12_recovery_audit/summary.json",
+    "bytes": 1399,
+    "sha256": "bf370c08a84814887755848274ec75c819f654f14ee885b4e31a3a73b6bc88f1"
+  }
+]

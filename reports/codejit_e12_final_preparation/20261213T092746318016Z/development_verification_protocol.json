@@ -1,0 +1,110 @@
+{
+  "experiment": "E12-independent-evaluation",
+  "version": 2,
+  "status": "development_verification",
+  "development": {
+    "train_commits": 1263,
+    "train_repositories": 326,
+    "validation_commits": 323,
+    "validation_repositories": 63,
+    "train_manifest_sha256": "22fe1a4a193865c47ab1276752d82f4c4b7ca65c9128882a363df938be124981",
+    "validation_manifest_sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1"
+  },
+  "independent_cohort": {
+    "expected_manifest_commits": 385,
+    "expected_manifest_repositories": 100,
+    "access_authorized": false,
+    "allow_test_based_tuning": false,
+    "allow_test_based_candidate_selection": false,
+    "allow_silent_exclusions": false
+  },
+  "evaluation_candidates": [
+    "always_positive",
+    "tfidf_lr_message",
+    "tfidf_lr_code",
+    "tfidf_lr_combined",
+    "codebert_message",
+    "codebert_code",
+    "codebert_combined",
+    "graphcodebert_message",
+    "graphcodebert_code",
+    "graphcodebert_combined",
+    "contiguous8",
+    "uniform8",
+    "greedy8",
+    "random8_seed42",
+    "random8_seed123",
+    "random8_seed2026",
+    "greedy8_window_aware"
+  ],
+  "primary_hypothesis": {
+    "candidate": "greedy8",
+    "comparator": "contiguous8",
+    "endpoint": "f1_difference",
+    "direction": "greater_than_zero"
+  },
+  "primary_configuration": {
+    "architecture": "GraphCodeBERT",
+    "input_mode": "code",
+    "patch_mode": "full",
+    "max_sequence_length": 256,
+    "content_window_length": 254,
+    "stride": 222,
+    "window_budget": 8,
+    "aggregation": "max",
+    "classification_threshold": 0.5
+  },
+  "statistics": {
+    "bootstrap_unit": "repository",
+    "paired_resampling": true,
+    "replicates": 10000,
+    "seed": 42,
+    "confidence_level": 0.95,
+    "interval_method": "percentile",
+    "primary_comparison_count": 1,
+    "secondary_comparisons": "exploratory",
+    "refit_models_inside_bootstrap": false
+  },
+  "failure_policy": {
+    "expected_denominator": 385,
+    "report_all_extraction_failures": true,
+    "common_evaluable_cohort": true,
+    "silent_exclusions": false,
+    "unexpected_inference_failure": "abort",
+    "replacement_commits_allowed": false
+  },
+  "runtime": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "sklearn": "1.6.1",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "gpu": "Tesla T4",
+    "transformer_precision": "fp16",
+    "structural_precision": "fp32",
+    "batch_size": 4,
+    "matmul_precision": "highest"
+  },
+  "security_policy": {
+    "mode": "advisory_only",
+    "automatic_blocking": false,
+    "automatic_security_clearance": false,
+    "low_risk_means_safe": false
+  },
+  "artifact_hashes": {
+    "checkpoint_registry": "c008dc267a7fc9e3e90d3342b553e0f961061cb008c3d65bd29f84366d57f47d",
+    "baseline_registry": "b1c6d8180d87e5b5ad8c7bf1ca7c1fa01fb42a2f160a89be91315e0913f47c0b",
+    "calibrator_parameters": "c6486aa0b36b6b5f4eced1e11117e21f5613ea8fbfffbff797dd6c788643e28f",
+    "unified_runner": "07589a19732e95b4be4e1ad01050f2a3320f39784a2b662db9abb8489f852bed",
+    "development_verification": "473b5bb1a2e412ad789037bdca01c11db1571f40965a463c1b6854dcdd2a7904",
+    "dependency_inventory": "5c868e48d820211c852d4d7b0ffd54aab56558bfae40da617b2f8aa0d32c8c9d"
+  },
+  "candidate_scope_revision": "Retain the 17 implemented and development-verified configurations. Exclude unverified structural LR and random forest configurations before test access.",
+  "remaining_gates": [
+    "trusted_independent_manifest_identity",
+    "extraction_execution_contract",
+    "repository_isolation_gate",
+    "final_execution_wrapper_verification",
+    "final_analysis_schema_compatibility"
+  ]
+}

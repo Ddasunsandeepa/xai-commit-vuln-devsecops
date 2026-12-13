@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "commits": 323,
+  "repositories": 63,
+  "methods": 6,
+  "prediction_rows": 1938,
+  "random_seeds": [
+    42,
+    123,
+    2026
+  ],
+  "selection_parity": true,
+  "coverage_parity": true,
+  "prediction_parity": true,
+  "precision": "float32",
+  "batch_size": 4,
+  "tolerance": 0.0001,
+  "model_sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+  "reference_sha256": "b8151cfd5323d411f7bff6104caea77f07157517b64b45f85dc41fe56cca71ed",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.16.1",
+  "gpu": "Tesla T4",
+  "elapsed_seconds": 110.99730882899894,
+  "calibration_scores_in_sample": true,
+  "heldout_test_accessed": false,
+  "independent_evaluation_authorized": false
+}

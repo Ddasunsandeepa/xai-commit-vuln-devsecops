@@ -1,0 +1,21 @@
+{
+  "manifest": "/kaggle/working/xai-commit-vuln-devsecops/reports/codejit_cohort_v1/cohort_manifest.csv",
+  "manifest_sha256": "bbc366fe19aa1311f382b68a0378c6500f66ff6c7baf819f54c6c60e64cd87f3",
+  "selected_split": "test",
+  "selected_manifest_rows": 385,
+  "cached_or_attempted_rows": 385,
+  "new_attempts_this_run": 385,
+  "status_counts": {
+    "ok": 370,
+    "failed": 15
+  },
+  "missing_not_attempted": 0,
+  "merge_commits": 0,
+  "complete_patches_saved": 370,
+  "limitations": [
+    "Repository URL inference may fail; use --repo-map overrides",
+    "Full patches are preserved, but transformer input windows still require controlled truncation",
+    "This extraction does not validate SZZ-derived labels or create realistic deployment negatives",
+    "Never tune models using held-out test split"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "synthetic_only": true,
+  "schema_compatibility": true,
+  "bootstrap_verified": true,
+  "bootstrap_replicates": 10000,
+  "greedy_f1": 1.0,
+  "contiguous_f1": 0.6666666666666666,
+  "analysis_script_sha256": "6b9518bbcce64b79c7354000b57144fc7c5c3358120a111d25f3081a88dde2bc",
+  "heldout_test_accessed": false
+}

@@ -1,0 +1,12 @@
+{
+  "candidates": 17,
+  "commits": 323,
+  "repositories": 63,
+  "predictions": 5491,
+  "prediction_parity": true,
+  "classification_disagreements": 0,
+  "calibrated_scores_in_sample": true,
+  "runner_sha256": "07589a19732e95b4be4e1ad01050f2a3320f39784a2b662db9abb8489f852bed",
+  "heldout_test_accessed": false,
+  "independent_evaluation_authorized": false
+}

@@ -1,0 +1,30 @@
+{
+  "experiment": "E12-E",
+  "evaluated_commits": 370,
+  "evaluated_repositories": 93,
+  "primary_comparison": {
+    "candidate_f1": 0.7235142118863049,
+    "reference_f1": 0.7146529562982005,
+    "observed_difference": 0.008861255588104466,
+    "ci_lower": -0.006716919160819545,
+    "ci_upper": 0.025406555968011144,
+    "repositories": 93,
+    "replicates": 10000,
+    "valid_replicates": 10000,
+    "invalid_replicates": 0,
+    "supports_positive_difference": false,
+    "candidate": "greedy8",
+    "reference": "contiguous8"
+  },
+  "paired_transitions": {
+    "false_negatives_recovered": 3,
+    "true_positives_lost": 2,
+    "false_positives_introduced": 0,
+    "false_positives_corrected": 3
+  },
+  "interpretation": "The primary confidence interval includes zero. A positive F1 improvement is not established.",
+  "secondary_comparisons_exploratory": true,
+  "test_based_tuning_performed": false,
+  "protocol_sha256": "f2b828517605616944c2ca4540675f10f969b872e2775eb1c825d98341d6b3bb",
+  "prediction_sha256": "46dd77045892fe04b43e837d296156652ccf6fc8cd9f8b6cac59d41065ae6e01"
+}

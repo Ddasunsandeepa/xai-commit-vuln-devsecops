@@ -1,0 +1,262 @@
+{
+  "experiment": "E12-independent-evaluation",
+  "version": 1,
+  "status": "draft_pending_verification",
+  "development": {
+    "train_commits": 1263,
+    "train_repositories": 326,
+    "validation_commits": 323,
+    "validation_repositories": 63
+  },
+  "independent_cohort": {
+    "expected_manifest_commits": 385,
+    "expected_manifest_repositories": 100,
+    "access_authorized": false,
+    "allow_test_based_tuning": false,
+    "allow_test_based_candidate_selection": false,
+    "allow_silent_exclusions": false
+  },
+  "primary_hypothesis": {
+    "candidate": "graphcodebert_greedy_8_max",
+    "comparator": "graphcodebert_contiguous_8_max",
+    "endpoint": "f1_difference",
+    "direction": "greater_than_zero"
+  },
+  "primary_configuration": {
+    "architecture": "GraphCodeBERT",
+    "input_mode": "code",
+    "patch_mode": "full",
+    "max_sequence_length": 256,
+    "content_window_length": 254,
+    "stride": 222,
+    "window_budget": 8,
+    "selection": "greedy",
+    "anchor": "first_candidate",
+    "selection_objectives": [
+      "new_changed_lines",
+      "new_hunks",
+      "new_files",
+      "new_content_tokens",
+      "lowest_candidate_index"
+    ],
+    "aggregation": "max",
+    "classification_threshold": 0.5,
+    "positive_output_index": 1
+  },
+  "secondary_candidates": [
+    "always_positive",
+    "structural_logistic_regression",
+    "tfidf_logistic_regression",
+    "tfidf_random_forest",
+    "codebert_message",
+    "codebert_code",
+    "codebert_combined",
+    "graphcodebert_message",
+    "graphcodebert_code_prefix",
+    "graphcodebert_combined",
+    "graphcodebert_uniform_8_max",
+    "graphcodebert_random_42_8_max",
+    "graphcodebert_random_123_8_max",
+    "graphcodebert_random_2026_8_max",
+    "graphcodebert_greedy_8_window_aware"
+  ],
+  "metrics": [
+    "accuracy",
+    "precision",
+    "recall",
+    "f1",
+    "mcc",
+    "roc_auc",
+    "average_precision",
+    "false_positive_rate",
+    "false_negative_rate",
+    "brier_score",
+    "log_loss",
+    "ece",
+    "tn",
+    "fp",
+    "fn",
+    "tp"
+  ],
+  "statistics": {
+    "bootstrap_unit": "repository",
+    "paired_resampling": true,
+    "replicates": 10000,
+    "seed": 42,
+    "confidence_level": 0.95,
+    "interval_method": "percentile",
+    "primary_comparison_count": 1,
+    "secondary_comparisons": "exploratory",
+    "refit_models_inside_bootstrap": false
+  },
+  "runtime": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "precision": "float32",
+    "batch_size": 4,
+    "device": "cuda:0",
+    "matmul_precision": "highest",
+    "replay_absolute_tolerance": 0.0001,
+    "allowed_classification_disagreements": 0
+  },
+  "security_policy": {
+    "mode": "advisory_only",
+    "automatic_blocking": false,
+    "automatic_security_clearance": false,
+    "low_risk_means_safe": false
+  },
+  "checkpoint_inventory": [
+    {
+      "model": "codejit_codebert_v3",
+      "mode": "message",
+      "path": "reports/codejit_codebert_v3/message/message/best_model",
+      "files": {
+        "config.json": {
+          "bytes": 713,
+          "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+        },
+        "model.safetensors": {
+          "bytes": 498612824,
+          "sha256": "42c63ad2efde557ecf8d36c04d5d3d3b3c6c92553ed539ef062f11347076f8a3"
+        },
+        "tokenizer.json": {
+          "bytes": 3558648,
+          "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+        },
+        "tokenizer_config.json": {
+          "bytes": 388,
+          "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+        }
+      },
+      "complete": true
+    },
+    {
+      "model": "codejit_codebert_v3",
+      "mode": "code",
+      "path": "reports/codejit_codebert_v3/code/code/best_model",
+      "files": {
+        "config.json": {
+          "bytes": 713,
+          "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+        },
+        "model.safetensors": {
+          "bytes": 498612824,
+          "sha256": "5eab7ea54c7568e87e50682cc642b066b9116b594c1f678c1a91abbd7e22ad1d"
+        },
+        "tokenizer.json": {
+          "bytes": 3558648,
+          "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+        },
+        "tokenizer_config.json": {
+          "bytes": 388,
+          "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+        }
+      },
+      "complete": true
+    },
+    {
+      "model": "codejit_codebert_v3",
+      "mode": "combined",
+      "path": "reports/codejit_codebert_v3/combined/combined/best_model",
+      "files": {
+        "config.json": {
+          "bytes": 713,
+          "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+        },
+        "model.safetensors": {
+          "bytes": 498612824,
+          "sha256": "8103d5da0260850dba4d7a398c6f3fcaacd3b3aeb99846bab7a834f908da8f74"
+        },
+        "tokenizer.json": {
+          "bytes": 3558648,
+          "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+        },
+        "tokenizer_config.json": {
+          "bytes": 388,
+          "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+        }
+      },
+      "complete": true
+    },
+    {
+      "model": "codejit_graphcodebert_v3",
+      "mode": "message",
+      "path": "reports/codejit_graphcodebert_v3/message/message/best_model",
+      "files": {
+        "config.json": {
+          "bytes": 748,
+          "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+        },
+        "model.safetensors": {
+          "bytes": 498612824,
+          "sha256": "76038953c50f686397766878d692e6a9b7bcc535d0307b1ad0e24b2c318cc3a3"
+        },
+        "tokenizer.json": {
+          "bytes": 3558642,
+          "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+        },
+        "tokenizer_config.json": {
+          "bytes": 388,
+          "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+        }
+      },
+      "complete": true
+    },
+    {
+      "model": "codejit_graphcodebert_v3",
+      "mode": "code",
+      "path": "reports/codejit_graphcodebert_v3/code/code/best_model",
+      "files": {
+        "config.json": {
+          "bytes": 748,
+          "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+        },
+        "model.safetensors": {
+          "bytes": 498612824,
+          "sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7"
+        },
+        "tokenizer.json": {
+          "bytes": 3558642,
+          "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+        },
+        "tokenizer_config.json": {
+          "bytes": 388,
+          "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+        }
+      },
+      "complete": true
+    },
+    {
+      "model": "codejit_graphcodebert_v3",
+      "mode": "combined",
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model",
+      "files": {
+        "config.json": {
+          "bytes": 748,
+          "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+        },
+        "model.safetensors": {
+          "bytes": 498612824,
+          "sha256": "b3f17668b0f01f5104ed3dc0c9db0f19a46c042585d48d09eba658c78c0ca0b5"
+        },
+        "tokenizer.json": {
+          "bytes": 3558642,
+          "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+        },
+        "tokenizer_config.json": {
+          "bytes": 388,
+          "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+        }
+      },
+      "complete": true
+    }
+  ],
+  "limitations": [
+    "Repository-disjoint evaluation is not temporal evaluation.",
+    "CodeJIT labels may contain noise.",
+    "Dataset prevalence may differ from production prevalence.",
+    "Window scores are not ground-truth localization.",
+    "Development selection introduces selection uncertainty.",
+    "Structural visibility does not establish software safety."
+  ]
+}

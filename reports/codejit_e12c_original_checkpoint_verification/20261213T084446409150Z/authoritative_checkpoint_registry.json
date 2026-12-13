@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "status": "frozen",
+  "scope": "original_checkpoint_registry_only",
+  "created_utc": "2026-12-13T08:46:36.351871+00:00",
+  "source_archive_sha256": "5af5887bc6d709e28e6e91a7e8c178a1d2f19e93b9442958341289c9760ffed5",
+  "source_archive_bytes": 3013591914,
+  "source_provenance_sha256": "7f077d7080d7ad672140cb1c519875adefc324db8e31775bd8cb142ab41b6c52",
+  "train_manifest_sha256": "22fe1a4a193865c47ab1276752d82f4c4b7ca65c9128882a363df938be124981",
+  "validation_manifest_sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+  "replay_script_sha256": "95fb94d81a76622cb77e6a40903db4a68baa897eed1c506571c61820a0b192af",
+  "replay_summary_sha256": "2a8dd1b0617d937b4febf8f1eb44bd526bd8977114bddc10e70031e17a992f44",
+  "environment_sha256": "cdb9d0f3ce9683ce23227421308206292c091ef003f9495adb9ea9557d6d39dc",
+  "checkpoint_count": 6,
+  "verified_bundle_files": 36,
+  "historical_validation_contract": {
+    "precision": "fp16_autocast",
+    "max_patch_bytes": 32768,
+    "max_length": 256,
+    "message_budget": 64,
+    "batch_size": 4,
+    "threshold": 0.5,
+    "probability_tolerance": 0.0001
+  },
+  "candidates": [
+    {
+      "candidate": "codebert_code",
+      "family": "codebert",
+      "input_mode": "code",
+      "weight_sha256": "5eab7ea54c7568e87e50682cc642b066b9116b594c1f678c1a91abbd7e22ad1d",
+      "tokenizer_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+      "original_archive_member": "reports/codejit_codebert_v3/code/code/best_model/model.safetensors",
+      "bundle_files": [
+        {
+          "relative_path": "reports/codejit_codebert_v3/code/code/best_model/config.json",
+          "bytes": 713,
+          "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/code/code/best_model/model.safetensors",
+          "bytes": 498612824,
+          "sha256": "5eab7ea54c7568e87e50682cc642b066b9116b594c1f678c1a91abbd7e22ad1d"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/code/code/best_model/tokenizer.json",
+          "bytes": 3558648,
+          "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/code/code/best_model/tokenizer_config.json",
+          "bytes": 388,
+          "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/code/code/results.json",
+          "bytes": 6233,
+          "sha256": "7e624e1408e782c5a45513b51843cf1b1f1ec724f69cec41fd636b0e471142c0"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/code/code/validation_predictions.csv",
+          "bytes": 29834,
+          "sha256": "95676378d9aac53cb236bd70988a09cf313ad5604533f72c0eaa51502864fc3b"
+        }
+      ],
+      "replay": {
+        "commits": 323,
+        "repositories": 63,
+        "historical_f1": 0.6413793103448275,
+        "replayed_f1": 0.6413793103448275,
+        "max_absolute_difference": 1.1102230246251563e-16,
+        "classification_disagreements": 0,
+        "parity_passed": true
+      }
+    },
+    {
+      "candidate": "codebert_combined",
+      "family": "codebert",
+      "input_mode": "combined",
+      "weight_sha256": "259646cd800367283dc3baef3b67b570653a27334d73f76d153e2954f64a9287",
+      "tokenizer_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+      "original_archive_member": "reports/codejit_codebert_v3/combined/combined/best_model/model.safetensors",
+      "bundle_files": [
+        {
+          "relative_path": "reports/codejit_codebert_v3/combined/combined/best_model/config.json",
+          "bytes": 713,
+          "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/combined/combined/best_model/model.safetensors",
+          "bytes": 498612824,
+          "sha256": "259646cd800367283dc3baef3b67b570653a27334d73f76d153e2954f64a9287"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/combined/combined/best_model/tokenizer.json",
+          "bytes": 3558648,
+          "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/combined/combined/best_model/tokenizer_config.json",
+          "bytes": 388,
+          "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/combined/combined/results.json",
+          "bytes": 6242,
+          "sha256": "2fd76ac364fb4fa5864c0b711b66cc5939ce296f9fc962f9b82d54bf78956730"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/combined/combined/validation_predictions.csv",
+          "bytes": 31174,
+          "sha256": "685ad6788bc81e40e36480e967666f33d059cb233eee2852d02b8e1400eb26c9"
+        }
+      ],
+      "replay": {
+        "commits": 323,
+        "repositories": 63,
+        "historical_f1": 0.6472727272727272,
+        "replayed_f1": 0.6472727272727272,
+        "max_absolute_difference": 1.1102230246251563e-16,
+        "classification_disagreements": 0,
+        "parity_passed": true
+      }
+    },
+    {
+      "candidate": "codebert_message",
+      "family": "codebert",
+      "input_mode": "message",
+      "weight_sha256": "1e9f9718e0f5aca5c68f223a0e7cc0a42a3c2e4f7a61d6c5773d4a0a5bc4b82c",
+      "tokenizer_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+      "original_archive_member": "reports/codejit_codebert_v3/message/message/best_model/model.safetensors",
+      "bundle_files": [
+        {
+          "relative_path": "reports/codejit_codebert_v3/message/message/best_model/config.json",
+          "bytes": 713,
+          "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/message/message/best_model/model.safetensors",
+          "bytes": 498612824,
+          "sha256": "1e9f9718e0f5aca5c68f223a0e7cc0a42a3c2e4f7a61d6c5773d4a0a5bc4b82c"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/message/message/best_model/tokenizer.json",
+          "bytes": 3558648,
+          "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/message/message/best_model/tokenizer_config.json",
+          "bytes": 388,
+          "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/message/message/results.json",
+          "bytes": 6210,
+          "sha256": "8807700f37a60fbd381ada881f9aecfead8915104d17dcaf3d987601cfcfda59"
+        },
+        {
+          "relative_path": "reports/codejit_codebert_v3/message/message/validation_predictions.csv",
+          "bytes": 30837,
+          "sha256": "7a1718f6e308a081fbb5e3df8ae6483581ccbc292f2b8220228dc270d0272348"
+        }
+      ],
+      "replay": {
+        "commits": 323,
+        "repositories": 63,
+        "historical_f1": 0.7191780821917808,
+        "replayed_f1": 0.7191780821917808,
+        "max_absolute_difference": 1.1102230246251563e-16,
+        "classification_disagreements": 0,
+        "parity_passed": true
+      }
+    },
+    {
+      "candidate": "graphcodebert_code",
+      "family": "graphcodebert",
+      "input_mode": "code",
+      "weight_sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+      "tokenizer_sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+      "original_archive_member": "reports/codejit_graphcodebert_v3/code/code/best_model/model.safetensors",
+      "bundle_files": [
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/code/code/best_model/config.json",
+          "bytes": 748,
+          "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/code/code/best_model/model.safetensors",
+          "bytes": 498612824,
+          "sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer.json",
+          "bytes": 3558642,
+          "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer_config.json",
+          "bytes": 388,
+          "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/code/code/results.json",
+          "bytes": 6243,
+          "sha256": "299549f359e86d30f5f0d92451d86a77311a0ef351123770a595a2026ae54840"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/code/code/validation_predictions.csv",
+          "bytes": 29835,
+          "sha256": "4cc0905bca894fa9f97f709d83eed9d387b8e91d02fc5947a64c0c2894430bc5"
+        }
+      ],
+      "replay": {
+        "commits": 323,
+        "repositories": 63,
+        "historical_f1": 0.636986301369863,
+        "replayed_f1": 0.636986301369863,
+        "max_absolute_difference": 1.1102230246251563e-16,
+        "classification_disagreements": 0,
+        "parity_passed": true
+      }
+    },
+    {
+      "candidate": "graphcodebert_combined",
+      "family": "graphcodebert",
+      "input_mode": "combined",
+      "weight_sha256": "4bb45ad25818900fcbdc54ffad2f53db67e008e1ca6f1e9d1276ca93b814aff7",
+      "tokenizer_sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+      "original_archive_member": "reports/codejit_graphcodebert_v3/combined/combined/best_model/model.safetensors",
+      "bundle_files": [
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/config.json",
+          "bytes": 748,
+          "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/model.safetensors",
+          "bytes": 498612824,
+          "sha256": "4bb45ad25818900fcbdc54ffad2f53db67e008e1ca6f1e9d1276ca93b814aff7"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/tokenizer.json",
+          "bytes": 3558642,
+          "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/tokenizer_config.json",
+          "bytes": 388,
+          "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/combined/combined/results.json",
+          "bytes": 6275,
+          "sha256": "e15228a80769cea40e3c52b5a4fab67626e8f807ceb2ebe123ca971fbd94c16f"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/combined/combined/validation_predictions.csv",
+          "bytes": 31140,
+          "sha256": "cb8e34a86167b62a779e1728c8355b26d4917c0a7b6fb6d15e8b3a6e7f3df998"
+        }
+      ],
+      "replay": {
+        "commits": 323,
+        "repositories": 63,
+        "historical_f1": 0.7516339869281046,
+        "replayed_f1": 0.7516339869281046,
+        "max_absolute_difference": 1.1102230246251563e-16,
+        "classification_disagreements": 0,
+        "parity_passed": true
+      }
+    },
+    {
+      "candidate": "graphcodebert_message",
+      "family": "graphcodebert",
+      "input_mode": "message",
+      "weight_sha256": "f11d3796530f94931d1b099ca7499009e78ffe87abcce4802fe949d1afbebcfe",
+      "tokenizer_sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+      "original_archive_member": "reports/codejit_graphcodebert_v3/message/message/best_model/model.safetensors",
+      "bundle_files": [
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/message/message/best_model/config.json",
+          "bytes": 748,
+          "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/message/message/best_model/model.safetensors",
+          "bytes": 498612824,
+          "sha256": "f11d3796530f94931d1b099ca7499009e78ffe87abcce4802fe949d1afbebcfe"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/message/message/best_model/tokenizer.json",
+          "bytes": 3558642,
+          "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/message/message/best_model/tokenizer_config.json",
+          "bytes": 388,
+          "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/message/message/results.json",
+          "bytes": 6275,
+          "sha256": "3d84b93d7caf9c4b1f177985141a67f685b5a7a80221ffafcdfdab77d2662672"
+        },
+        {
+          "relative_path": "reports/codejit_graphcodebert_v3/message/message/validation_predictions.csv",
+          "bytes": 30830,
+          "sha256": "b59634baaafab113f648439df014cf417c0b1850bd7bb462eb8da27f86b08290"
+        }
+      ],
+      "replay": {
+        "commits": 323,
+        "repositories": 63,
+        "historical_f1": 0.7547169811320755,
+        "replayed_f1": 0.7547169811320755,
+        "max_absolute_difference": 1.1102230246251563e-16,
+        "classification_disagreements": 0,
+        "parity_passed": true
+      }
+    }
+  ],
+  "verification": {
+    "original_archive_correspondence_verified": true,
+    "all_six_bundle_integrity_verified": true,
+    "six_transformer_prediction_replay_verified": true,
+    "reproduced_predictions": 1938,
+    "classification_disagreements": 0,
+    "historical_training_environment_fully_reconstructed": false,
+    "greedy_runner_replay_verified": false,
+    "final_calibrator_verified": false,
+    "final_protocol_frozen": false,
+    "heldout_test_accessed": false,
+    "independent_evaluation_authorized": false
+  }
+}

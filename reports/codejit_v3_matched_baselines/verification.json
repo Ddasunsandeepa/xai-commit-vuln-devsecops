@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-12-13T07:09:13.510152+00:00",
+  "experiment": "E12-development-recovery",
+  "historical_scientific_tables_exact": true,
+  "historical_scientific_tables_verified": 3,
+  "matched_baseline_models_verified": 3,
+  "matched_baseline_predictions_verified": 969,
+  "training_commits": 1263,
+  "validation_commits": 323,
+  "training_repositories": 326,
+  "validation_repositories": 63,
+  "repository_overlap": 0,
+  "baseline_runner_sha256": "64fd37792c03ee7af3383b088ce188fc5e30eba5f195bea39cc1c791c1d4546a",
+  "baseline_adapter_sha256": "552b051900f4b864245b5c9ef50000042e029ba0c8da4beb7b188ab2a88cd073",
+  "historical_loader_sha256": "d19c5a05b0927298c08d82c05ea7259bcd29a30996c8b4970bc0af72d7b4a3f7",
+  "baseline_models": [
+    {
+      "file": "tfidf_lr_message.joblib",
+      "sha256": "5275b3e58e62da34cafbf9323200bff6b983ea501a62da0106449310ece46ad6",
+      "bytes": 729104
+    },
+    {
+      "file": "tfidf_lr_code.joblib",
+      "sha256": "18e3881a602fece73af5363285966ab76374a862c442335a90933a7b7f7a8784",
+      "bytes": 713696
+    },
+    {
+      "file": "tfidf_lr_combined.joblib",
+      "sha256": "bb50b6099b3bf5f73681c8abdab60169446393799930d9760ded9da989ef9b61",
+      "bytes": 712304
+    }
+  ],
+  "transformer_replay_verified": false,
+  "final_protocol_frozen": false,
+  "heldout_test_accessed": false,
+  "independent_evaluation_authorized": false
+}

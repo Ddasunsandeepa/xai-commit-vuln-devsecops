@@ -1,0 +1,31 @@
+{
+  "train_manifest_sha256": "22fe1a4a193865c47ab1276752d82f4c4b7ca65c9128882a363df938be124981",
+  "validation_manifest_sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+  "train_commits": 1263,
+  "validation_commits": 323,
+  "repository_overlap": 0,
+  "patch_byte_cap": 32768,
+  "threshold": 0.5,
+  "seed": 42,
+  "python": "3.13.15",
+  "sklearn": "1.6.1",
+  "numpy": "2.1.3",
+  "models": [
+    {
+      "file": "tfidf_lr_message.joblib",
+      "sha256": "5275b3e58e62da34cafbf9323200bff6b983ea501a62da0106449310ece46ad6",
+      "bytes": 729104
+    },
+    {
+      "file": "tfidf_lr_code.joblib",
+      "sha256": "18e3881a602fece73af5363285966ab76374a862c442335a90933a7b7f7a8784",
+      "bytes": 713696
+    },
+    {
+      "file": "tfidf_lr_combined.joblib",
+      "sha256": "bb50b6099b3bf5f73681c8abdab60169446393799930d9760ded9da989ef9b61",
+      "bytes": 712304
+    }
+  ],
+  "heldout_test_accessed": false
+}

@@ -1,0 +1,312 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-13T07:54:43.764556+00:00",
+  "archive_name": "codejit_e07_checkpoints_backup.zip",
+  "archive_bytes": 3013591914,
+  "archive_sha256": "5af5887bc6d709e28e6e91a7e8c178a1d2f19e93b9442958341289c9760ffed5",
+  "original_archive_verified": true,
+  "metadata": {
+    "backup_manifest.json": {
+      "bytes": 9008,
+      "sha256": "34cbabc4d1be9294edd2356aba8887ce019ae68770d18b47bc0dcb7686fc5cf4"
+    },
+    "artifact_inventory.json": {
+      "bytes": 2058,
+      "sha256": "9c72ec04d6cd9aa600dcc544fbbe43cc63f64f60f7d4af109e484fd6763ac260"
+    }
+  },
+  "checkpoints": [
+    {
+      "candidate": "codebert_code",
+      "archive_member": "reports/codejit_codebert_v3/code/code/best_model/model.safetensors",
+      "bytes": 498612824,
+      "original_archive_sha256": "5eab7ea54c7568e87e50682cc642b066b9116b594c1f678c1a91abbd7e22ad1d",
+      "previous_expected_sha256": "5eab7ea54c7568e87e50682cc642b066b9116b594c1f678c1a91abbd7e22ad1d",
+      "current_kaggle_sha256": "5eab7ea54c7568e87e50682cc642b066b9116b594c1f678c1a91abbd7e22ad1d",
+      "matches_previous_expected": true,
+      "matches_current_kaggle": true
+    },
+    {
+      "candidate": "codebert_combined",
+      "archive_member": "reports/codejit_codebert_v3/combined/combined/best_model/model.safetensors",
+      "bytes": 498612824,
+      "original_archive_sha256": "259646cd800367283dc3baef3b67b570653a27334d73f76d153e2954f64a9287",
+      "previous_expected_sha256": "8103d5da0260850dba4d7a398c6f3fcaacd3b3aeb99846bab7a834f908da8f74",
+      "current_kaggle_sha256": "8103d5da0260850dba4d7a398c6f3fcaacd3b3aeb99846bab7a834f908da8f74",
+      "matches_previous_expected": false,
+      "matches_current_kaggle": false
+    },
+    {
+      "candidate": "codebert_message",
+      "archive_member": "reports/codejit_codebert_v3/message/message/best_model/model.safetensors",
+      "bytes": 498612824,
+      "original_archive_sha256": "1e9f9718e0f5aca5c68f223a0e7cc0a42a3c2e4f7a61d6c5773d4a0a5bc4b82c",
+      "previous_expected_sha256": "f3059923b0dfbc00bce236a73eaed2bd1b5dd498530c8818dc0c42d93f8d1be7",
+      "current_kaggle_sha256": "42c63ad2efde557ecf8d36c04d5d3d3b3c6c92553ed539ef062f11347076f8a3",
+      "matches_previous_expected": false,
+      "matches_current_kaggle": false
+    },
+    {
+      "candidate": "graphcodebert_code",
+      "archive_member": "reports/codejit_graphcodebert_v3/code/code/best_model/model.safetensors",
+      "bytes": 498612824,
+      "original_archive_sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+      "previous_expected_sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+      "current_kaggle_sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+      "matches_previous_expected": true,
+      "matches_current_kaggle": true
+    },
+    {
+      "candidate": "graphcodebert_combined",
+      "archive_member": "reports/codejit_graphcodebert_v3/combined/combined/best_model/model.safetensors",
+      "bytes": 498612824,
+      "original_archive_sha256": "4bb45ad25818900fcbdc54ffad2f53db67e008e1ca6f1e9d1276ca93b814aff7",
+      "previous_expected_sha256": "4bb45ad25818900fcbdc54ffad2f53db67e008e1ca6f1e9d1276ca93b814aff7",
+      "current_kaggle_sha256": "b3f17668b0f01f5104ed3dc0c9db0f19a46c042585d48d09eba658c78c0ca0b5",
+      "matches_previous_expected": true,
+      "matches_current_kaggle": false
+    },
+    {
+      "candidate": "graphcodebert_message",
+      "archive_member": "reports/codejit_graphcodebert_v3/message/message/best_model/model.safetensors",
+      "bytes": 498612824,
+      "original_archive_sha256": "f11d3796530f94931d1b099ca7499009e78ffe87abcce4802fe949d1afbebcfe",
+      "previous_expected_sha256": "26024e64697e9d92c8fcc3c09c0b4b69908f019909a60e759a13a0c339e7c785",
+      "current_kaggle_sha256": "76038953c50f686397766878d692e6a9b7bcc535d0307b1ad0e24b2c318cc3a3",
+      "matches_previous_expected": false,
+      "matches_current_kaggle": false
+    }
+  ],
+  "archive_member_inventory": [
+    {
+      "path": "reports/codejit_codebert_v3/code/code/best_model/config.json",
+      "bytes": 713,
+      "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/code/code/best_model/model.safetensors",
+      "bytes": 498612824,
+      "sha256": "5eab7ea54c7568e87e50682cc642b066b9116b594c1f678c1a91abbd7e22ad1d"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/code/code/best_model/tokenizer.json",
+      "bytes": 3558648,
+      "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/code/code/best_model/tokenizer_config.json",
+      "bytes": 388,
+      "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/code/code/results.json",
+      "bytes": 6233,
+      "sha256": "7e624e1408e782c5a45513b51843cf1b1f1ec724f69cec41fd636b0e471142c0"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/code/code/validation_predictions.csv",
+      "bytes": 29834,
+      "sha256": "95676378d9aac53cb236bd70988a09cf313ad5604533f72c0eaa51502864fc3b"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/combined/combined/best_model/config.json",
+      "bytes": 713,
+      "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/combined/combined/best_model/model.safetensors",
+      "bytes": 498612824,
+      "sha256": "259646cd800367283dc3baef3b67b570653a27334d73f76d153e2954f64a9287"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/combined/combined/best_model/tokenizer.json",
+      "bytes": 3558648,
+      "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/combined/combined/best_model/tokenizer_config.json",
+      "bytes": 388,
+      "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/combined/combined/results.json",
+      "bytes": 6242,
+      "sha256": "2fd76ac364fb4fa5864c0b711b66cc5939ce296f9fc962f9b82d54bf78956730"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/combined/combined/validation_predictions.csv",
+      "bytes": 31174,
+      "sha256": "685ad6788bc81e40e36480e967666f33d059cb233eee2852d02b8e1400eb26c9"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/message/message/best_model/config.json",
+      "bytes": 713,
+      "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/message/message/best_model/model.safetensors",
+      "bytes": 498612824,
+      "sha256": "1e9f9718e0f5aca5c68f223a0e7cc0a42a3c2e4f7a61d6c5773d4a0a5bc4b82c"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/message/message/best_model/tokenizer.json",
+      "bytes": 3558648,
+      "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/message/message/best_model/tokenizer_config.json",
+      "bytes": 388,
+      "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/message/message/results.json",
+      "bytes": 6210,
+      "sha256": "8807700f37a60fbd381ada881f9aecfead8915104d17dcaf3d987601cfcfda59"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/message/message/validation_predictions.csv",
+      "bytes": 30837,
+      "sha256": "7a1718f6e308a081fbb5e3df8ae6483581ccbc292f2b8220228dc270d0272348"
+    },
+    {
+      "path": "reports/codejit_explainability_v1/code_pilot/summary.json",
+      "bytes": 1964,
+      "sha256": "80ba144d14d4e062fc25e55b1a648a468eb09bdf51eef4ca8f33dd61d86a7279"
+    },
+    {
+      "path": "reports/codejit_explainability_v1/code_pilot/visibility_audit.csv",
+      "bytes": 39366,
+      "sha256": "02872f8529d124005ee3a962665a56d6a9e451f14eafe2f9fc03d8d8561fbfb5"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/code/code/best_model/config.json",
+      "bytes": 748,
+      "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/code/code/best_model/model.safetensors",
+      "bytes": 498612824,
+      "sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer.json",
+      "bytes": 3558642,
+      "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer_config.json",
+      "bytes": 388,
+      "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/code/code/results.json",
+      "bytes": 6243,
+      "sha256": "299549f359e86d30f5f0d92451d86a77311a0ef351123770a595a2026ae54840"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/code/code/validation_predictions.csv",
+      "bytes": 29835,
+      "sha256": "4cc0905bca894fa9f97f709d83eed9d387b8e91d02fc5947a64c0c2894430bc5"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/config.json",
+      "bytes": 748,
+      "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/model.safetensors",
+      "bytes": 498612824,
+      "sha256": "4bb45ad25818900fcbdc54ffad2f53db67e008e1ca6f1e9d1276ca93b814aff7"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/tokenizer.json",
+      "bytes": 3558642,
+      "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/tokenizer_config.json",
+      "bytes": 388,
+      "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/results.json",
+      "bytes": 6275,
+      "sha256": "e15228a80769cea40e3c52b5a4fab67626e8f807ceb2ebe123ca971fbd94c16f"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/validation_predictions.csv",
+      "bytes": 31140,
+      "sha256": "cb8e34a86167b62a779e1728c8355b26d4917c0a7b6fb6d15e8b3a6e7f3df998"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/message/message/best_model/config.json",
+      "bytes": 748,
+      "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/message/message/best_model/model.safetensors",
+      "bytes": 498612824,
+      "sha256": "f11d3796530f94931d1b099ca7499009e78ffe87abcce4802fe949d1afbebcfe"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/message/message/best_model/tokenizer.json",
+      "bytes": 3558642,
+      "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/message/message/best_model/tokenizer_config.json",
+      "bytes": 388,
+      "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/message/message/results.json",
+      "bytes": 6275,
+      "sha256": "3d84b93d7caf9c4b1f177985141a67f685b5a7a80221ffafcdfdab77d2662672"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/message/message/validation_predictions.csv",
+      "bytes": 30830,
+      "sha256": "b59634baaafab113f648439df014cf417c0b1850bd7bb462eb8da27f86b08290"
+    },
+    {
+      "path": "reports/codejit_train_val_v3/train_manifest.csv",
+      "bytes": 195627,
+      "sha256": "22fe1a4a193865c47ab1276752d82f4c4b7ca65c9128882a363df938be124981"
+    },
+    {
+      "path": "reports/codejit_train_val_v3/val_manifest.csv",
+      "bytes": 52094,
+      "sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1"
+    },
+    {
+      "path": "reports/codejit_v3_baseline_summary.csv",
+      "bytes": 910,
+      "sha256": "dc5fc68fdf52d724b46fec86d2206051e4982b52326d286f32eb38be547ce019"
+    },
+    {
+      "path": "src/run_codejit_large_baselines.py",
+      "bytes": 11808,
+      "sha256": "d19c5a05b0927298c08d82c05ea7259bcd29a30996c8b4970bc0af72d7b4a3f7"
+    },
+    {
+      "path": "src/train_codejit_codebert.py",
+      "bytes": 15186,
+      "sha256": "ed48b8c4341f5c7dd43fdfe489995a6842e7a34f5cdadde0bd6e3a5b7c1d6b8e"
+    },
+    {
+      "path": "backup_manifest.json",
+      "bytes": 9008,
+      "sha256": "34cbabc4d1be9294edd2356aba8887ce019ae68770d18b47bc0dcb7686fc5cf4"
+    }
+  ],
+  "summary": {
+    "checkpoint_count": 6,
+    "matches_current_kaggle": 2,
+    "matches_previous_expected": 3,
+    "all_current_kaggle_weights_match_original": false,
+    "archive_members_verified": 44,
+    "model_training_performed": false,
+    "model_inference_performed": false,
+    "independent_cohort_accessed": false
+  }
+}

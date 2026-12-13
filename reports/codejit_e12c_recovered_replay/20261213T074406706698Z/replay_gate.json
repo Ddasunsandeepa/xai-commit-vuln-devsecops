@@ -1,0 +1,13 @@
+{
+  "required_candidates": 6,
+  "executed_candidates": 6,
+  "probability_parity_passed": 6,
+  "previous_fingerprint_matches": 3,
+  "successful_prediction_count": 1938,
+  "six_transformer_prediction_replay_verified": true,
+  "all_previous_checkpoint_fingerprints_matched": false,
+  "historical_checkpoint_provenance_verified": false,
+  "final_protocol_frozen": false,
+  "heldout_test_accessed": false,
+  "independent_evaluation_authorized": false
+}

@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "source_archive_sha256": "5af5887bc6d709e28e6e91a7e8c178a1d2f19e93b9442958341289c9760ffed5",
+  "source_provenance_sha256": "7f077d7080d7ad672140cb1c519875adefc324db8e31775bd8cb142ab41b6c52",
+  "recovered_candidates": [
+    "codebert_combined",
+    "codebert_message",
+    "graphcodebert_combined",
+    "graphcodebert_message"
+  ],
+  "files": [
+    {
+      "path": "reports/codejit_codebert_v3/combined/combined/best_model/config.json",
+      "bytes": 713,
+      "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/combined/combined/best_model/model.safetensors",
+      "bytes": 498612824,
+      "sha256": "259646cd800367283dc3baef3b67b570653a27334d73f76d153e2954f64a9287"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/combined/combined/best_model/tokenizer.json",
+      "bytes": 3558648,
+      "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/combined/combined/best_model/tokenizer_config.json",
+      "bytes": 388,
+      "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/combined/combined/results.json",
+      "bytes": 6242,
+      "sha256": "2fd76ac364fb4fa5864c0b711b66cc5939ce296f9fc962f9b82d54bf78956730"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/combined/combined/validation_predictions.csv",
+      "bytes": 31174,
+      "sha256": "685ad6788bc81e40e36480e967666f33d059cb233eee2852d02b8e1400eb26c9"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/message/message/best_model/config.json",
+      "bytes": 713,
+      "sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/message/message/best_model/model.safetensors",
+      "bytes": 498612824,
+      "sha256": "1e9f9718e0f5aca5c68f223a0e7cc0a42a3c2e4f7a61d6c5773d4a0a5bc4b82c"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/message/message/best_model/tokenizer.json",
+      "bytes": 3558648,
+      "sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/message/message/best_model/tokenizer_config.json",
+      "bytes": 388,
+      "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/message/message/results.json",
+      "bytes": 6210,
+      "sha256": "8807700f37a60fbd381ada881f9aecfead8915104d17dcaf3d987601cfcfda59"
+    },
+    {
+      "path": "reports/codejit_codebert_v3/message/message/validation_predictions.csv",
+      "bytes": 30837,
+      "sha256": "7a1718f6e308a081fbb5e3df8ae6483581ccbc292f2b8220228dc270d0272348"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/config.json",
+      "bytes": 748,
+      "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/model.safetensors",
+      "bytes": 498612824,
+      "sha256": "4bb45ad25818900fcbdc54ffad2f53db67e008e1ca6f1e9d1276ca93b814aff7"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/tokenizer.json",
+      "bytes": 3558642,
+      "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/tokenizer_config.json",
+      "bytes": 388,
+      "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/results.json",
+      "bytes": 6275,
+      "sha256": "e15228a80769cea40e3c52b5a4fab67626e8f807ceb2ebe123ca971fbd94c16f"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/combined/combined/validation_predictions.csv",
+      "bytes": 31140,
+      "sha256": "cb8e34a86167b62a779e1728c8355b26d4917c0a7b6fb6d15e8b3a6e7f3df998"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/message/message/best_model/config.json",
+      "bytes": 748,
+      "sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/message/message/best_model/model.safetensors",
+      "bytes": 498612824,
+      "sha256": "f11d3796530f94931d1b099ca7499009e78ffe87abcce4802fe949d1afbebcfe"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/message/message/best_model/tokenizer.json",
+      "bytes": 3558642,
+      "sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/message/message/best_model/tokenizer_config.json",
+      "bytes": 388,
+      "sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/message/message/results.json",
+      "bytes": 6275,
+      "sha256": "3d84b93d7caf9c4b1f177985141a67f685b5a7a80221ffafcdfdab77d2662672"
+    },
+    {
+      "path": "reports/codejit_graphcodebert_v3/message/message/validation_predictions.csv",
+      "bytes": 30830,
+      "sha256": "b59634baaafab113f648439df014cf417c0b1850bd7bb462eb8da27f86b08290"
+    }
+  ],
+  "checkpoint_count": 4,
+  "checkpoint_file_count": 24,
+  "heldout_test_accessed": false
+}

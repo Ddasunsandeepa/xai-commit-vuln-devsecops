@@ -1,0 +1,7 @@
+path,status,rows,identity_fields_equal,numeric_changes,text_changes,max_abs_numeric_delta
+reports/codejit_codebert_v3/message/message/validation_predictions.csv,COMPARED,323,False,341,0,1
+reports/codejit_graphcodebert_v3/combined/combined/validation_predictions.csv,COMPARED,323,True,222,0,0.00085592269897460
+reports/codejit_graphcodebert_v3/message/message/validation_predictions.csv,COMPARED,323,False,331,0,1
+reports/codejit_v3_paired_analysis/aligned_validation_predictions.csv,COMPARED,323,True,882,0,1
+reports/codejit_v3_paired_analysis/model_summary.csv,COMPARED,6,True,16,0,2
+reports/codejit_v3_paired_analysis/paired_comparisons.csv,COMPARED,8,,71,0,4
