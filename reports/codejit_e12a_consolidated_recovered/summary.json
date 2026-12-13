@@ -1,0 +1,29 @@
+{
+  "created_at": "2026-12-13T06:54:32.383564+00:00",
+  "status": "reconstructed_from_development_evidence",
+  "validation_commits": 323,
+  "validation_repositories": 63,
+  "predictive_configurations": 126,
+  "structurally_matched_configurations": 63,
+  "pareto_configurations": 43,
+  "pareto_objectives": {
+    "f1": "maximize",
+    "fn": "minimize",
+    "fp": "minimize",
+    "processed_content_tokens": "minimize",
+    "mean_complete_line_coverage": "maximize"
+  },
+  "primary_candidate": {
+    "method": "greedy",
+    "budget": 8,
+    "aggregation": "max",
+    "f1": 0.7403314917127072,
+    "tp": 134,
+    "tn": 95,
+    "fp": 64,
+    "fn": 30
+  },
+  "historical_byte_identity_claimed": false,
+  "new_model_inference_performed": false,
+  "heldout_test_accessed": false
+}

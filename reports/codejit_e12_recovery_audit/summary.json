@@ -1,0 +1,31 @@
+{
+  "created_at": "2026-12-13T06:53:17.558892+00:00",
+  "original_git_head": "6b66f449f47ad1100097d142b8b271a24adf811f",
+  "regenerated_git_head": "8c14e3af123ec78d3f76bf27719acc400efd1665",
+  "checkpoint_files_verified": 24,
+  "checkpoints_available": 6,
+  "development_train_commits": 1263,
+  "development_validation_commits": 323,
+  "development_records_available": 1586,
+  "historical_differences": {
+    "codebert_message": {
+      "default_classification_changes": 9,
+      "max_probability_difference": 0.25124937295913696
+    },
+    "graphcodebert_message": {
+      "default_classification_changes": 5,
+      "max_probability_difference": 0.2648237347602845
+    },
+    "graphcodebert_combined": {
+      "default_classification_changes": 0,
+      "max_probability_difference": 0.0008559226989746
+    }
+  },
+  "interpretation": "Historical differences include genuine prediction and training-history changes. They cannot be explained solely by serialization or runtime metadata.",
+  "exact_cause_established": false,
+  "resolution_strategy": "Preserve both historical versions. Replay fixed recovered checkpoints on the frozen development validation cohort. Bind subsequent results to checkpoint hashes.",
+  "historical_checkpoint_report_binding_verified": false,
+  "development_record_contents_verified": false,
+  "heldout_test_accessed": false,
+  "independent_evaluation_authorized": false
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "path": "reports/codejit_v3_matched_baselines/metrics.csv",
+    "bytes": 673,
+    "sha256": "4029443d9738c5b986cd0d01d852006afc5d7d36eda5cca71906f252e9d6b03f"
+  },
+  {
+    "path": "reports/codejit_v3_matched_baselines/summary.json",
+    "bytes": 934,
+    "sha256": "804b2904031ac7ea5bc254a28c96a2528c6fdadc3b727f22a35c9c330d75dd5d"
+  },
+  {
+    "path": "reports/codejit_v3_matched_baselines/validation_predictions.csv",
+    "bytes": 98227,
+    "sha256": "742916e5ca98c7f89e13edb148045ddab819b25284d8ee31015ce0848882b428"
+  },
+  {
+    "path": "reports/codejit_v3_matched_baselines/verification.json",
+    "bytes": 1378,
+    "sha256": "55815933135a57422e2d95008d9391c8ba8a9f71401b145bc630fb02b510a589"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "python": "3.13.15",
+  "torch": "2.11.0+cu128",
+  "transformers": "5.16.1",
+  "numpy": "2.1.3",
+  "pandas": "2.3.3",
+  "sklearn": "1.6.1",
+  "cuda": "12.8",
+  "gpu": "Tesla T4",
+  "matmul_precision": "highest"
+}
