@@ -1,0 +1,32 @@
+[
+  {
+    "path": "reports/codejit_e12c_transformer_replay/20261213T072839629017Z/codebert_code_predictions.csv",
+    "bytes": 71253,
+    "sha256": "350d1ac85722928da7f707814a17405fac6f3f132c331b4d769de9cfb6aabc02"
+  },
+  {
+    "path": "reports/codejit_e12c_transformer_replay/20261213T072839629017Z/codebert_combined_predictions.csv",
+    "bytes": 74021,
+    "sha256": "1cacc67390a1fbe16e36ef13fa41a4e21d41bf2488f0e1ce38e757ce2b5f9964"
+  },
+  {
+    "path": "reports/codejit_e12c_transformer_replay/20261213T072839629017Z/environment.json",
+    "bytes": 352,
+    "sha256": "80cbd109b3b4223e819e6e2aa24161ba292deed7fa8e698467176e5870eb084c"
+  },
+  {
+    "path": "reports/codejit_e12c_transformer_replay/20261213T072839629017Z/graphcodebert_code_predictions.csv",
+    "bytes": 72820,
+    "sha256": "f578d52a74dfa16407bb986b5ea255a6e4a94e5982991c4969219b02fbea580c"
+  },
+  {
+    "path": "reports/codejit_e12c_transformer_replay/20261213T072839629017Z/replay_metrics.csv",
+    "bytes": 1879,
+    "sha256": "d23b4638744320cda27c27064e6e493f2a9615ffe8708392135de551e49766dd"
+  },
+  {
+    "path": "reports/codejit_e12c_transformer_replay/20261213T072839629017Z/replay_summary.csv",
+    "bytes": 1347,
+    "sha256": "bf98acb5de8d483b77d7d0cb819be145c073d473c88d805a32166913513e824c"
+  }
+]
