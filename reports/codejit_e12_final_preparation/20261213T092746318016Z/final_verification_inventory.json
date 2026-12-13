@@ -1,0 +1,92 @@
+[
+  {
+    "path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+    "bytes": 14573,
+    "sha256": "c008dc267a7fc9e3e90d3342b553e0f961061cb008c3d65bd29f84366d57f47d"
+  },
+  {
+    "path": "reports/codejit_e12c_matched_baselines/20261213T091123337599Z/baseline_registry.json",
+    "bytes": 1385,
+    "sha256": "b1c6d8180d87e5b5ad8c7bf1ca7c1fa01fb42a2f160a89be91315e0913f47c0b"
+  },
+  {
+    "path": "reports/codejit_e12c_final_calibrator/20261213T085729933889Z/calibrator_parameters.json",
+    "bytes": 911,
+    "sha256": "c6486aa0b36b6b5f4eced1e11117e21f5613ea8fbfffbff797dd6c788643e28f"
+  },
+  {
+    "path": "reports/codejit_train_val_v3/train_manifest.csv",
+    "bytes": 195627,
+    "sha256": "22fe1a4a193865c47ab1276752d82f4c4b7ca65c9128882a363df938be124981"
+  },
+  {
+    "path": "reports/codejit_train_val_v3/val_manifest.csv",
+    "bytes": 52094,
+    "sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1"
+  },
+  {
+    "path": "src/codejit_e12_unified_runner.py",
+    "bytes": 7678,
+    "sha256": "07589a19732e95b4be4e1ad01050f2a3320f39784a2b662db9abb8489f852bed"
+  },
+  {
+    "path": "src/codejit_e12_extraction_contract.py",
+    "bytes": 4858,
+    "sha256": "4a8c339c17583eb914a74d5e06b0b2702362ea5f53d469bc33f25724d0f80477"
+  },
+  {
+    "path": "src/codejit_e12_final_execution.py",
+    "bytes": 6414,
+    "sha256": "94d6ae7fe988654c7b48544df37d90fd404f91db9fa9258fac7bfbf1c6a459f0"
+  },
+  {
+    "path": "src/analyze_codejit_e12_final_results.py",
+    "bytes": 6351,
+    "sha256": "6b9518bbcce64b79c7354000b57144fc7c5c3358120a111d25f3081a88dde2bc"
+  },
+  {
+    "path": "reports/codejit_e12_unified_development_replay/20261213T092836339616Z/verification.json",
+    "bytes": 357,
+    "sha256": "473b5bb1a2e412ad789037bdca01c11db1571f40965a463c1b6854dcdd2a7904"
+  },
+  {
+    "path": "reports/codejit_e12_execution_wrapper_verification/20261213T093937420160Z/execution_record.json",
+    "bytes": 763,
+    "sha256": "789a3b78aacccc4ea374fd3328f9713be3d91673621ee0ea6648f8bbab79ab55"
+  },
+  {
+    "path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/analysis_integration_verification.json",
+    "bytes": 312,
+    "sha256": "ad74877b578087c063e7b1b391505aff005917e557a4d00294c2e286c506e08c"
+  },
+  {
+    "path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/cohort_identity.json",
+    "bytes": 423,
+    "sha256": "4b44e02b1c2a3b4acea7dd9f2ee06ba44ac7805940729eb0fe3d14bf7e004f6c"
+  },
+  {
+    "path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/dependency_inventory.json",
+    "bytes": 2600,
+    "sha256": "5c868e48d820211c852d4d7b0ffd54aab56558bfae40da617b2f8aa0d32c8c9d"
+  },
+  {
+    "path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/development_verification_protocol.json",
+    "bytes": 3661,
+    "sha256": "e1d074a6f2123209f5b4eb96024eb87824346e286bffc671a6447db139d8b16b"
+  },
+  {
+    "path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/extraction_contract_verification.json",
+    "bytes": 320,
+    "sha256": "c4863e9523011252e8a9d7f3f698c86e2665e26add84469ada028d8d816f40f6"
+  },
+  {
+    "path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/protocol_prepared.json",
+    "bytes": 3649,
+    "sha256": "e60022c1ce7b0962090287be85f9a919228c85c8625d3031726f345f82f849ae"
+  },
+  {
+    "path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/runtime.json",
+    "bytes": 262,
+    "sha256": "d6ed0cf90b3e3a1ea25fece94ae6115885e3d64d4a5057f6e09d04804e652fc3"
+  }
+]
