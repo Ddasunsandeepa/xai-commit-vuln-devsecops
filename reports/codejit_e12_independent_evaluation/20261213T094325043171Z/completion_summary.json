@@ -1,0 +1,30 @@
+{
+  "original_commits": 385,
+  "original_repositories": 100,
+  "evaluated_commits": 370,
+  "evaluated_repositories": 93,
+  "failed_extractions": 15,
+  "extraction_coverage": 0.961038961038961,
+  "candidate_count": 17,
+  "prediction_count": 6290,
+  "primary_comparison": {
+    "candidate_f1": 0.7235142118863049,
+    "reference_f1": 0.7146529562982005,
+    "observed_difference": 0.008861255588104466,
+    "ci_lower": -0.006716919160819545,
+    "ci_upper": 0.025406555968011144,
+    "repositories": 93,
+    "replicates": 10000,
+    "valid_replicates": 10000,
+    "invalid_replicates": 0,
+    "supports_positive_difference": false,
+    "candidate": "greedy8",
+    "reference": "contiguous8"
+  },
+  "interpretation": "The primary confidence interval includes zero. A positive F1 improvement is not established.",
+  "frozen_protocol_sha256": "f2b828517605616944c2ca4540675f10f969b872e2775eb1c825d98341d6b3bb",
+  "frozen_protocol_commit": "910d6ffc0245d8c29d1e3d393b1eb231d3142712",
+  "heldout_test_accessed": true,
+  "test_based_tuning_performed": false,
+  "independent_evaluation_completed": true
+}
