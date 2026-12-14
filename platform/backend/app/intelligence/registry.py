@@ -122,3 +122,9 @@ def get_registry():
     if any(a.path not in approved for m in registry.models for a in m.artifacts):
         raise ValueError("Registry contains an artifact outside the approved inventory")
     return registry
+
+
+def get_scientific_registry():
+    """Operator catalog. Public registry dependency performs no scientific artifact I/O."""
+    from app.intelligence.scientific_registry import load_scientific_registry
+    return load_scientific_registry()
