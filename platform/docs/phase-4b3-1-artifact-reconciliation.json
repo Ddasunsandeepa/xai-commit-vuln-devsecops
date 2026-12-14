@@ -1,0 +1,2226 @@
+{
+  "schema_version": 1,
+  "phase": "4B.3.1",
+  "created_utc": "2026-12-14T06:41:38.724600+00:00",
+  "repository_head": "265d6aea18e0038c641aa7dcb0520c0a1c5bf6b4",
+  "branch": "dev",
+  "scope": "metadata and byte identity only; no inference, fitting, independent records or outcomes",
+  "independent_prediction_records_opened": false,
+  "independent_metrics_opened": false,
+  "model_loaded": false,
+  "archive_extracted": false,
+  "platform_approval_changed": false,
+  "entries": [
+    {
+      "logical_id": "codebert_code:config.json",
+      "repository_path": "reports/codejit_codebert_v3/code/code/best_model/config.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684",
+      "actual_sha256": "e6555210f24361e23e0f1c353122afe93e717f20ee4bed5f513ac699104f4c76",
+      "bytes": 742,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/code/code/best_model/config.json",
+          "bytes": 713,
+          "actual_sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_code",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_code:model.safetensors",
+      "repository_path": "reports/codejit_codebert_v3/code/code/best_model/model.safetensors",
+      "source_revision": null,
+      "expected_sha256": "5eab7ea54c7568e87e50682cc642b066b9116b594c1f678c1a91abbd7e22ad1d",
+      "actual_sha256": null,
+      "bytes": null,
+      "availability": "missing_at_recorded_repository_path",
+      "verification_status": "not_verifiable_locally",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": null,
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/code/code/best_model/model.safetensors",
+          "bytes": 498612824,
+          "actual_sha256": "5eab7ea54c7568e87e50682cc642b066b9116b594c1f678c1a91abbd7e22ad1d",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_code",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_code:tokenizer.json",
+      "repository_path": "reports/codejit_codebert_v3/code/code/best_model/tokenizer.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+      "actual_sha256": "d45cac9f3ca2d15214be1cdc17aa8a53b18d15a77d120e0a51f8c748743f4b98",
+      "bytes": 3809004,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/code/code/best_model/tokenizer.json",
+          "bytes": 3558648,
+          "actual_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_code",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_code:tokenizer_config.json",
+      "repository_path": "reports/codejit_codebert_v3/code/code/best_model/tokenizer_config.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+      "actual_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+      "bytes": 405,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/code/code/best_model/tokenizer_config.json",
+          "bytes": 388,
+          "actual_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_code",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_code:results.json",
+      "repository_path": "reports/codejit_codebert_v3/code/code/results.json",
+      "source_revision": "025d9641c40b129e5e78e5cabbfa65a7ed594ad4",
+      "expected_sha256": "7e624e1408e782c5a45513b51843cf1b1f1ec724f69cec41fd636b0e471142c0",
+      "actual_sha256": "642094a56a678c83561d267b7da30f00a72b3c886e0fed31cddded63210c03f7",
+      "bytes": 6479,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "8c98f13daff34ea29898e9243f93f3b6c58235829de206bdba79f301c0dad5b1",
+      "head_git_blob_matches_expected": false,
+      "crlf_to_lf_diagnostic_matches_expected": false,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/code/code/results.json",
+          "bytes": 6233,
+          "actual_sha256": "7e624e1408e782c5a45513b51843cf1b1f1ec724f69cec41fd636b0e471142c0",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_code",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_code:validation_predictions.csv",
+      "repository_path": "reports/codejit_codebert_v3/code/code/validation_predictions.csv",
+      "source_revision": "0cf99cae6a3d8823f6d12937fcf9400b437e35ac",
+      "expected_sha256": "95676378d9aac53cb236bd70988a09cf313ad5604533f72c0eaa51502864fc3b",
+      "actual_sha256": "f17db5b87edf3992b2b0282390dbc37022161deee1fe58155f17f49cda816e89",
+      "bytes": 30158,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "95676378d9aac53cb236bd70988a09cf313ad5604533f72c0eaa51502864fc3b",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/code/code/validation_predictions.csv",
+          "bytes": 29834,
+          "actual_sha256": "95676378d9aac53cb236bd70988a09cf313ad5604533f72c0eaa51502864fc3b",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_code",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_combined:config.json",
+      "repository_path": "reports/codejit_codebert_v3/combined/combined/best_model/config.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684",
+      "actual_sha256": "e6555210f24361e23e0f1c353122afe93e717f20ee4bed5f513ac699104f4c76",
+      "bytes": 742,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/combined/combined/best_model/config.json",
+          "bytes": 713,
+          "actual_sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_combined",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_combined:model.safetensors",
+      "repository_path": "reports/codejit_codebert_v3/combined/combined/best_model/model.safetensors",
+      "source_revision": null,
+      "expected_sha256": "259646cd800367283dc3baef3b67b570653a27334d73f76d153e2954f64a9287",
+      "actual_sha256": null,
+      "bytes": null,
+      "availability": "missing_at_recorded_repository_path",
+      "verification_status": "not_verifiable_locally",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": null,
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/combined/combined/best_model/model.safetensors",
+          "bytes": 498612824,
+          "actual_sha256": "259646cd800367283dc3baef3b67b570653a27334d73f76d153e2954f64a9287",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_combined",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_combined:tokenizer.json",
+      "repository_path": "reports/codejit_codebert_v3/combined/combined/best_model/tokenizer.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+      "actual_sha256": "d45cac9f3ca2d15214be1cdc17aa8a53b18d15a77d120e0a51f8c748743f4b98",
+      "bytes": 3809004,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/combined/combined/best_model/tokenizer.json",
+          "bytes": 3558648,
+          "actual_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_combined",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_combined:tokenizer_config.json",
+      "repository_path": "reports/codejit_codebert_v3/combined/combined/best_model/tokenizer_config.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+      "actual_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+      "bytes": 405,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/combined/combined/best_model/tokenizer_config.json",
+          "bytes": 388,
+          "actual_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_combined",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_combined:results.json",
+      "repository_path": "reports/codejit_codebert_v3/combined/combined/results.json",
+      "source_revision": "025d9641c40b129e5e78e5cabbfa65a7ed594ad4",
+      "expected_sha256": "2fd76ac364fb4fa5864c0b711b66cc5939ce296f9fc962f9b82d54bf78956730",
+      "actual_sha256": "fba44c1bb1430e7c1b0cd251f1f90e20cbb956671b6bf958cdcdc0340dc2673f",
+      "bytes": 6487,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "7731a3c583252ef403ad97e5213d057122fc36d165d857acc3c59a1ef364ea42",
+      "head_git_blob_matches_expected": false,
+      "crlf_to_lf_diagnostic_matches_expected": false,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/combined/combined/results.json",
+          "bytes": 6242,
+          "actual_sha256": "2fd76ac364fb4fa5864c0b711b66cc5939ce296f9fc962f9b82d54bf78956730",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_combined",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_combined:validation_predictions.csv",
+      "repository_path": "reports/codejit_codebert_v3/combined/combined/validation_predictions.csv",
+      "source_revision": "38e9b5e3a16816fd5a63dec0c129198cfebec06b",
+      "expected_sha256": "685ad6788bc81e40e36480e967666f33d059cb233eee2852d02b8e1400eb26c9",
+      "actual_sha256": "2e6b2fdcc362df95549e18fa64471cd7b97ffd8c3ae74acd837ecacf73c8050c",
+      "bytes": 31484,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "025f2766712ff48543b49b2529f10a6971f0e8d8b22742bf93fbf2710bf033c2",
+      "head_git_blob_matches_expected": false,
+      "crlf_to_lf_diagnostic_matches_expected": false,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/combined/combined/validation_predictions.csv",
+          "bytes": 31174,
+          "actual_sha256": "685ad6788bc81e40e36480e967666f33d059cb233eee2852d02b8e1400eb26c9",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_combined",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_message:config.json",
+      "repository_path": "reports/codejit_codebert_v3/message/message/best_model/config.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684",
+      "actual_sha256": "e6555210f24361e23e0f1c353122afe93e717f20ee4bed5f513ac699104f4c76",
+      "bytes": 742,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/message/message/best_model/config.json",
+          "bytes": 713,
+          "actual_sha256": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_message",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_message:model.safetensors",
+      "repository_path": "reports/codejit_codebert_v3/message/message/best_model/model.safetensors",
+      "source_revision": null,
+      "expected_sha256": "1e9f9718e0f5aca5c68f223a0e7cc0a42a3c2e4f7a61d6c5773d4a0a5bc4b82c",
+      "actual_sha256": null,
+      "bytes": null,
+      "availability": "missing_at_recorded_repository_path",
+      "verification_status": "not_verifiable_locally",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": null,
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/message/message/best_model/model.safetensors",
+          "bytes": 498612824,
+          "actual_sha256": "1e9f9718e0f5aca5c68f223a0e7cc0a42a3c2e4f7a61d6c5773d4a0a5bc4b82c",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_message",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_message:tokenizer.json",
+      "repository_path": "reports/codejit_codebert_v3/message/message/best_model/tokenizer.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+      "actual_sha256": "d45cac9f3ca2d15214be1cdc17aa8a53b18d15a77d120e0a51f8c748743f4b98",
+      "bytes": 3809004,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/message/message/best_model/tokenizer.json",
+          "bytes": 3558648,
+          "actual_sha256": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_message",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_message:tokenizer_config.json",
+      "repository_path": "reports/codejit_codebert_v3/message/message/best_model/tokenizer_config.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+      "actual_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+      "bytes": 405,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/message/message/best_model/tokenizer_config.json",
+          "bytes": 388,
+          "actual_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_message",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_message:results.json",
+      "repository_path": "reports/codejit_codebert_v3/message/message/results.json",
+      "source_revision": "025d9641c40b129e5e78e5cabbfa65a7ed594ad4",
+      "expected_sha256": "8807700f37a60fbd381ada881f9aecfead8915104d17dcaf3d987601cfcfda59",
+      "actual_sha256": "0add1b15f49ef9a412c10ed05118970ebb65ff7a109685b962832b059b3242de",
+      "bytes": 6491,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "b98977091fd257285dd41fe7edd2ff12c17c158265188ab9b903bc6c6c46f3cb",
+      "head_git_blob_matches_expected": false,
+      "crlf_to_lf_diagnostic_matches_expected": false,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/message/message/results.json",
+          "bytes": 6210,
+          "actual_sha256": "8807700f37a60fbd381ada881f9aecfead8915104d17dcaf3d987601cfcfda59",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_message",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "codebert_message:validation_predictions.csv",
+      "repository_path": "reports/codejit_codebert_v3/message/message/validation_predictions.csv",
+      "source_revision": "025d9641c40b129e5e78e5cabbfa65a7ed594ad4",
+      "expected_sha256": "7a1718f6e308a081fbb5e3df8ae6483581ccbc292f2b8220228dc270d0272348",
+      "actual_sha256": "6740b8bde0628000d037fd0053a0172dbfe18b86ad6e678ab240f9fc52e9a233",
+      "bytes": 31171,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "98575a128bdf93a2755c91edaba3a10f3e951bf9408ea00d89a6ba258793d1d6",
+      "head_git_blob_matches_expected": false,
+      "crlf_to_lf_diagnostic_matches_expected": false,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_codebert_v3/message/message/validation_predictions.csv",
+          "bytes": 30837,
+          "actual_sha256": "7a1718f6e308a081fbb5e3df8ae6483581ccbc292f2b8220228dc270d0272348",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "codebert_message",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_code:config.json",
+      "repository_path": "reports/codejit_graphcodebert_v3/code/code/best_model/config.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+      "actual_sha256": "9442f3c24a2f129887fb309f4d26c0da88a12bd890bd4b304b73fd9995732390",
+      "bytes": 778,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/code/code/best_model/config.json",
+          "bytes": 748,
+          "actual_sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_code",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_code:model.safetensors",
+      "repository_path": "reports/codejit_graphcodebert_v3/code/code/best_model/model.safetensors",
+      "source_revision": null,
+      "expected_sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+      "actual_sha256": null,
+      "bytes": null,
+      "availability": "missing_at_recorded_repository_path",
+      "verification_status": "not_verifiable_locally",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": null,
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/code/code/best_model/model.safetensors",
+          "bytes": 498612824,
+          "actual_sha256": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_code",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_code:tokenizer.json",
+      "repository_path": "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+      "actual_sha256": "bf8ba7725fa7475c46c74f23f4c4affee13314f4e8826127f5d2ecaf23c16859",
+      "bytes": 3808998,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer.json",
+          "bytes": 3558642,
+          "actual_sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_code",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_code:tokenizer_config.json",
+      "repository_path": "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer_config.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+      "actual_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+      "bytes": 405,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/code/code/best_model/tokenizer_config.json",
+          "bytes": 388,
+          "actual_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_code",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_code:results.json",
+      "repository_path": "reports/codejit_graphcodebert_v3/code/code/results.json",
+      "source_revision": "025d9641c40b129e5e78e5cabbfa65a7ed594ad4",
+      "expected_sha256": "299549f359e86d30f5f0d92451d86a77311a0ef351123770a595a2026ae54840",
+      "actual_sha256": "9fb2dff7d542ee83695469031f2f78eb677feb4ce75a4778d1f1a12cb0d32998",
+      "bytes": 6489,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "5cc8a20920d14fc47fb15d044ed190d9543c6ba7045c73b9f2f09702532a24a0",
+      "head_git_blob_matches_expected": false,
+      "crlf_to_lf_diagnostic_matches_expected": false,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/code/code/results.json",
+          "bytes": 6243,
+          "actual_sha256": "299549f359e86d30f5f0d92451d86a77311a0ef351123770a595a2026ae54840",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_code",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_code:validation_predictions.csv",
+      "repository_path": "reports/codejit_graphcodebert_v3/code/code/validation_predictions.csv",
+      "source_revision": "38e9b5e3a16816fd5a63dec0c129198cfebec06b",
+      "expected_sha256": "4cc0905bca894fa9f97f709d83eed9d387b8e91d02fc5947a64c0c2894430bc5",
+      "actual_sha256": "76a2e1677e8ad95d67ebbd269b219edf866d91490a9b65c1f9d84b20f4eba6a9",
+      "bytes": 30159,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "4cc0905bca894fa9f97f709d83eed9d387b8e91d02fc5947a64c0c2894430bc5",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/code/code/validation_predictions.csv",
+          "bytes": 29835,
+          "actual_sha256": "4cc0905bca894fa9f97f709d83eed9d387b8e91d02fc5947a64c0c2894430bc5",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_code",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_combined:config.json",
+      "repository_path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/config.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+      "actual_sha256": "9442f3c24a2f129887fb309f4d26c0da88a12bd890bd4b304b73fd9995732390",
+      "bytes": 778,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/combined/combined/best_model/config.json",
+          "bytes": 748,
+          "actual_sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_combined",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_combined:model.safetensors",
+      "repository_path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/model.safetensors",
+      "source_revision": null,
+      "expected_sha256": "4bb45ad25818900fcbdc54ffad2f53db67e008e1ca6f1e9d1276ca93b814aff7",
+      "actual_sha256": null,
+      "bytes": null,
+      "availability": "missing_at_recorded_repository_path",
+      "verification_status": "not_verifiable_locally",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": null,
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/combined/combined/best_model/model.safetensors",
+          "bytes": 498612824,
+          "actual_sha256": "4bb45ad25818900fcbdc54ffad2f53db67e008e1ca6f1e9d1276ca93b814aff7",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_combined",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_combined:tokenizer.json",
+      "repository_path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/tokenizer.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+      "actual_sha256": "bf8ba7725fa7475c46c74f23f4c4affee13314f4e8826127f5d2ecaf23c16859",
+      "bytes": 3808998,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/combined/combined/best_model/tokenizer.json",
+          "bytes": 3558642,
+          "actual_sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_combined",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_combined:tokenizer_config.json",
+      "repository_path": "reports/codejit_graphcodebert_v3/combined/combined/best_model/tokenizer_config.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+      "actual_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+      "bytes": 405,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/combined/combined/best_model/tokenizer_config.json",
+          "bytes": 388,
+          "actual_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_combined",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_combined:results.json",
+      "repository_path": "reports/codejit_graphcodebert_v3/combined/combined/results.json",
+      "source_revision": "025d9641c40b129e5e78e5cabbfa65a7ed594ad4",
+      "expected_sha256": "e15228a80769cea40e3c52b5a4fab67626e8f807ceb2ebe123ca971fbd94c16f",
+      "actual_sha256": "e98d95160ebbe8144a230738f9358d8b8f58fb6fdb936358e070c0616a774c5b",
+      "bytes": 6520,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "21df94409e5fec8d40fed7562e67e56060b52f17d0f28d0fabfa3ce5811e52d2",
+      "head_git_blob_matches_expected": false,
+      "crlf_to_lf_diagnostic_matches_expected": false,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/combined/combined/results.json",
+          "bytes": 6275,
+          "actual_sha256": "e15228a80769cea40e3c52b5a4fab67626e8f807ceb2ebe123ca971fbd94c16f",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_combined",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_combined:validation_predictions.csv",
+      "repository_path": "reports/codejit_graphcodebert_v3/combined/combined/validation_predictions.csv",
+      "source_revision": "025d9641c40b129e5e78e5cabbfa65a7ed594ad4",
+      "expected_sha256": "cb8e34a86167b62a779e1728c8355b26d4917c0a7b6fb6d15e8b3a6e7f3df998",
+      "actual_sha256": "e4944c79388db0b9292e94b53edf5f282152704c2c7badae9476626ece7616f7",
+      "bytes": 31469,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "c970e00cb514d16932f28027109fce3cea3c00543614cd36fffc634abfd6704e",
+      "head_git_blob_matches_expected": false,
+      "crlf_to_lf_diagnostic_matches_expected": false,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/combined/combined/validation_predictions.csv",
+          "bytes": 31140,
+          "actual_sha256": "cb8e34a86167b62a779e1728c8355b26d4917c0a7b6fb6d15e8b3a6e7f3df998",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_combined",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_message:config.json",
+      "repository_path": "reports/codejit_graphcodebert_v3/message/message/best_model/config.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+      "actual_sha256": "9442f3c24a2f129887fb309f4d26c0da88a12bd890bd4b304b73fd9995732390",
+      "bytes": 778,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/message/message/best_model/config.json",
+          "bytes": 748,
+          "actual_sha256": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_message",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_message:model.safetensors",
+      "repository_path": "reports/codejit_graphcodebert_v3/message/message/best_model/model.safetensors",
+      "source_revision": null,
+      "expected_sha256": "f11d3796530f94931d1b099ca7499009e78ffe87abcce4802fe949d1afbebcfe",
+      "actual_sha256": null,
+      "bytes": null,
+      "availability": "missing_at_recorded_repository_path",
+      "verification_status": "not_verifiable_locally",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": null,
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/message/message/best_model/model.safetensors",
+          "bytes": 498612824,
+          "actual_sha256": "f11d3796530f94931d1b099ca7499009e78ffe87abcce4802fe949d1afbebcfe",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_message",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_message:tokenizer.json",
+      "repository_path": "reports/codejit_graphcodebert_v3/message/message/best_model/tokenizer.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+      "actual_sha256": "bf8ba7725fa7475c46c74f23f4c4affee13314f4e8826127f5d2ecaf23c16859",
+      "bytes": 3808998,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/message/message/best_model/tokenizer.json",
+          "bytes": 3558642,
+          "actual_sha256": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_message",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_message:tokenizer_config.json",
+      "repository_path": "reports/codejit_graphcodebert_v3/message/message/best_model/tokenizer_config.json",
+      "source_revision": "2a4e2c29cae8c796a45a21e41a6dc7537eb7b6ee",
+      "expected_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+      "actual_sha256": "2f2141028bec1009d3cbce417eb92e8a9019a2e568e309db3991cae3d20a3d22",
+      "bytes": 405,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/message/message/best_model/tokenizer_config.json",
+          "bytes": 388,
+          "actual_sha256": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_message",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_message:results.json",
+      "repository_path": "reports/codejit_graphcodebert_v3/message/message/results.json",
+      "source_revision": "025d9641c40b129e5e78e5cabbfa65a7ed594ad4",
+      "expected_sha256": "3d84b93d7caf9c4b1f177985141a67f685b5a7a80221ffafcdfdab77d2662672",
+      "actual_sha256": "1ffaa8a04649e3ca3d7a5cb498e1616c03e316c94b0fd2f51facd648caabf027",
+      "bytes": 6523,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "12c0abd4ac05d92c9144aea47f14cd29ab3b03f3cc8b8f3e59b874c938f44bd4",
+      "head_git_blob_matches_expected": false,
+      "crlf_to_lf_diagnostic_matches_expected": false,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/message/message/results.json",
+          "bytes": 6275,
+          "actual_sha256": "3d84b93d7caf9c4b1f177985141a67f685b5a7a80221ffafcdfdab77d2662672",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_message",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "graphcodebert_message:validation_predictions.csv",
+      "repository_path": "reports/codejit_graphcodebert_v3/message/message/validation_predictions.csv",
+      "source_revision": "025d9641c40b129e5e78e5cabbfa65a7ed594ad4",
+      "expected_sha256": "b59634baaafab113f648439df014cf417c0b1850bd7bb462eb8da27f86b08290",
+      "actual_sha256": "62b5fc2aa43dee84ec135ee1ac31bd3a6c6030f96cd55c9d38fb64a22402c104",
+      "bytes": 31156,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "compatibility_requirements": [
+        "original six-checkpoint registry",
+        "historical FP16 batch 4 for prefix replay",
+        "native local tokenizer",
+        "class index 1; research labels only"
+      ],
+      "head_git_blob_sha256": "a5e8d5064b83d6bec91761476bd62f63fc0e44a67e2adea1b4526f568494cab7",
+      "head_git_blob_matches_expected": false,
+      "crlf_to_lf_diagnostic_matches_expected": false,
+      "missing_dependencies": [
+        "unstaged authoritative weight file"
+      ],
+      "archive_copies": [
+        {
+          "member": "reports/codejit_graphcodebert_v3/message/message/validation_predictions.csv",
+          "bytes": 30830,
+          "actual_sha256": "b59634baaafab113f648439df014cf417c0b1850bd7bb462eb8da27f86b08290",
+          "verification_status": "match",
+          "archive_filename": "codejit_e07_checkpoints_backup.zip"
+        }
+      ],
+      "candidate": "graphcodebert_message",
+      "provenance_revision": "2075d2b85d202d16be12375544f2853452f4ed43"
+    },
+    {
+      "logical_id": "tfidf_lr_message",
+      "repository_path": "reports/codejit_e12c_matched_baselines/20261213T091123337599Z/tfidf_lr_message.joblib",
+      "source_revision": null,
+      "expected_sha256": "add5dd167c952601c6aabc53f983b763471db174002741e8ee543d24934e1fbf",
+      "actual_sha256": null,
+      "bytes": null,
+      "availability": "missing_at_recorded_repository_path",
+      "verification_status": "not_verifiable_locally",
+      "evidence_path": "reports/codejit_e12c_matched_baselines/20261213T091123337599Z/baseline_registry.json",
+      "compatibility_requirements": [
+        "scikit-learn 1.6.1 Pipeline: fitted TF-IDF + logistic regression",
+        "trusted joblib only; no deserialization in reconciliation",
+        "upstream 32768-byte patch prefix; exact MESSAGE/CODE combined format"
+      ],
+      "head_git_blob_sha256": null,
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [
+        "approved fitted pipeline bytes",
+        "reviewed isolated dependency lock"
+      ],
+      "archive_copies": [],
+      "location_note": "Registry supplies a filename, not an authoritative deployment directory; checked registry-adjacent path only."
+    },
+    {
+      "logical_id": "tfidf_lr_code",
+      "repository_path": "reports/codejit_e12c_matched_baselines/20261213T091123337599Z/tfidf_lr_code.joblib",
+      "source_revision": null,
+      "expected_sha256": "7340cb1535aed2f5a80ebec71b516007381dee5732d3c2314925a6590673e5ee",
+      "actual_sha256": null,
+      "bytes": null,
+      "availability": "missing_at_recorded_repository_path",
+      "verification_status": "not_verifiable_locally",
+      "evidence_path": "reports/codejit_e12c_matched_baselines/20261213T091123337599Z/baseline_registry.json",
+      "compatibility_requirements": [
+        "scikit-learn 1.6.1 Pipeline: fitted TF-IDF + logistic regression",
+        "trusted joblib only; no deserialization in reconciliation",
+        "upstream 32768-byte patch prefix; exact MESSAGE/CODE combined format"
+      ],
+      "head_git_blob_sha256": null,
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [
+        "approved fitted pipeline bytes",
+        "reviewed isolated dependency lock"
+      ],
+      "archive_copies": [],
+      "location_note": "Registry supplies a filename, not an authoritative deployment directory; checked registry-adjacent path only."
+    },
+    {
+      "logical_id": "tfidf_lr_combined",
+      "repository_path": "reports/codejit_e12c_matched_baselines/20261213T091123337599Z/tfidf_lr_combined.joblib",
+      "source_revision": null,
+      "expected_sha256": "02edfed2ec55b449ef7c41d23c1773e1f5dbe2fca200730024f77ca5e5b602c1",
+      "actual_sha256": null,
+      "bytes": null,
+      "availability": "missing_at_recorded_repository_path",
+      "verification_status": "not_verifiable_locally",
+      "evidence_path": "reports/codejit_e12c_matched_baselines/20261213T091123337599Z/baseline_registry.json",
+      "compatibility_requirements": [
+        "scikit-learn 1.6.1 Pipeline: fitted TF-IDF + logistic regression",
+        "trusted joblib only; no deserialization in reconciliation",
+        "upstream 32768-byte patch prefix; exact MESSAGE/CODE combined format"
+      ],
+      "head_git_blob_sha256": null,
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [
+        "approved fitted pipeline bytes",
+        "reviewed isolated dependency lock"
+      ],
+      "archive_copies": [],
+      "location_note": "Registry supplies a filename, not an authoritative deployment directory; checked registry-adjacent path only."
+    },
+    {
+      "logical_id": "src/train_codejit_codebert.py",
+      "repository_path": "src/train_codejit_codebert.py",
+      "source_revision": "faea4cbac9025b57b5fa92829f4007c4698d70c2",
+      "expected_sha256": null,
+      "actual_sha256": "b412bde25a7a83bf6c365e350aa6dceaad4f21a395903e7e9aeaaf9815514c57",
+      "bytes": 15468,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "ed48b8c4341f5c7dd43fdfe489995a6842e7a34f5cdadde0bd6e3a5b7c1d6b8e",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/train_codejit_graphcodebert.py",
+      "repository_path": "src/train_codejit_graphcodebert.py",
+      "source_revision": "604466d8d9f5be12c74bf6a0f70839be4ffe4427",
+      "expected_sha256": null,
+      "actual_sha256": "b4e35ba02e36ef0784f533b7287434787464dbccf97e0e75b66a299f35c4bc5c",
+      "bytes": 1361,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "26101976ad76079d562f6dd66f5c073c25148a89bd6b97bcf58c0c5626a83910",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/run_codejit_large_baselines.py",
+      "repository_path": "src/run_codejit_large_baselines.py",
+      "source_revision": "6cac4058c877270befa9e4c2bc194e598442ef50",
+      "expected_sha256": null,
+      "actual_sha256": "c98abf90ebc0194cc0e55ec96e2bbf420a1a781d57ad9776633ae3956e84fe0b",
+      "bytes": 12023,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "d19c5a05b0927298c08d82c05ea7259bcd29a30996c8b4970bc0af72d7b4a3f7",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/codejit_e12_transformer_replay.py",
+      "repository_path": "src/codejit_e12_transformer_replay.py",
+      "source_revision": "0c03865f19675474d15a8cdc80f58f0d7843af81",
+      "expected_sha256": null,
+      "actual_sha256": "d54d73c19115dc636f2345c9a4d879b2b31c82364ca86abc1d634736d33801b2",
+      "bytes": 5739,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "95fb94d81a76622cb77e6a40903db4a68baa897eed1c506571c61820a0b192af",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/codejit_e12_baselines.py",
+      "repository_path": "src/codejit_e12_baselines.py",
+      "source_revision": "823f161079579a67733cd90044b39ce948fc0169",
+      "expected_sha256": null,
+      "actual_sha256": "f12d6528a549f94abcc1de6204e1dedbe77cfe6140cbfb4288ef1a4f4e04fe57",
+      "bytes": 1923,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "61c92ee1e5f22489059206d2a79a708ff654f25a9159941c7d2ec9719c86398f",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/codejit_e12_window_runner.py",
+      "repository_path": "src/codejit_e12_window_runner.py",
+      "source_revision": "823f161079579a67733cd90044b39ce948fc0169",
+      "expected_sha256": null,
+      "actual_sha256": "233f65743ec68872920fb1c0c462a894689b93ee843fec1d6bd7106864121b6a",
+      "bytes": 2174,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "8490acc17825bec9d41b4693fdd54fa563b5071faa1cc9c9edd402db91e0eed7",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/codejit_e12_structural_inference.py",
+      "repository_path": "src/codejit_e12_structural_inference.py",
+      "source_revision": "823f161079579a67733cd90044b39ce948fc0169",
+      "expected_sha256": null,
+      "actual_sha256": "26f238890ec67d4a5c27e6f8e97c728a679b20482b6b6163356321a563d1d5cb",
+      "bytes": 3521,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "31a141973bf3eff238d87b27a860e56e03a023e0152a07727361770908b87db1",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/codejit_e12_unified_runner.py",
+      "repository_path": "src/codejit_e12_unified_runner.py",
+      "source_revision": "4899ce48f7b67e7be21e4876ca6f2e77aeffbe07",
+      "expected_sha256": "07589a19732e95b4be4e1ad01050f2a3320f39784a2b662db9abb8489f852bed",
+      "actual_sha256": "59d4077b9d317d9a371466e5cc3e44f43b071bbd2907f6c3e8d4dbe47f32226a",
+      "bytes": 8021,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "07589a19732e95b4be4e1ad01050f2a3320f39784a2b662db9abb8489f852bed",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/codejit_greedy_window_selection.py",
+      "repository_path": "src/codejit_greedy_window_selection.py",
+      "source_revision": "a88235d8f95a596b680f1b3851ffea39f73ed052",
+      "expected_sha256": null,
+      "actual_sha256": "6ef0b42dc782c5629d702646d0bb05494c83e9fed92d7bdac84009646cb54f90",
+      "bytes": 5686,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "bf380717fe97df45d403c3764be8457ec558e0d01c5cb832fdfc6493883c2ffa",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/codejit_random_window_selection.py",
+      "repository_path": "src/codejit_random_window_selection.py",
+      "source_revision": "00c91cb9ef276c99360acbc424efe118143d8a4e",
+      "expected_sha256": null,
+      "actual_sha256": "fbc78c1acce7d1019c11935dd6b7a8e8d8812b3f0495e7b879462c02e68bbc01",
+      "bytes": 739,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "d48d2e3638b2439211fb15a5560b1256fdc6c3e4f8bf529581d3543595c520cf",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/analyze_codejit_e11c1_changed_line_coverage.py",
+      "repository_path": "src/analyze_codejit_e11c1_changed_line_coverage.py",
+      "source_revision": "00f6790c63ecee009672723d28b79fb28014a62e",
+      "expected_sha256": null,
+      "actual_sha256": "fb23286fca344d01517dd5a587f9ae26609ccf8ce5e2bbaae7f7efd5748bed59",
+      "bytes": 30464,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "86558ff05d0aa3d330c8da0a9eeb9925b449b5a8e4e133281eed228acb537e96",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/analyze_codejit_e11c2_uniform_selection.py",
+      "repository_path": "src/analyze_codejit_e11c2_uniform_selection.py",
+      "source_revision": "bba14446db97c0ca79892ef7723bfa75ddcc2792",
+      "expected_sha256": null,
+      "actual_sha256": "989d7cef4ad219bd6279d481f53297f1d29622ed156a03b5363c3d9181287a39",
+      "bytes": 16975,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "bf01580346c54a42513f1b00975035a55d1782b33df4cb89d9f69d4ae230eb10",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/analyze_codejit_e11b2_fullpatch.py",
+      "repository_path": "src/analyze_codejit_e11b2_fullpatch.py",
+      "source_revision": "3c7d21b980f59e86d95dde87fad07bf05ce5b853",
+      "expected_sha256": null,
+      "actual_sha256": "c83359c9e172f858d411e8f1aea5c61f12532608608cb68159a3d367f94fc05a",
+      "bytes": 25634,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "1da990f72dbc232fe0946a608be157355ab918310eea88a396b24da06d3a097c",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/analyze_codejit_e11d3_reliability.py",
+      "repository_path": "src/analyze_codejit_e11d3_reliability.py",
+      "source_revision": "89644db351eb5253fd058befb5bbf4fa406c700e",
+      "expected_sha256": null,
+      "actual_sha256": "f5402ce8333c9a95e2febb926ef4e259c8cc0343d3b405573af7104160e20417",
+      "bytes": 18982,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "1f56bdd3b64a2e480a15dc3392bee4eda603591f7e588bda7e82f7d48c04d122",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/codejit_e12_extraction_contract.py",
+      "repository_path": "src/codejit_e12_extraction_contract.py",
+      "source_revision": "910d6ffc0245d8c29d1e3d393b1eb231d3142712",
+      "expected_sha256": "4a8c339c17583eb914a74d5e06b0b2702362ea5f53d469bc33f25724d0f80477",
+      "actual_sha256": "abf7c8b4e29efdf623ed502c459adf61d0fb8e2c95cd1cffe01292c1547ab3f5",
+      "bytes": 5051,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "4a8c339c17583eb914a74d5e06b0b2702362ea5f53d469bc33f25724d0f80477",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "src/codejit_e12_final_execution.py",
+      "repository_path": "src/codejit_e12_final_execution.py",
+      "source_revision": "910d6ffc0245d8c29d1e3d393b1eb231d3142712",
+      "expected_sha256": "94d6ae7fe988654c7b48544df37d90fd404f91db9fa9258fac7bfbf1c6a459f0",
+      "actual_sha256": "7d3aab5ae8cbd1cb6463ed6e6051bd9d0699a542fde869dd3c113d7a2b33c016",
+      "bytes": 6678,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "94d6ae7fe988654c7b48544df37d90fd404f91db9fa9258fac7bfbf1c6a459f0",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "repository_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/authoritative_checkpoint_registry.json",
+      "source_revision": "2075d2b85d202d16be12375544f2853452f4ed43",
+      "expected_sha256": "c008dc267a7fc9e3e90d3342b553e0f961061cb008c3d65bd29f84366d57f47d",
+      "actual_sha256": "71836123663847186c0e1ef504c958d68c611628e9db6f21e0dabfb3eb1c8332",
+      "bytes": 14906,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "c008dc267a7fc9e3e90d3342b553e0f961061cb008c3d65bd29f84366d57f47d",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/original_checkpoint_provenance.json",
+      "repository_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/original_checkpoint_provenance.json",
+      "source_revision": "2075d2b85d202d16be12375544f2853452f4ed43",
+      "expected_sha256": "7f077d7080d7ad672140cb1c519875adefc324db8e31775bd8cb142ab41b6c52",
+      "actual_sha256": "7f077d7080d7ad672140cb1c519875adefc324db8e31775bd8cb142ab41b6c52",
+      "bytes": 13485,
+      "availability": "present",
+      "verification_status": "match",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "7f077d7080d7ad672140cb1c519875adefc324db8e31775bd8cb142ab41b6c52",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/artifact_inventory.json",
+      "repository_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/artifact_inventory.json",
+      "source_revision": "2075d2b85d202d16be12375544f2853452f4ed43",
+      "expected_sha256": null,
+      "actual_sha256": "6e3814f3ce6b951c2dc014b41dbf5dbaf963135eea412e268619639add164d1c",
+      "bytes": 4032,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "d2bc6945f6b530b2f535262f94ea6a5783472fa7528208e8d5256d5202785d96",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12_unified_development_replay/20261213T092836339616Z/artifact_inventory.json",
+      "repository_path": "reports/codejit_e12_unified_development_replay/20261213T092836339616Z/artifact_inventory.json",
+      "source_revision": "4899ce48f7b67e7be21e4876ca6f2e77aeffbe07",
+      "expected_sha256": null,
+      "actual_sha256": "29de5e5794402c1e10c99d7fc2483e320a7b6209621bcedc2eec2ddff6b2a547",
+      "bytes": 1908,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "ca0423252a694642606fb33aba3e35c3d2b0e9724e1f005fb6c3891d5d099099",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/recovery_package_evidence.json",
+      "repository_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/recovery_package_evidence.json",
+      "source_revision": "2075d2b85d202d16be12375544f2853452f4ed43",
+      "expected_sha256": "9f36296c4acfd0bfb9c697db27a6983ba9fd83b51f07a6cb5a38565d50aa6d0e",
+      "actual_sha256": "9f36296c4acfd0bfb9c697db27a6983ba9fd83b51f07a6cb5a38565d50aa6d0e",
+      "bytes": 345,
+      "availability": "present",
+      "verification_status": "match",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "9f36296c4acfd0bfb9c697db27a6983ba9fd83b51f07a6cb5a38565d50aa6d0e",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/environment.json",
+      "repository_path": "reports/codejit_e12c_original_checkpoint_verification/20261213T084446409150Z/environment.json",
+      "source_revision": "2075d2b85d202d16be12375544f2853452f4ed43",
+      "expected_sha256": "cdb9d0f3ce9683ce23227421308206292c091ef003f9495adb9ea9557d6d39dc",
+      "actual_sha256": "b77aa395f270281d6ac45ba7383c1ae1afa12992505421c5853fc13c93ac414b",
+      "bytes": 427,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "cdb9d0f3ce9683ce23227421308206292c091ef003f9495adb9ea9557d6d39dc",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12c_matched_baselines/20261213T091123337599Z/baseline_registry.json",
+      "repository_path": "reports/codejit_e12c_matched_baselines/20261213T091123337599Z/baseline_registry.json",
+      "source_revision": "823f161079579a67733cd90044b39ce948fc0169",
+      "expected_sha256": "b1c6d8180d87e5b5ad8c7bf1ca7c1fa01fb42a2f160a89be91315e0913f47c0b",
+      "actual_sha256": "c5888bc7cd22ddf81e36d9dc5caf3e2d6a7ec7856faeac196e983d0925b040b9",
+      "bytes": 1426,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "b1c6d8180d87e5b5ad8c7bf1ca7c1fa01fb42a2f160a89be91315e0913f47c0b",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12c_final_calibrator/20261213T085729933889Z/calibrator_parameters.json",
+      "repository_path": "reports/codejit_e12c_final_calibrator/20261213T085729933889Z/calibrator_parameters.json",
+      "source_revision": "823f161079579a67733cd90044b39ce948fc0169",
+      "expected_sha256": "c6486aa0b36b6b5f4eced1e11117e21f5613ea8fbfffbff797dd6c788643e28f",
+      "actual_sha256": "066b0a3b82d40e7a4f0ef499faf82e5d639b87791499bfd621de560a4f2e5046",
+      "bytes": 946,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "c6486aa0b36b6b5f4eced1e11117e21f5613ea8fbfffbff797dd6c788643e28f",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12_frozen_protocol/protocol.json",
+      "repository_path": "reports/codejit_e12_frozen_protocol/protocol.json",
+      "source_revision": "910d6ffc0245d8c29d1e3d393b1eb231d3142712",
+      "expected_sha256": null,
+      "actual_sha256": "377e16807027b5974db2659783dd857e2c29361d55e7a74becf6f3c0adf687f2",
+      "bytes": 5882,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "f2b828517605616944c2ca4540675f10f969b872e2775eb1c825d98341d6b3bb",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12_frozen_protocol/model_inventory.json",
+      "repository_path": "reports/codejit_e12_frozen_protocol/model_inventory.json",
+      "source_revision": "910d6ffc0245d8c29d1e3d393b1eb231d3142712",
+      "expected_sha256": null,
+      "actual_sha256": "e65b8b8615dba5b9ef99dfafe91b834162200988685cbbd7b0e69b76fcfc00f1",
+      "bytes": 5176,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "5c3b153b04a87dbae8734ce1076b807c940be894eda61f5bc478be8ef8ad0e10",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12_final_preparation/20261213T092746318016Z/runtime.json",
+      "repository_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/runtime.json",
+      "source_revision": "4899ce48f7b67e7be21e4876ca6f2e77aeffbe07",
+      "expected_sha256": "d6ed0cf90b3e3a1ea25fece94ae6115885e3d64d4a5057f6e09d04804e652fc3",
+      "actual_sha256": "831963e700c21a977b872a6b0c425a6813d06c74d0ca5b680b02f0259ca81cf5",
+      "bytes": 273,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "d6ed0cf90b3e3a1ea25fece94ae6115885e3d64d4a5057f6e09d04804e652fc3",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12_final_preparation/20261213T092746318016Z/dependency_inventory.json",
+      "repository_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/dependency_inventory.json",
+      "source_revision": "4899ce48f7b67e7be21e4876ca6f2e77aeffbe07",
+      "expected_sha256": "5c868e48d820211c852d4d7b0ffd54aab56558bfae40da617b2f8aa0d32c8c9d",
+      "actual_sha256": "52fc8462d656d221f9c00240cc529dab8974b4b7295aa001d53584a8f8a413a0",
+      "bytes": 2681,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "5c868e48d820211c852d4d7b0ffd54aab56558bfae40da617b2f8aa0d32c8c9d",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12_final_preparation/20261213T092746318016Z/development_verification_protocol.json",
+      "repository_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/development_verification_protocol.json",
+      "source_revision": "910d6ffc0245d8c29d1e3d393b1eb231d3142712",
+      "expected_sha256": "e1d074a6f2123209f5b4eb96024eb87824346e286bffc671a6447db139d8b16b",
+      "actual_sha256": "3387bf9ce20c3163e0a24e4f07700d7edbbe689bc128a7799fa6969c6b29c101",
+      "bytes": 3770,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "e1d074a6f2123209f5b4eb96024eb87824346e286bffc671a6447db139d8b16b",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "repository_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "source_revision": "910d6ffc0245d8c29d1e3d393b1eb231d3142712",
+      "expected_sha256": null,
+      "actual_sha256": "61960e664e32a88a5a5c47847d26dfe9dc7fe01004a1db23411471c5dcbffd60",
+      "bytes": 3664,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "99123d4385a5b00a9d7b4af0e44321579a45c5627700b09135c8c564b2e5f71a",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12_unified_development_replay/20261213T092836339616Z/verification.json",
+      "repository_path": "reports/codejit_e12_unified_development_replay/20261213T092836339616Z/verification.json",
+      "source_revision": "4899ce48f7b67e7be21e4876ca6f2e77aeffbe07",
+      "expected_sha256": "473b5bb1a2e412ad789037bdca01c11db1571f40965a463c1b6854dcdd2a7904",
+      "actual_sha256": "f475603f397e382e98ec4165fb91ba95382eac644c90a51ffb526dde32b3d593",
+      "bytes": 368,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "473b5bb1a2e412ad789037bdca01c11db1571f40965a463c1b6854dcdd2a7904",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12c_structural_replay/20261213T091153991725Z/verification.json",
+      "repository_path": "reports/codejit_e12c_structural_replay/20261213T091153991725Z/verification.json",
+      "source_revision": "823f161079579a67733cd90044b39ce948fc0169",
+      "expected_sha256": null,
+      "actual_sha256": "a955cafb0c8f03458b9d52b73f403fbaff8574653fcc49ed843c0e5dac49ea7e",
+      "bytes": 750,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "e31865327dddaf47a80ab4842a3d35ad2c5d9414b2f4345d9cb5cf04054c5aa5",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12c_verification/verification.json",
+      "repository_path": "reports/codejit_e12c_verification/verification.json",
+      "source_revision": "60329787f602ed6699a75a2277b8902db4b4698b",
+      "expected_sha256": null,
+      "actual_sha256": "bb8c3ed2c960e0c36e0d3d443bc4251b3c32fcc266d829fd70b86bf981a01a3d",
+      "bytes": 682,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "164c6066e5be01b934af5f396558545045f4be8fa44588d7ac06f31d62628751",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "platform/inference-runtime/trusted-evidence.v2.json",
+      "repository_path": "platform/inference-runtime/trusted-evidence.v2.json",
+      "source_revision": "48ed4d89014ce2f64e21f1592240205cb2ec1219",
+      "expected_sha256": null,
+      "actual_sha256": "82d3b83acf533081510cf4711d3c137586c2f23415079fd987d8d37766757473",
+      "bytes": 1897,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "519e4beeae89e0b8b0940aff55d8842d9851cb37943927a17f00e4283e2d48fd",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "platform/inference-runtime/label-attestation.v1.json",
+      "repository_path": "platform/inference-runtime/label-attestation.v1.json",
+      "source_revision": "48ed4d89014ce2f64e21f1592240205cb2ec1219",
+      "expected_sha256": null,
+      "actual_sha256": "f044d92349758827bb7a7eade11693f0236fc6efa455aa6464c5b087f8004f33",
+      "bytes": 993,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "98c38c8772c9baaef31af312c6ed3ca383984482014d0981d0630227737496b5",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "platform/inference-runtime/requirements.cpu.proposed.txt",
+      "repository_path": "platform/inference-runtime/requirements.cpu.proposed.txt",
+      "source_revision": "2ae03394d4e49c29b8200d93b432b6b38b0d4cd5",
+      "expected_sha256": null,
+      "actual_sha256": "b630dc79c5caa6499daabf920f6a55f41f0b009fca0eeda78340da8a20b32860",
+      "bytes": 264,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "f616d9bc06a7e8b80896ebae579d4c0a65ebc2debc923d9ea925c6286ac5313f",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "platform/backend/app/intelligence/registry.v1.json",
+      "repository_path": "platform/backend/app/intelligence/registry.v1.json",
+      "source_revision": "46861c7114c740f3f772a0a56ff98fcda7eae755",
+      "expected_sha256": null,
+      "actual_sha256": "8476f2e062309ead519ee09eec5f7fecde9f1cbd918ed330bbdaa42e7ab27c1f",
+      "bytes": 44291,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "9c466a226a1b40cce960115ea7f53650484523da3857740370e38cda0ee51fe4",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e11d3_reliability/calibration_cohort.csv",
+      "repository_path": "reports/codejit_e11d3_reliability/calibration_cohort.csv",
+      "source_revision": "89644db351eb5253fd058befb5bbf4fa406c700e",
+      "expected_sha256": null,
+      "actual_sha256": "f2840fe9149f7ad4958e53fcf06ccfa28fca3c9b8ebeb7b573c6042201177ce9",
+      "bytes": 49916,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "5b29064a7e95d306447412b5f3b37d9565da5630492e43395dbbaa18b858c883",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12_unified_development_replay/20261213T092836339616Z/prediction_parity.csv",
+      "repository_path": "reports/codejit_e12_unified_development_replay/20261213T092836339616Z/prediction_parity.csv",
+      "source_revision": "4899ce48f7b67e7be21e4876ca6f2e77aeffbe07",
+      "expected_sha256": "a02a3e712c730df244561741c7c91e2ab90fbe3b12e252f2a8b96102f55d233b",
+      "actual_sha256": "e0e15c54caafcb7b74d431ea1c4c389ff3facaf4b2ae842a93e9a84ce2b301ca",
+      "bytes": 757290,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "a02a3e712c730df244561741c7c91e2ab90fbe3b12e252f2a8b96102f55d233b",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12_unified_development_replay/20261213T092836339616Z/validation_predictions.csv",
+      "repository_path": "reports/codejit_e12_unified_development_replay/20261213T092836339616Z/validation_predictions.csv",
+      "source_revision": "4899ce48f7b67e7be21e4876ca6f2e77aeffbe07",
+      "expected_sha256": "1e2931489d59bc9b93dbd12acdef943b4a07327e85788160030e371101e70aa0",
+      "actual_sha256": "672db2f33b8a3362e976a3636b8be1b22607fcd701f3365bf458109c35cd738e",
+      "bytes": 545745,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "1e2931489d59bc9b93dbd12acdef943b4a07327e85788160030e371101e70aa0",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_e12c_matched_baselines/20261213T091123337599Z/validation_predictions.csv",
+      "repository_path": "reports/codejit_e12c_matched_baselines/20261213T091123337599Z/validation_predictions.csv",
+      "source_revision": "823f161079579a67733cd90044b39ce948fc0169",
+      "expected_sha256": null,
+      "actual_sha256": "0fbcbb0b79dd4d2ee9c599112296c3016f8d4ffb5eef682154e631a21887f246",
+      "bytes": 124651,
+      "availability": "present",
+      "verification_status": "fingerprinted_no_expected_hash",
+      "evidence_path": null,
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "015b49502e527d0ae1fb79fd230201dff5c8cd553080193d4ec6c42495c63446",
+      "head_git_blob_matches_expected": null,
+      "crlf_to_lf_diagnostic_matches_expected": null,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_train_val_v3/train_manifest.csv",
+      "repository_path": "reports/codejit_train_val_v3/train_manifest.csv",
+      "source_revision": "2ee92b85d36a9af93e3d061a9195fa261526fd1c",
+      "expected_sha256": "22fe1a4a193865c47ab1276752d82f4c4b7ca65c9128882a363df938be124981",
+      "actual_sha256": "6abea5f5c8d9132dce83005ad0ed66fc897b1e899f182bfe5fb6acc22d9d6339",
+      "bytes": 196891,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "22fe1a4a193865c47ab1276752d82f4c4b7ca65c9128882a363df938be124981",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    },
+    {
+      "logical_id": "reports/codejit_train_val_v3/val_manifest.csv",
+      "repository_path": "reports/codejit_train_val_v3/val_manifest.csv",
+      "source_revision": "2ee92b85d36a9af93e3d061a9195fa261526fd1c",
+      "expected_sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+      "actual_sha256": "a32018a8d7408f83f26b76aec09f31c64630f5b4cb91724c695b4f237bbe2260",
+      "bytes": 52418,
+      "availability": "present",
+      "verification_status": "mismatch",
+      "evidence_path": "reports/codejit_e12_final_preparation/20261213T092746318016Z/final_verification_inventory.json",
+      "compatibility_requirements": [
+        "bytes only; no model imports or dataset row parsing"
+      ],
+      "head_git_blob_sha256": "1e284c9c6647b615fce51a9bb33a9da7112edf0fca33bdbb72d866e818ab15c1",
+      "head_git_blob_matches_expected": true,
+      "crlf_to_lf_diagnostic_matches_expected": true,
+      "missing_dependencies": [],
+      "archive_copies": []
+    }
+  ],
+  "archives": [
+    {
+      "bytes": 3013591914,
+      "expected_sha256": "5af5887bc6d709e28e6e91a7e8c178a1d2f19e93b9442958341289c9760ffed5",
+      "actual_sha256": "5af5887bc6d709e28e6e91a7e8c178a1d2f19e93b9442958341289c9760ffed5",
+      "verification_status": "match",
+      "filename": "codejit_e07_checkpoints_backup.zip",
+      "location": "operator_supplied_external_archive",
+      "zip_member_metadata_review": {
+        "status": "passed",
+        "entry_count": 44,
+        "contents_rehashed": false
+      }
+    },
+    {
+      "bytes": 2008864303,
+      "expected_sha256": "8d975a8cfb434cb6dd7562df2a0822ae994b20bd65c132a05068eab2c0c6f11e",
+      "actual_sha256": "8d975a8cfb434cb6dd7562df2a0822ae994b20bd65c132a05068eab2c0c6f11e",
+      "verification_status": "match",
+      "member_verification": "not_repeated; original archive bundle used for member identity",
+      "filename": "codejit_original_checkpoint_recovery.zip",
+      "location": "operator_supplied_external_archive",
+      "zip_member_metadata_review": {
+        "status": "passed",
+        "entry_count": 26,
+        "contents_rehashed": false
+      }
+    }
+  ],
+  "summary": {
+    "mismatch": 45,
+    "not_verifiable_locally": 9,
+    "fingerprinted_no_expected_hash": 26,
+    "match": 2
+  },
+  "authoritative_development_contract": {
+    "precision": "fp16_autocast",
+    "max_patch_bytes": 32768,
+    "max_length": 256,
+    "message_budget": 64,
+    "batch_size": 4,
+    "threshold": 0.5,
+    "probability_tolerance": 0.0001
+  },
+  "recorded_scientific_runtime": {
+    "torch": "2.11.0+cu128",
+    "transformers": "5.16.1",
+    "sklearn": "1.6.1",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "gpu": "Tesla T4",
+    "transformer_precision": "fp16",
+    "structural_precision": "fp32",
+    "batch_size": 4,
+    "matmul_precision": "highest",
+    "python": "3.13.15",
+    "cuda": "12.8",
+    "gpu_count": 2
+  },
+  "inspection_interpreter_packages": {
+    "torch": null,
+    "transformers": null,
+    "tokenizers": null,
+    "safetensors": null,
+    "scikit-learn": null,
+    "numpy": null,
+    "pandas": null,
+    "scipy": null,
+    "joblib": null
+  },
+  "limitations": [
+    "No native model replay performed.",
+    "Present external archives are not staged runtime bundles.",
+    "Local raw-byte mismatches are not normalized or silently repaired.",
+    "Expected hashes are preserved evidence pins, not independent signatures.",
+    "Untracked ignored artifacts are not guaranteed by a Git checkout.",
+    "Registry supplies a filename, not an authoritative deployment directory; checked registry-adjacent path only."
+  ],
+  "targeted_safety_review": {
+    "date": "2026-12-14",
+    "registry_path_preflight": "passed",
+    "expected_fingerprint_conflicts": 0,
+    "personal_archive_parent_paths_removed": true,
+    "original_verification_counts_preserved": true,
+    "archive_contents_rehashed": false,
+    "zip_members_opened": false,
+    "tests": {
+      "focused_safety_passed": 16,
+      "backend_passed": 112,
+      "backend_deselected": 12,
+      "backend_subtests_passed": 45,
+      "warnings": 1,
+      "warning_scope": "existing Starlette/httpx deprecation"
+    }
+  }
+}
