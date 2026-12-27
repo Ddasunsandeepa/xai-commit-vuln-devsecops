@@ -4,7 +4,9 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select, text
 from app.core.auth import get_principal, current_user, require_roles, READ_ROLES, WRITE_ROLES
 from app.core.database import get_db, set_context
-from app.models.domain import Organization, OrganizationMembership, Repository, ScanJob
+from app.models.domain import Organization, OrganizationMembership, Repository, ScanJob, ScanBinding
+from app.intelligence.registry import Registry, get_registry
+from app.intelligence.commit_binding import bind
 from app.schemas.api import OrganizationCreate, OrganizationOut, MembershipCreate, MembershipOut, RepositoryCreate, RepositoryOut, ScanCreate, ScanOut, UserOut
 from app.services.tenants import record_event, scoped_get
 
@@ -80,13 +82,19 @@ def archive_repository(organization_id: UUID, repository_id: UUID, actor=Depends
     return item
 
 @router.post("/organizations/{organization_id}/scan-jobs", response_model=ScanOut, status_code=201)
-def create_scan(organization_id: UUID, body: ScanCreate, actor=Depends(require_roles(*WRITE_ROLES)), db=Depends(get_db)):
-    repo = scoped_get(db, Repository, organization_id, body.repository_id)
+def create_scan(organization_id: UUID, body: ScanCreate, actor=Depends(require_roles(*WRITE_ROLES)),
+                db=Depends(get_db), registry: Registry = Depends(get_registry)):
+    repo = scoped_get(db, Repository, organization_id, body.repository_id, lock=True)
     if repo.status != "active":
         raise HTTPException(409, "Repository is archived")
-    item = ScanJob(organization_id=organization_id, **body.model_dump())
-    db.add(item); db.flush()
-    record_event(db, organization_id, actor, "scan.created", item)
+    item = ScanJob(organization_id=organization_id, **body.model_dump(exclude={"model"}))
+    if body.model is not None:
+        provenance = bind(repo, body.commit_sha, body.model, registry)
+        item.commit_sha = provenance["input"]["commit_sha"]
+        item.binding_record = ScanBinding(requester_id=actor.id, provenance=provenance)
+    db.add(item)
+    db.flush()
+    record_event(db, organization_id, actor, "scan.bound" if body.model else "scan.created", item)
     return item
 
 @router.get("/organizations/{organization_id}/scan-jobs", response_model=list[ScanOut])

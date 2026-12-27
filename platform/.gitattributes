@@ -1,1 +1,33 @@
 *.sh text eol=lf
+
+# Preserve the reviewed executable and replay transport bytes across checkouts.
+# The accepted Windows source digest includes CRLF for the explicitly listed files.
+/backend/app/intelligence/recovery/__init__.py text eol=crlf
+/backend/app/intelligence/recovery/archive.py text eol=crlf
+/backend/app/intelligence/recovery/environment.py text eol=crlf
+/backend/app/intelligence/recovery/verification.py text eol=crlf
+/backend/app/intelligence/scientific_registry.py text eol=lf
+/backend/scripts/audit_development_extraction.py text eol=lf
+/backend/scripts/investigate_prefix_numerics.py text eol=lf
+/backend/scripts/prepare_candidate_replay_v2.py text eol=lf
+/backend/scripts/prepare_kaggle_replay.py text eol=lf
+/backend/scripts/rebind_reference_session.py text eol=lf
+/backend/scripts/reconcile_scientific_artifacts.py text eol=crlf
+/backend/scripts/rotate_candidate_session.py text eol=lf
+/backend/scripts/run_native_prefix_verification.py text eol=lf
+/backend/scripts/stage_scientific_artifacts.py text eol=lf
+/backend/scripts/verify_prefix_evidence.py text eol=lf
+/inference-runtime/authoritative_prefix.py text eol=lf
+/inference-runtime/candidate_diagnostic_worker_v2.py text eol=lf
+/inference-runtime/kaggle_candidate_replay_v2.py text eol=lf
+# The reviewed H.2 runner hash includes its final blank line. Keep all other whitespace checks.
+/inference-runtime/kaggle_compatibility_replay.py text eol=lf whitespace=-blank-at-eof
+/inference-runtime/kaggle_environment_probe.py text eol=lf
+/inference-runtime/kaggle_h2_bootstrap.py text eol=lf
+/inference-runtime/label-attestation.v1.json text eol=crlf
+/inference-runtime/native_prefix_worker.py text eol=lf
+/inference-runtime/numerical_diagnostic_worker.py text eol=lf
+/inference-runtime/offline.py text eol=crlf
+/inference-runtime/synthetic_cuda_probe.py text eol=lf
+/inference-runtime/tokenizer_parity.py text eol=crlf
+/inference-runtime/trusted-evidence.v2.json text eol=crlf

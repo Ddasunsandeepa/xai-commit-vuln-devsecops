@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -8,7 +8,7 @@ import { Plus, LoaderCircle } from "lucide-react";
 import { Dialog } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { useWorkspace } from "./providers";
-import { api, permissions } from "@/lib/api";
+import { api, endpoints, permissions } from "@/lib/api";
 import type { RepositoryOut } from "@/lib/api-types";
 type Kind = "organization" | "repository" | "membership" | "scan";
 const labels = {
@@ -39,6 +39,8 @@ function formSchema(kind: Kind) {
       preferred_language: z.string().optional(),
       repository_id: z.string().optional(),
       commit_sha: z.string().optional(),
+      mode: z.enum(["", "code", "message", "combined"]).optional(),
+      candidate: z.string().optional(),
     })
     .superRefine((value, ctx) => {
       const required =
@@ -49,6 +51,7 @@ function formSchema(kind: Kind) {
             : kind === "membership"
               ? ["user_id", "role"]
               : ["repository_id", "commit_sha"];
+      if (kind === "scan" && value.mode) required.push("candidate");
       for (const key of required) {
         if (!value[key as keyof typeof value]?.trim())
           ctx.addIssue({
@@ -126,6 +129,8 @@ export function ActionForm({
       default_branch: "main",
       role: "viewer",
       repository_id: repositoryId ?? "",
+      mode: "",
+      candidate: "",
     },
   });
   const repositories = useQuery({
@@ -136,6 +141,15 @@ export function ActionForm({
       ),
     enabled: open && kind === "scan" && Boolean(workspace.organization),
   });
+  const models = useQuery({
+    queryKey: ["models", 0],
+    queryFn: () => endpoints.models(),
+    enabled: open && kind === "scan",
+  });
+  const mode = useWatch({ control: form.control, name: "mode" });
+  const candidates = (models.data?.models ?? []).filter(
+    (model) => model.binding_candidate && model.binding_version && model.input_mode === mode,
+  );
   const mutation = useMutation({
     mutationFn: async (values: Values) => {
       if (kind === "organization")
@@ -158,10 +172,16 @@ export function ActionForm({
           user_id: values.user_id?.trim(),
           role: values.role,
         });
+      const candidate = candidates.find((model) => model.binding_candidate === values.candidate);
+      if (values.mode && (!candidate || candidate.input_mode !== values.mode))
+        throw new Error("Select a candidate for this input mode.");
       return api(base + "/scan-jobs", {
         repository_id: values.repository_id,
         commit_sha: values.commit_sha?.trim(),
         trigger_type: "manual",
+        model: values.mode && candidate
+          ? { candidate: candidate.binding_candidate, version: candidate.binding_version, mode: values.mode }
+          : undefined,
       });
     },
     onSuccess: async () => {
@@ -271,9 +291,29 @@ export function ActionForm({
                 name: "commit_sha",
                 label: "Commit SHA",
                 placeholder: "Full commit hash",
-                hint: "The request will remain pending. No code is fetched or analyzed.",
+                hint: mode
+                  ? "For model binding, use the registered synthetic fixture and its full commit SHA."
+                  : "Request only. No code is fetched or analyzed.",
                 max: 64,
               },
+              {
+                name: "mode",
+                label: "Analysis input",
+                options: [
+                  ["", "Request only (no model binding)"],
+                  ["code", "Code only"],
+                  ["message", "Message only"],
+                  ["combined", "Message and code"],
+                ],
+              },
+              ...(mode ? [{
+                name: "candidate" as const,
+                label: "Model candidate",
+                options: candidates.map((model): [string, string] => [
+                  model.binding_candidate!, `${model.binding_candidate} · ${model.binding_version}`,
+                ]),
+                hint: "Development verified on Kaggle T4. Language support is unverified. Deployment unavailable and inference disabled.",
+              }] : []),
             ];
   return (
     <>
@@ -304,9 +344,18 @@ export function ActionForm({
               {field.options ? (
                 <select
                   id={`field-${field.name}`}
-                  {...form.register(field.name)}
+                  {...form.register(field.name, {
+                    onChange: () => {
+                      if (field.name === "mode") form.setValue("candidate", "");
+                    },
+                  })}
                   aria-invalid={!!form.formState.errors[field.name]}
                 >
+                  {field.name === "candidate" && (
+                    <option value="">
+                      {models.isError ? "Model catalog unavailable" : "Select a candidate"}
+                    </option>
+                  )}
                   {field.name === "repository_id" && (
                     <option value="">
                       {repositories.isPending

@@ -1,0 +1,86 @@
+{
+  "codebert_code": {
+    "catalog_id": "codejit-codebert-code",
+    "development_profile": "session4",
+    "mode": "code",
+    "preprocessing_sha256": "ed48b8c4341f5c7dd43fdfe489995a6842e7a34f5cdadde0bd6e3a5b7c1d6b8e",
+    "runtime_sha256": {
+      "config.json": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684",
+      "model.safetensors": "5eab7ea54c7568e87e50682cc642b066b9116b594c1f678c1a91abbd7e22ad1d",
+      "tokenizer.json": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+      "tokenizer_config.json": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    "semantic_sha256": "911d3f0ac3e1f915a6dc44b44098a771929c19740143921a6ea01f37a38ea140",
+    "version": "e12-original-v1"
+  },
+  "codebert_combined": {
+    "catalog_id": "codejit-codebert-combined",
+    "development_profile": "session4",
+    "mode": "combined",
+    "preprocessing_sha256": "ed48b8c4341f5c7dd43fdfe489995a6842e7a34f5cdadde0bd6e3a5b7c1d6b8e",
+    "runtime_sha256": {
+      "config.json": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684",
+      "model.safetensors": "259646cd800367283dc3baef3b67b570653a27334d73f76d153e2954f64a9287",
+      "tokenizer.json": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+      "tokenizer_config.json": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    "semantic_sha256": "1029ec67caca5aaeb20203f914a7ac9ffb1794d6192f0aac89c5513bdd9b1668",
+    "version": "e12-original-v1"
+  },
+  "codebert_message": {
+    "catalog_id": "codejit-codebert-message",
+    "development_profile": "session4",
+    "mode": "message",
+    "preprocessing_sha256": "ed48b8c4341f5c7dd43fdfe489995a6842e7a34f5cdadde0bd6e3a5b7c1d6b8e",
+    "runtime_sha256": {
+      "config.json": "b58099137c2298d91b3e5b927e740c93045d40046917a963b53158d5cbd28684",
+      "model.safetensors": "1e9f9718e0f5aca5c68f223a0e7cc0a42a3c2e4f7a61d6c5773d4a0a5bc4b82c",
+      "tokenizer.json": "ca59632112d18bffd237dbfa1f5b5c35d92b30d0587165e473cea7f763d4ad62",
+      "tokenizer_config.json": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    "semantic_sha256": "30ad96b5c2eed02851189c6c4df530faf51269c57e815f105cfdd5615c779011",
+    "version": "e12-original-v1"
+  },
+  "graphcodebert_code": {
+    "catalog_id": "codejit-graphcodebert-code",
+    "development_profile": "H.2",
+    "mode": "code",
+    "preprocessing_sha256": "26101976ad76079d562f6dd66f5c073c25148a89bd6b97bcf58c0c5626a83910",
+    "runtime_sha256": {
+      "config.json": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+      "model.safetensors": "e045bb03c82c60ebf85e9c29864e10c189d44ae26c0a9bcf05eeb7667b0dc6f7",
+      "tokenizer.json": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+      "tokenizer_config.json": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    "semantic_sha256": "fbb589e7de2f0c16c89eb375c054eaa98d77f2bbbb73f3a0434a231904269e8f",
+    "version": "e12-original-v1"
+  },
+  "graphcodebert_combined": {
+    "catalog_id": "codejit-graphcodebert-combined",
+    "development_profile": "session2",
+    "mode": "combined",
+    "preprocessing_sha256": "26101976ad76079d562f6dd66f5c073c25148a89bd6b97bcf58c0c5626a83910",
+    "runtime_sha256": {
+      "config.json": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+      "model.safetensors": "4bb45ad25818900fcbdc54ffad2f53db67e008e1ca6f1e9d1276ca93b814aff7",
+      "tokenizer.json": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+      "tokenizer_config.json": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    "semantic_sha256": "fba6da7a8df75d94c6d102986c590f1ca46bae6ad175e08864279c7ffddf91c7",
+    "version": "e12-original-v1"
+  },
+  "graphcodebert_message": {
+    "catalog_id": "codejit-graphcodebert-message",
+    "development_profile": "session3",
+    "mode": "message",
+    "preprocessing_sha256": "26101976ad76079d562f6dd66f5c073c25148a89bd6b97bcf58c0c5626a83910",
+    "runtime_sha256": {
+      "config.json": "a4739183b428522b544fc891a84943308dd34b1bdf4ced8b08e823bf834076c7",
+      "model.safetensors": "f11d3796530f94931d1b099ca7499009e78ffe87abcce4802fe949d1afbebcfe",
+      "tokenizer.json": "2bb1a22cfbe25b8e5a232b7fc4d7fc5073923b45724a5f813b00811bb6620f66",
+      "tokenizer_config.json": "aa6a8a3f069d2d98c09444ee3f9671d64c29ce647473dccd78169b10c490d359"
+    },
+    "semantic_sha256": "f9007534dfde5204563cf3d76f6053c142ed07326e07036e12f88bc7afb489a4",
+    "version": "e12-original-v1"
+  }
+}
