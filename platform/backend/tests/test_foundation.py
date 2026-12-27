@@ -53,7 +53,7 @@ def test_configuration_fails_closed():
 @pytest.mark.integration
 def test_database_migration_and_runtime_role():
     with get_engine().connect() as db:
-        assert db.scalar(text("SELECT version_num FROM alembic_version")) == "0002"
+        assert db.scalar(text("SELECT version_num FROM alembic_version")) == "0003"
         assert db.execute(text("SELECT rolsuper,rolbypassrls FROM pg_roles WHERE rolname=current_user")).one() == (False, False)
         assert db.scalar(text("SELECT count(*) FROM pg_tables WHERE schemaname='public' AND tableowner=current_user")) == 0
         assert db.scalar(text("SELECT count(*) FROM pg_class WHERE relname IN ('organizations','organization_memberships','repositories','scan_jobs','scan_bindings','findings','audit_events','users') AND relrowsecurity")) == 8
