@@ -180,7 +180,7 @@ def test_invalid_request_rejected_without_echo(client):
 
 def test_request_persistence_without_execution(repo, caplog):
     db = Mock(spec=Session)
-    db.scalar.return_value = repo
+    db.scalar.side_effect = [True, repo, False]
     actor = User(id=uuid4())
     item = create_scan(ORG, ScanCreate(**REQUEST), actor, db, get_registry())
     assert isinstance(item, ScanJob) and isinstance(item.binding_record, ScanBinding)
@@ -192,7 +192,6 @@ def test_request_persistence_without_execution(repo, caplog):
     assert db.add.call_count == 2
     for value in ("Update fixture value", "value = 2"):
         assert value not in caplog.text and value not in str(item.binding_record.provenance)
-    db.scalar.return_value = None
     with pytest.raises(HTTPException, match="Resource not found"):
         create_scan(ORG, ScanCreate(**REQUEST), actor, db, get_registry())
 

@@ -8,7 +8,7 @@ from app.models.domain import Organization, OrganizationMembership, Repository, 
 from app.intelligence.registry import Registry, get_registry
 from app.intelligence.commit_binding import bind
 from app.schemas.api import OrganizationCreate, OrganizationOut, MembershipCreate, MembershipOut, RepositoryCreate, RepositoryOut, ScanCreate, ScanOut, UserOut
-from app.services.tenants import record_event, scoped_get
+from app.services.tenants import lock_scan_repository, record_event, scoped_get
 
 router = APIRouter()
 
@@ -84,7 +84,7 @@ def archive_repository(organization_id: UUID, repository_id: UUID, actor=Depends
 @router.post("/organizations/{organization_id}/scan-jobs", response_model=ScanOut, status_code=201)
 def create_scan(organization_id: UUID, body: ScanCreate, actor=Depends(require_roles(*WRITE_ROLES)),
                 db=Depends(get_db), registry: Registry = Depends(get_registry)):
-    repo = scoped_get(db, Repository, organization_id, body.repository_id, lock=True)
+    repo = lock_scan_repository(db, organization_id, body.repository_id)
     if repo.status != "active":
         raise HTTPException(409, "Repository is archived")
     item = ScanJob(organization_id=organization_id, **body.model_dump(exclude={"model"}))
