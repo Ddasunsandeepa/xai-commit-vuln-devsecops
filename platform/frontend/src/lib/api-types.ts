@@ -33,6 +33,8 @@ export type PredictionTarget =
   | "static_analysis_observation"
   | "manual_review_observation";
 export interface PublicModel {
+  binding_candidate: string | null;
+  binding_version: string | null;
   model_id: string;
   model_version: string;
   architecture: string | null;
@@ -87,11 +89,30 @@ export interface RepositoryOut {
   updated_at: string;
 }
 export interface ScanCreate {
+  model?: ModelSelection | null;
   repository_id: string;
   commit_sha: string;
   trigger_type?: "manual" | "ci" | "webhook";
 }
+export interface ModelSelection {
+  candidate: string;
+  version: string;
+  mode: "code" | "message" | "combined";
+}
+export interface ScanBindingOut extends ModelSelection {
+  input_sha256: string;
+  parent_sha: string;
+  detected_languages: string[];
+  compatibility: "compatible" | "insufficient_evidence";
+  reason: string;
+  development_profile: string;
+  development_compatibility: "verified";
+  deployment: "unavailable";
+  inference_readiness: "disabled";
+  state: "awaiting_eligible_executor" | "cancelled";
+}
 export interface ScanOut {
+  binding: ScanBindingOut | null;
   id: string;
   created_at: string;
   organization_id: string;

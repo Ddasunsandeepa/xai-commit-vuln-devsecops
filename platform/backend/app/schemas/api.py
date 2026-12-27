@@ -27,10 +27,33 @@ class RepositoryCreate(Input):
         if url.scheme != "https" or not url.hostname or url.username or url.password or url.query or url.fragment:
             raise ValueError("Use a credential-free HTTPS repository URL without query or fragment")
         return value
+class ModelSelection(Input):
+    candidate: str = Field(min_length=1, max_length=100, pattern=r"^[a-z0-9_]+$")
+    version: str = Field(min_length=1, max_length=80)
+    mode: Literal["code", "message", "combined"]
+
 class ScanCreate(Input):
     repository_id: UUID
     commit_sha: str = Field(pattern=r"^(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})$")
     trigger_type: Literal["manual", "ci", "webhook"] = "manual"
+    model: ModelSelection | None = None
+
+class ScanBindingOut(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+    candidate: str
+    version: str
+    mode: Literal["code", "message", "combined"]
+    input_sha256: str
+    parent_sha: str
+    detected_languages: tuple[str, ...]
+    compatibility: Literal["compatible", "insufficient_evidence"]
+    reason: str
+    development_profile: str
+    development_compatibility: Literal["verified"] = "verified"
+    deployment: Literal["unavailable"] = "unavailable"
+    inference_readiness: Literal["disabled"] = "disabled"
+    state: Literal["awaiting_eligible_executor", "cancelled"] = "awaiting_eligible_executor"
+
 class Output(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: UUID
@@ -55,6 +78,7 @@ class RepositoryOut(Output):
     status: str
     updated_at: datetime
 class ScanOut(Output):
+    binding: ScanBindingOut | None = None
     organization_id: UUID
     repository_id: UUID
     commit_sha: str

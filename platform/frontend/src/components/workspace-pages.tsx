@@ -754,6 +754,7 @@ export function Scans() {
                         >
                           {job.commit_sha.slice(0, 12)}
                         </Link>
+                        {job.binding && <div className="muted">{job.binding.candidate}</div>}
                       </td>
                       <td className="mono muted">
                         {job.repository_id.slice(0, 8)}
@@ -856,6 +857,16 @@ export function ScanDetail({ id }: { id: string }) {
                       </Status>,
                     ],
                     ["Commit SHA", <code key="sha">{job.commit_sha}</code>],
+                    ...(job.binding ? [
+                      ["Candidate", `${job.binding.candidate} · ${job.binding.version}`],
+                      ["Input mode", job.binding.mode],
+                      ["Input digest", <code key="digest">{job.binding.input_sha256}</code>],
+                      ["Languages", job.binding.detected_languages.join(", ") || "Unknown"],
+                      ["Compatibility", job.binding.compatibility === "compatible" ? "Compatible" : "Insufficient language evidence"],
+                      ["Development", `Verified on Kaggle T4 · ${job.binding.development_profile}`],
+                      ["Deployment", "Unavailable · inference disabled"],
+                      ["Binding", job.binding.state === "cancelled" ? "Cancelled" : "Awaiting eligible executor"],
+                    ] satisfies [string, React.ReactNode][] : []),
                     [
                       "Repository",
                       <Link
@@ -1063,6 +1074,11 @@ export function ModelDetail({ id, version }: { id: string; version: string }) {
                       model.prediction_target.replaceAll("_", " "),
                     ],
                     ["Input mode", model.input_mode.replaceAll("_", " ")],
+                    ...(model.binding_candidate ? [
+                      ["Scan binding", `${model.binding_candidate} · ${model.binding_version}`],
+                      ["Development", "Verified on reviewed Kaggle T4 profile"],
+                      ["Deployment", "Unavailable"],
+                    ] satisfies [string, React.ReactNode][] : []),
                     ["Preprocessing", model.preprocessing_version ?? "Unknown"],
                     ["Maximum tokens", model.max_token_length ?? "Unknown"],
                     [
@@ -1071,11 +1087,11 @@ export function ModelDetail({ id, version }: { id: string; version: string }) {
                         "Not recorded",
                     ],
                     [
-                      "Message token budget",
+                      "Catalog message budget",
                       model.message_token_budget ?? "Not recorded",
                     ],
                     [
-                      "Recorded threshold",
+                      "Catalog threshold",
                       model.decision_threshold ?? "Unknown",
                     ],
                     ["Deployment policy", "Not selected"],

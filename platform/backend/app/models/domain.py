@@ -2,7 +2,7 @@ import uuid
 from datetime import datetime
 from sqlalchemy import Boolean, CheckConstraint, DateTime, Float, ForeignKey, ForeignKeyConstraint, Index, String, UniqueConstraint, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
-from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 class Base(DeclarativeBase):
     pass
@@ -51,6 +51,15 @@ class Repository(Identity, Updated, Base):
 
 class ScanJob(Identity, Base):
     __tablename__ = "scan_jobs"
+    binding_record: Mapped["ScanBinding | None"] = relationship(lazy="selectin")
+
+    @property
+    def binding(self):
+        if self.binding_record is None:
+            return None
+        summary = self.binding_record.provenance["summary"]
+        return {**summary, "state": "cancelled"} if self.status == "cancelled" else summary
+
     organization_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("organizations.id"), index=True)
     repository_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True))
     commit_sha: Mapped[str] = mapped_column(String(64))
@@ -60,6 +69,17 @@ class ScanJob(Identity, Base):
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     error_details: Mapped[dict | None] = mapped_column(JSONB)
     __table_args__ = (UniqueConstraint("organization_id", "id"), ForeignKeyConstraint(["organization_id", "repository_id"], ["repositories.organization_id", "repositories.id"]), CheckConstraint("status IN ('pending','running','completed','failed','cancelled')"), CheckConstraint("trigger_type IN ('manual','ci','webhook')"), CheckConstraint("(status IN ('pending','cancelled') OR started_at IS NOT NULL) AND (status NOT IN ('completed','failed','cancelled') OR completed_at IS NOT NULL)"), Index("ix_scan_jobs_org_status", "organization_id", "status"))
+
+class ScanBinding(Base):
+    __tablename__ = "scan_bindings"
+    organization_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    scan_job_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    requester_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    provenance: Mapped[dict] = mapped_column(JSONB)
+    __table_args__ = (
+        ForeignKeyConstraint(["organization_id", "scan_job_id"], ["scan_jobs.organization_id", "scan_jobs.id"]),
+        CheckConstraint("octet_length(provenance::text) <= 16384"),
+    )
 
 class Finding(Identity, Base):
     __tablename__ = "findings"
