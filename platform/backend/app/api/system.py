@@ -19,7 +19,7 @@ def ready():
             conn.execute(text("SELECT 1"))
             role = conn.execute(text("SELECT rolsuper, rolbypassrls FROM pg_roles WHERE rolname=current_user")).one()
             owns_tables = conn.scalar(text("SELECT count(*) FROM pg_tables WHERE schemaname='public' AND tableowner=current_user"))
-            checks["database"] = not any(role) and not owns_tables and conn.scalar(text("SELECT version_num FROM alembic_version")) == "0003"
+            checks["database"] = not any(role) and not owns_tables and conn.scalar(text("SELECT version_num FROM alembic_version")) == "0004"
     except Exception:
         checks["database"] = False
     try:

@@ -45,6 +45,11 @@ def test_unauthenticated(client):
     assert client.get("/api/v1/organizations", headers={"Authorization": "Bearer invalid"}).status_code in (401,503)
 
 def test_configuration_fails_closed():
+    assert not Settings(database_url="postgresql+psycopg://a:b@localhost/db",
+                        redis_url="redis://localhost", _env_file=None).fixture_simulation_enabled
+    with pytest.raises(ValueError, match="Fixture simulation"):
+        Settings(environment="production", fixture_simulation_enabled=True,
+                 database_url="postgresql+psycopg://a:b@localhost/db", redis_url="redis://localhost")
     with pytest.raises(ValueError):
         Settings(environment="production", database_url="postgresql+psycopg://a:b@localhost/db", redis_url="redis://localhost")
     with pytest.raises(ValueError):
@@ -53,7 +58,7 @@ def test_configuration_fails_closed():
 @pytest.mark.integration
 def test_database_migration_and_runtime_role():
     with get_engine().connect() as db:
-        assert db.scalar(text("SELECT version_num FROM alembic_version")) == "0003"
+        assert db.scalar(text("SELECT version_num FROM alembic_version")) == "0004"
         assert db.execute(text("SELECT rolsuper,rolbypassrls FROM pg_roles WHERE rolname=current_user")).one() == (False, False)
         assert db.scalar(text("SELECT count(*) FROM pg_tables WHERE schemaname='public' AND tableowner=current_user")) == 0
         assert db.scalar(text("SELECT count(*) FROM pg_class WHERE relname IN ('organizations','organization_memberships','repositories','scan_jobs','scan_bindings','findings','audit_events','users') AND relrowsecurity")) == 8

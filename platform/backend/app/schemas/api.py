@@ -2,7 +2,7 @@ from datetime import datetime
 from uuid import UUID
 from typing import Literal
 from urllib.parse import urlsplit
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 Role = Literal["owner", "admin", "analyst", "developer", "viewer"]
 class Input(BaseModel):
@@ -32,11 +32,32 @@ class ModelSelection(Input):
     version: str = Field(min_length=1, max_length=80)
     mode: Literal["code", "message", "combined"]
 
+class SimulationRequest(Input):
+    kind: Literal["fixture_simulation"]
+    idempotency_key: str = Field(min_length=16, max_length=128, pattern=r"^[A-Za-z0-9._:-]+$")
+
+
 class ScanCreate(Input):
     repository_id: UUID
     commit_sha: str = Field(pattern=r"^(?:[0-9a-fA-F]{40}|[0-9a-fA-F]{64})$")
     trigger_type: Literal["manual", "ci", "webhook"] = "manual"
     model: ModelSelection | None = None
+    execution: SimulationRequest | None = None
+
+    @model_validator(mode="after")
+    def validate_execution(self):
+        if self.execution is not None and (self.model is None or self.trigger_type != "manual"):
+            raise ValueError("Fixture simulation requires a manually bound scan")
+        return self
+
+
+class SimulationOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    kind: Literal["fixture_simulation"]
+    attempt: int
+    max_attempts: int
+    available_at: datetime
+    failure_reason: str | None
 
 class ScanBindingOut(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
@@ -79,6 +100,7 @@ class RepositoryOut(Output):
     updated_at: datetime
 class ScanOut(Output):
     binding: ScanBindingOut | None = None
+    execution: SimulationOut | None = None
     organization_id: UUID
     repository_id: UUID
     commit_sha: str
