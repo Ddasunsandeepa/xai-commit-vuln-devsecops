@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     app_name: str = "VulnIntel AI"
     version: str = "0.2.0"
     environment: Literal["development", "test", "production"] = "development"
+    fixture_simulation_enabled: bool = False
     database_url: SecretStr
     redis_url: SecretStr
     api_prefix: str = "/api/v1"
@@ -23,6 +24,8 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_config(self):
+        if self.fixture_simulation_enabled and self.environment == "production":
+            raise ValueError("Fixture simulation is restricted to development and test")
         if not self.database_url.get_secret_value().startswith("postgresql+psycopg://"):
             raise ValueError("A PostgreSQL psycopg connection is required")
         if not self.redis_url.get_secret_value().startswith(("redis://", "rediss://")):

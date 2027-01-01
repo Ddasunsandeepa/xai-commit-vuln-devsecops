@@ -89,6 +89,7 @@ export interface RepositoryOut {
   updated_at: string;
 }
 export interface ScanCreate {
+  execution?: { kind: "fixture_simulation"; idempotency_key: string } | null;
   model?: ModelSelection | null;
   repository_id: string;
   commit_sha: string;
@@ -112,6 +113,13 @@ export interface ScanBindingOut extends ModelSelection {
   state: "awaiting_eligible_executor" | "cancelled";
 }
 export interface ScanOut {
+  execution: {
+    kind: "fixture_simulation";
+    attempt: number;
+    max_attempts: number;
+    available_at: string;
+    failure_reason: string | null;
+  } | null;
   binding: ScanBindingOut | null;
   id: string;
   created_at: string;

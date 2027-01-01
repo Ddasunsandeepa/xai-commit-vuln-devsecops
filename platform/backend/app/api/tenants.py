@@ -1,4 +1,3 @@
-from datetime import datetime, timezone
 from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import select, text
@@ -9,6 +8,7 @@ from app.intelligence.registry import Registry, get_registry
 from app.intelligence.commit_binding import bind
 from app.schemas.api import OrganizationCreate, OrganizationOut, MembershipCreate, MembershipOut, RepositoryCreate, RepositoryOut, ScanCreate, ScanOut, UserOut
 from app.services.tenants import lock_scan_repository, record_event, scoped_get
+from app.services.scan_queue import cancel_pending, simulation_request
 
 router = APIRouter()
 
@@ -84,10 +84,15 @@ def archive_repository(organization_id: UUID, repository_id: UUID, actor=Depends
 @router.post("/organizations/{organization_id}/scan-jobs", response_model=ScanOut, status_code=201)
 def create_scan(organization_id: UUID, body: ScanCreate, actor=Depends(require_roles(*WRITE_ROLES)),
                 db=Depends(get_db), registry: Registry = Depends(get_registry)):
+    execution = None
+    if body.execution is not None:
+        existing, execution = simulation_request(db, organization_id, actor.id, body)
+        if existing is not None:
+            return existing
     repo = lock_scan_repository(db, organization_id, body.repository_id)
     if repo.status != "active":
         raise HTTPException(409, "Repository is archived")
-    item = ScanJob(organization_id=organization_id, **body.model_dump(exclude={"model"}))
+    item = ScanJob(organization_id=organization_id, **body.model_dump(exclude={"model", "execution"}))
     if body.model is not None:
         provenance = bind(repo, body.commit_sha, body.model, registry)
         item.commit_sha = provenance["input"]["commit_sha"]
@@ -95,6 +100,10 @@ def create_scan(organization_id: UUID, body: ScanCreate, actor=Depends(require_r
     db.add(item)
     db.flush()
     record_event(db, organization_id, actor, "scan.bound" if body.model else "scan.created", item)
+    if execution is not None:
+        item.execution = execution
+        record_event(db, organization_id, actor, "scan.simulation_requested", item)
+        db.flush()
     return item
 
 @router.get("/organizations/{organization_id}/scan-jobs", response_model=list[ScanOut])
@@ -107,10 +116,7 @@ def scan(organization_id: UUID, scan_id: UUID, actor=Depends(require_roles(*READ
 
 @router.post("/organizations/{organization_id}/scan-jobs/{scan_id}/cancel", response_model=ScanOut)
 def cancel_scan(organization_id: UUID, scan_id: UUID, actor=Depends(require_roles(*WRITE_ROLES)), db=Depends(get_db)):
-    item = scoped_get(db, ScanJob, organization_id, scan_id)
-    if item.status != "pending":
-        raise HTTPException(409, "Only pending jobs can be cancelled")
-    item.status = "cancelled"; item.completed_at = datetime.now(timezone.utc)
+    item = cancel_pending(db, organization_id, scan_id)
     record_event(db, organization_id, actor, "scan.cancelled", item)
     db.flush()
     return item

@@ -10,13 +10,20 @@ class ModelPin(Frozen):
     model_version: str
     registry_version: str
 
-class JobClaim(Frozen):
+class JobLease(Frozen):
     organization_id: UUID
     job_id: UUID
     worker_subject: str
     lease_id: UUID
     lease_expires_at: datetime
     attempt: int = Field(ge=1, le=3)
+
+
+class FixtureClaim(JobLease):
+    kind: Literal["fixture_simulation"] = "fixture_simulation"
+
+
+class JobClaim(JobLease):
     idempotency_key: str = Field(min_length=16,max_length=200)
     model_pins: tuple[ModelPin, ...] = Field(min_length=1,max_length=8)
     max_runtime_seconds: int = Field(default=120,ge=1,le=300)

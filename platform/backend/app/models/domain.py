@@ -52,6 +52,7 @@ class Repository(Identity, Updated, Base):
 class ScanJob(Identity, Base):
     __tablename__ = "scan_jobs"
     binding_record: Mapped["ScanBinding | None"] = relationship(lazy="selectin")
+    execution: Mapped["ScanExecution | None"] = relationship(lazy="selectin")
 
     @property
     def binding(self):
@@ -80,6 +81,66 @@ class ScanBinding(Base):
         ForeignKeyConstraint(["organization_id", "scan_job_id"], ["scan_jobs.organization_id", "scan_jobs.id"]),
         CheckConstraint("octet_length(provenance::text) <= 16384"),
     )
+
+class ScanExecution(Base):
+    """Only explicit fixture requests have a row. ScanJob owns the lifecycle."""
+    __tablename__ = "scan_executions"
+    organization_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    scan_job_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True)
+    requester_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"))
+    kind: Mapped[str] = mapped_column(String(32))
+    key_sha256: Mapped[str] = mapped_column(String(64))
+    request_sha256: Mapped[str] = mapped_column(String(64))
+    attempt: Mapped[int] = mapped_column(default=0, server_default="0")
+    max_attempts: Mapped[int] = mapped_column(default=3, server_default="3")
+    available_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.clock_timestamp())
+    lease_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), unique=True)
+    worker_subject: Mapped[str | None] = mapped_column(String(63))
+    claimed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    lease_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    failure_reason: Mapped[str | None] = mapped_column(String(32))
+    __table_args__ = (
+        ForeignKeyConstraint(["organization_id", "scan_job_id"], ["scan_jobs.organization_id", "scan_jobs.id"]),
+        ForeignKeyConstraint(["organization_id", "scan_job_id"], ["scan_bindings.organization_id", "scan_bindings.scan_job_id"]),
+        UniqueConstraint("organization_id", "requester_id", "key_sha256"),
+        CheckConstraint("kind = 'fixture_simulation'"),
+        CheckConstraint("key_sha256 ~ '^[0-9a-f]{64}$' AND request_sha256 ~ '^[0-9a-f]{64}$'"),
+        CheckConstraint("max_attempts BETWEEN 1 AND 3 AND attempt BETWEEN 0 AND max_attempts"),
+        CheckConstraint("failure_reason IN ('timeout', 'worker_error', 'lease_expired')"),
+        CheckConstraint("""(attempt = 0 AND lease_id IS NULL AND worker_subject IS NULL
+                           AND claimed_at IS NULL AND lease_expires_at IS NULL AND failure_reason IS NULL)
+                        OR (attempt > 0 AND lease_id IS NOT NULL AND worker_subject IS NOT NULL
+                           AND claimed_at IS NOT NULL AND lease_expires_at > claimed_at
+                           AND lease_expires_at IS NOT NULL)"""),
+        Index("ix_scan_executions_queue", "organization_id", "kind", "available_at", "scan_job_id"),
+    )
+
+
+class ScanExecutionEvent(Identity, Base):
+    """Worker provenance is separate from human audit_events and immutable bindings."""
+    __tablename__ = "scan_execution_events"
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.clock_timestamp())
+    organization_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True))
+    scan_job_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True))
+    attempt: Mapped[int]
+    transition: Mapped[str] = mapped_column(String(32))
+    worker_subject: Mapped[str] = mapped_column(String(63))
+    reason: Mapped[str | None] = mapped_column(String(32))
+    __table_args__ = (
+        ForeignKeyConstraint(["organization_id", "scan_job_id"],
+                             ["scan_executions.organization_id", "scan_executions.scan_job_id"]),
+        UniqueConstraint("organization_id", "scan_job_id", "attempt", "transition"),
+        CheckConstraint("attempt BETWEEN 0 AND 3"),
+        CheckConstraint("transition IN ('claim','reclaim','retry','complete','fail','expire','retire')"),
+        CheckConstraint("reason IN ('timeout','worker_error','lease_expired','organization_inactive','repository_archived')"),
+    )
+
+
+class FixtureWorkerScope(Base):
+    __tablename__ = "fixture_worker_scopes"
+    organization_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("organizations.id"), primary_key=True)
+    worker_subject: Mapped[str] = mapped_column(String(63), primary_key=True)
+
 
 class Finding(Identity, Base):
     __tablename__ = "findings"
